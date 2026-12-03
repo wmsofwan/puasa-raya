@@ -24,7 +24,18 @@ const KUMPULAN = [
   {
     id: "lelaki", nama: "Lelaki", ikon: "👔",
     kategori: [
-      { id: "baju-melayu-bawah-rm100", nama: "Baju Melayu Bawah RM100", produk: kosong() },
+      {
+        id: "baju-melayu-bawah-rm100", nama: "Baju Melayu Bawah RM100",
+        produk: [
+          {
+            nama: "Baju Melayu Slim Fit Kain Pearl Skin",
+            gambar: "gambar/produk/baju-melayu-1.jpg",
+            ulasan: "Dah lebih 4,000 terjual! Harga sangat berbaloi untuk baju melayu slim fit kain premium, dan banyak pilihan warna dari S hingga 3XL.",
+            link: "https://s.shopee.com.my/W8iIYBpB2",
+          },
+          ...kosong().slice(1), // slot 2–5 belum diisi
+        ],
+      },
       { id: "kurta-bawah-rm50", nama: "Kurta Bawah RM50", produk: kosong() },
       { id: "kurta-rm50-rm100", nama: "Kurta RM50 – RM100", produk: kosong() },
       { id: "sampin-bawah-rm50", nama: "Sampin Bawah RM50", produk: kosong() },
