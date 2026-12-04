@@ -50,7 +50,7 @@ Setiap kategori ada link sendiri, contohnya:
 3. Pergi ke **Workers & Pages**, tekan **Create**, pilih tab **Pages**, kemudian **Connect to Git**, dan pilih repo `puasa-raya`.
 4. Untuk Framework preset pilih **None**, biarkan Build command **kosong**, dan isi Build output directory dengan **`/`**.
 5. Tekan **Save and Deploy**. Website anda akan live di `puasa-raya.pages.dev`.
-6. Setiap kali `data.js` dikemas kini di GitHub, Cloudflare akan update website secara automatik.
+6. Setiap kali fail dikemas kini di GitHub, Cloudflare akan update website secara automatik.
 
 ## Uji di komputer sendiri (pilihan)
 Buka terminal dalam folder ini, jalankan `python3 -m http.server`, kemudian buka `http://localhost:8000`.
