@@ -90,6 +90,31 @@ const PRODUK = {
     ],
   },
 
+  "santapan-rohani/al-quran/mushaf/saiz-sederhana": {
+    tajuk: "2 Pilihan Al-Quran Saiz A4 Bawah RM50",
+    kriteria: [
+      "Al-Quran Waqaf dan Ibtida'",
+      "Dah terjual lebih 2,000 naskhah",
+      "Lulus KDN",
+      "Lebih 1,000 ulasan",
+      "Rating produk 5.0 ⭐",
+    ],
+    produk: [
+      {
+        nama: "Al-Quran Mushaf Karya Bestari (Tajwid Berwarna, Waqaf Ibtida')",
+        gambar: "gambar/produk/quran-a4-1.jpg",
+        ulasan: "Dah terjual lebih 9,000 naskhah",
+        link: "https://s.shopee.com.my/gSA29vmTr",
+      },
+      {
+        nama: "Al-Quran Al-Karim Mushaf Resam Uthmani (Tajwid Berwarna, Waqaf & Ibtida')",
+        gambar: "gambar/produk/quran-a4-2.jpg",
+        ulasan: "Cover design nampak aestetik",
+        link: "https://s.shopee.com.my/50b9CD7NJx",
+      },
+    ],
+  },
+
   // Bentuk ringkas: senarai produk sahaja
   "pakaian/lelaki/baju-melayu/moden-slim-fit": [
     {
