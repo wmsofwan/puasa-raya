@@ -8,6 +8,8 @@
   const kedudukanScroll = {};
 
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  // Perkataan bersengkang (cth. "Al-Quran") tidak dipecah ke baris baru
+  const escTajuk = (s) => esc(s).replace(/(\S+-\S+)/g, '<span class="satu">$1</span>');
   const adaIsi = (p) => p && p.nama && p.link;
   const linkSelamat = (url) => /^https?:\/\//i.test(url) ? url : "#";
 
@@ -73,7 +75,7 @@
     const khas = nod.info && nod.info.tajuk;
     const label = khas ? rantai(nod).slice(-2).map((n) => n.nama).join(" · ") : nod.induk && nod.induk.nama;
     const atas = label ? `<span class="label-induk">${esc(label)}</span>` : "";
-    return `<div class="tajuk">${atas}<h1>${nod.ikon ? nod.ikon + " " : ""}${esc(khas || nod.nama)}</h1>${sub ? `<p>${sub}</p>` : ""}</div>`;
+    return `<div class="tajuk">${atas}<h1>${nod.ikon ? nod.ikon + " " : ""}${escTajuk(khas || nod.nama)}</h1>${sub ? `<p>${sub}</p>` : ""}</div>`;
   }
 
   function keterangan(nod) {
@@ -146,7 +148,7 @@
         return `
         <section class="seksyen">
           <button type="button" class="seksyen-kepala" aria-expanded="false" aria-controls="s-${i}">
-            <span class="teks"><h2>${esc(x.tajuk || x.label || `Senarai ${i + 1}`)}</h2><small>${ket}</small></span>
+            <span class="teks"><h2>${escTajuk(x.tajuk || x.label || `Senarai ${i + 1}`)}</h2><small>${ket}</small></span>
             <span class="panah" aria-hidden="true"></span>
           </button>
           <div class="seksyen-isi" id="s-${i}"><div class="dalam">
@@ -191,6 +193,7 @@
   let hashSemasa = location.hash;
   function papar() {
     const h = laluan();
+    header.classList.toggle("utama", !location.hash.replace(/^#\/?/, ""));
     app.innerHTML = h.html;
     document.title = h.tajuk;
     app.classList.remove("masuk");

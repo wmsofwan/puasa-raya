@@ -16,7 +16,7 @@
 html { -webkit-text-size-adjust: 100%; }
 body {
   font-family: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
-  background: var(--latar);
+  background: var(--latar) url("gambar/doodle-latar.svg") 0 0 / 360px repeat;
   color: var(--hitam);
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
@@ -26,21 +26,31 @@ body {
   flex-direction: column;
 }
 a { color: inherit; text-decoration: none; }
+.satu { white-space: nowrap; }
 img { display: block; max-width: 100%; }
 
 /* ---------- Header ---------- */
+/* Banner hitam + doodle hijau */
 .header {
   position: sticky; top: 0; z-index: 10;
   display: flex; justify-content: center; align-items: center;
-  padding: 14px 16px;
-  padding-top: max(14px, env(safe-area-inset-top));
-  background: var(--putih);
-  border-bottom: 1px solid transparent;
-  transition: padding var(--laju), border-color var(--laju);
+  padding: 18px 16px;
+  padding-top: max(18px, env(safe-area-inset-top));
+  background:
+    radial-gradient(ellipse 260px 120px at 50% 50%, #0a0a0a 35%, rgba(10,10,10,0) 100%),
+    url("gambar/doodle-banner.svg") center / 300px repeat,
+    #0a0a0a;
+  border-radius: 0 0 26px 26px;
+  box-shadow: 0 6px 24px rgba(0,0,0,.12);
+  transition: padding var(--laju), border-radius var(--laju);
 }
-.header .logo img { height: 76px; width: auto; transition: height var(--laju); }
-.header.kecil { padding-top: max(8px, env(safe-area-inset-top)); padding-bottom: 8px; border-bottom-color: var(--garis); }
-.header.kecil .logo img { height: 44px; }
+.header .logo { display: block; border-radius: 50%; }
+.header .logo img { height: 96px; width: auto; transition: height var(--laju); filter: drop-shadow(0 0 18px rgba(110,224,90,.18)); }
+.header.utama { padding-top: max(34px, env(safe-area-inset-top)); padding-bottom: 34px; }
+.header.utama .logo img { height: 150px; }
+@media (min-width: 640px) { .header.utama .logo img { height: 170px; } }
+.header.kecil { padding-top: max(8px, env(safe-area-inset-top)); padding-bottom: 8px; border-radius: 0 0 18px 18px; }
+.header.kecil .logo img { height: 46px; }
 
 /* ---------- Kandungan ---------- */
 .app {
@@ -168,7 +178,7 @@ img { display: block; max-width: 100%; }
 .seksyen-senarai { display: grid; gap: 12px; }
 .seksyen {
   background: var(--putih); border-radius: var(--bucu); box-shadow: var(--bayang);
-  scroll-margin-top: 76px; overflow: hidden;
+  scroll-margin-top: 80px; overflow: hidden;
 }
 .seksyen-kepala {
   width: 100%; min-height: 76px; display: flex; align-items: center; gap: 14px;

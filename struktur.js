@@ -13,7 +13,6 @@ const STRUKTUR = [
     { nama: "Al-Quran", anak: [
       { nama: "Mushaf", anak: ["Saiz Kecil", "Saiz Sederhana", "Saiz Besar"] },
       "Al-Quran Terjemahan",
-      "Rehal",
     ]},
     { nama: "Buku", anak: [
       { nama: "Agama", anak: ["Fiqh", "Akidah", "Hadis", "Sirah"] },

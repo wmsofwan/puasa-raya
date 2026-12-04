@@ -24,7 +24,7 @@ const PRODUK = {
     seksyen: [
       {
         label: "Saiz A6",
-        tajuk: "3 Pilihan Al-Quran Saiz A6 Bawah RM30",
+        tajuk: "3 Pilihan Terbaik Mushaf Al-Quran Saiz A6 Bawah RM30",
         subtajuk: "Besar tapak tangan",
         kriteria: [
           "Seller penjual Al-Quran dan buku-buku agama",
@@ -53,7 +53,7 @@ const PRODUK = {
       },
       {
         label: "Saiz A7",
-        tajuk: "4 Pilihan Al-Quran Saiz A7 Bawah RM30",
+        tajuk: "4 Pilihan Terbaik Mushaf Al-Quran Saiz A7 Bawah RM30",
         subtajuk: "Muat masuk poket Baju Melayu",
         kriteria: [
           "Al-Quran berzip (elak daripada mudah basah)",
@@ -94,7 +94,7 @@ const PRODUK = {
     seksyen: [
       {
         label: "Saiz A4",
-        tajuk: "2 Pilihan Al-Quran Saiz A4 Bawah RM50",
+        tajuk: "2 Pilihan Terbaik Mushaf Al-Quran Saiz A4 Bawah RM50",
         kriteria: [
           "Al-Quran Waqaf dan Ibtida'",
           "Dah terjual lebih 2,000 naskhah",
@@ -119,7 +119,7 @@ const PRODUK = {
       },
       {
         label: "Saiz A5",
-        tajuk: "2 Pilihan Al-Quran Saiz A5 Bawah RM40",
+        tajuk: "2 Pilihan Terbaik Mushaf Al-Quran Saiz A5 Bawah RM40",
         subtajuk: "Saiz paling ideal untuk baca sambil dipegang",
         kriteria: [
           "Al-Quran Waqaf dan Ibtida'",

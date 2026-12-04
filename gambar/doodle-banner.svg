@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="360" viewBox="0 0 360 360"><g fill="none" stroke="#6ee05a" stroke-opacity=".42" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+  <!-- bulan sabit -->
+  <path d="M66 34a26 26 0 1 0 24 38a20 20 0 1 1-24-38z"/>
+  <!-- kilauan -->
+  <path d="M158 26q3 10 12 13q-9 3-12 13q-3-10-12-13q9-3 12-13z"/>
+  <path d="M118 96q2 6 7 8q-5 2-7 8q-2-6-7-8q5-2 7-8z"/>
+  <path d="M330 168q2 6 7 8q-5 2-7 8q-2-6-7-8q5-2 7-8z"/>
+  <!-- ketupat -->
+  <path d="M262 44l30 30l-30 30l-30-30z"/>
+  <path d="M247 59l30 30M277 59l-30 30M254 52l30 30M270 52l-30 30"/>
+  <path d="M262 104q-5 13-14 19M262 104q5 13 14 19"/>
+  <!-- pelita -->
+  <path d="M46 212h64q-8 22-32 22q-24 0-32-22z"/>
+  <path d="M110 212q10-2 14-10"/>
+  <path d="M78 234v12M62 248h32"/>
+  <path d="M78 206q-9-10 0-24q9 14 0 24z"/>
+  <!-- tanglung -->
+  <path d="M190 136v10"/>
+  <path d="M178 154h24l-5-8h-14z"/>
+  <path d="M176 154h28l5 36l-19 22l-19-22z"/>
+  <path d="M190 154v58M173 176h34"/>
+  <path d="M186 212h8l-4 10z"/>
+  <!-- masjid -->
+  <path d="M262 290q0-34 30-44q30 10 30 44z"/>
+  <path d="M292 246v-12"/>
+  <path d="M296 226a6 6 0 1 1-6-8a5 5 0 1 0 6 8z"/>
+  <path d="M254 290h76v22h-76z"/>
+  <path d="M284 312v-10q8-10 16 0v10"/>
+  <path d="M340 312v-50l-5-8h10l-5 8"/>
+  <!-- ketupat kecil -->
+  <path d="M120 290l18 18l-18 18l-18-18z"/>
+  <path d="M111 299l18 18M129 299l-18 18"/>
+  <!-- bulan sabit kecil -->
+  <path d="M206 300a14 14 0 1 0 13 20a11 11 0 1 1-13-20z"/>
+  <!-- titik -->
+  <g stroke="none" fill="#6ee05a" fill-opacity=".42">
+    <circle cx="30" cy="140" r="2.6"/><circle cx="150" cy="160" r="2.2"/><circle cx="230" cy="140" r="2.6"/>
+    <circle cx="40" cy="320" r="2.2"/><circle cx="330" cy="30" r="2.6"/><circle cx="250" cy="200" r="2.2"/>
+    <circle cx="160" cy="250" r="2.6"/><circle cx="20" cy="250" r="2"/>
+  </g>
+</g></svg>
