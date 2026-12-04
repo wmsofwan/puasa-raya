@@ -146,6 +146,36 @@ const PRODUK = {
     ],
   },
 
+  "santapan-rohani/al-quran/mushaf/saiz-besar": {
+    tajuk: "3 Pilihan Terbaik Mushaf Al-Quran Untuk Imam Terawih",
+    subtajuk: "Boleh di masjid atau di rumah",
+    kriteria: [
+      "Al-Quran Waqaf dan Ibtida'",
+      "Tajwid berwarna",
+      "Rating produk 5.0 ⭐",
+    ],
+    produk: [
+      {
+        nama: "Al-Quran Al-Kubra Saiz A3 Karya Bestari (Waqaf Ibtida', Tajwid Berwarna)",
+        gambar: "gambar/produk/quran-besar-1.jpg",
+        ulasan: "Cover yang menarik",
+        link: "https://s.shopee.com.my/20xXeuOhvI",
+      },
+      {
+        nama: "Al-Quran Al-Imam Saiz B4 Karya Bestari (Tajwid Berwarna, Waqaf Ibtida')",
+        gambar: "gambar/produk/quran-besar-2.jpg",
+        ulasan: "Saiz B4, kecil sikit",
+        link: "https://s.shopee.com.my/907HzrrAP2",
+      },
+      {
+        nama: "Al-Quran Jumbo Tadarus Saiz A3 An-Nur (Tajwid Berwarna)",
+        gambar: "gambar/produk/quran-besar-3.jpg",
+        ulasan: "Produk jiran kita Indonesia",
+        link: "https://s.shopee.com.my/1LhqrqoqFn",
+      },
+    ],
+  },
+
   // Bentuk ringkas: senarai produk sahaja
   "pakaian/lelaki/baju-melayu/moden-slim-fit": [
     {
