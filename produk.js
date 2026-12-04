@@ -19,6 +19,44 @@
 const TUNJUK_KATEGORI_KOSONG = true;
 
 const PRODUK = {
+  // Bentuk lengkap: tajuk, subtajuk dan kriteria sendiri untuk halaman kategori
+  "santapan-rohani/al-quran/mushaf/saiz-kecil": {
+    tajuk: "4 Pilihan Al-Quran Saiz A7 Bawah RM30",
+    subtajuk: "Muat masuk poket Baju Melayu",
+    kriteria: [
+      "Al-Quran berzip (elak daripada mudah basah)",
+      "Dah terjual sekurang-kurangnya 250 naskhah (dipercayai)",
+      "Rating produk 4.9 ⭐ dan ke atas (berkualiti)",
+    ],
+    produk: [
+      {
+        nama: "Al-Quran Suhuf Tajwid Plus Hafalan A7",
+        gambar: "gambar/produk/quran-a7-1.jpg",
+        ulasan: "Tajwid warna",
+        link: "https://s.shopee.com.my/7pvKSkrcl4",
+      },
+      {
+        nama: "Al-Quran Al-Karim Mini Saiz Poket Berzip",
+        gambar: "gambar/produk/quran-a7-2.jpg",
+        ulasan: "Lulus KDN",
+        link: "https://s.shopee.com.my/LpJX0gOie",
+      },
+      {
+        nama: "Al-Quran Al-Mitsaq A7 Tilawah Tajwid Warna",
+        gambar: "gambar/produk/quran-a7-3.jpg",
+        ulasan: "Cover design lawa",
+        link: "https://s.shopee.com.my/3LSv6YgCQr",
+      },
+      {
+        nama: "Al-Quran Hufaz Saku A7 Cordoba",
+        gambar: "gambar/produk/quran-a7-4.jpg",
+        ulasan: "Al-Quran 5 blok warna (untuk memudahkan hafalan)",
+        link: "https://s.shopee.com.my/40ibtomgUM",
+      },
+    ],
+  },
+
+  // Bentuk ringkas: senarai produk sahaja
   "pakaian/lelaki/baju-melayu/moden-slim-fit": [
     {
       nama: "Baju Melayu Slim Fit Kain Pearl Skin",

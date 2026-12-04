@@ -24,6 +24,19 @@ const PRODUK = {
 };
 ```
 
+**Bentuk lengkap**: kategori dengan tajuk, subtajuk dan kriteria sendiri:
+
+```js
+  "santapan-rohani/al-quran/mushaf/saiz-kecil": {
+    tajuk: "4 Pilihan Al-Quran Saiz A7 Bawah RM30",
+    subtajuk: "Muat masuk poket Baju Melayu",
+    kriteria: ["Al-Quran berzip", "Terjual 250+ naskhah", "Rating 4.9 ke atas"],
+    produk: [
+      { nama: "...", gambar: "...", ulasan: "...", link: "..." },
+    ],
+  },
+```
+
 - Bilangan produk setiap kategori tiada had.
 - Produk yang tiada `nama` atau `link` tidak dipaparkan.
 - Perhatikan tanda koma (`,`) dan tanda petik (`"`). Kalau satu tertinggal, website akan kosong.

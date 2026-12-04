@@ -28,7 +28,10 @@
         nod.bilProduk = nod.anak.reduce((a, n) => a + n.bilProduk, 0);
       } else {
         kunciDipakai.add(nod.kunci);
-        nod.produk = (PRODUK[nod.kunci] || []).filter(adaIsi);
+        // Entri boleh jadi senarai produk, atau objek { tajuk, subtajuk, kriteria, produk }
+        const entri = PRODUK[nod.kunci];
+        nod.info = entri && !Array.isArray(entri) ? entri : {};
+        nod.produk = (Array.isArray(entri) ? entri : nod.info.produk || []).filter(adaIsi);
         nod.bilProduk = nod.produk.length;
       }
       return nod;
@@ -64,8 +67,10 @@
   }
 
   function tajuk(nod, sub) {
-    const atas = nod.induk ? `<span class="label-induk">${esc(nod.induk.nama)}</span>` : "";
-    return `<div class="tajuk">${atas}<h1>${nod.ikon ? nod.ikon + " " : ""}${esc(nod.nama)}</h1>${sub ? `<p>${sub}</p>` : ""}</div>`;
+    const khas = nod.info && nod.info.tajuk;
+    const label = khas ? rantai(nod).slice(-2).map((n) => n.nama).join(" · ") : nod.induk && nod.induk.nama;
+    const atas = label ? `<span class="label-induk">${esc(label)}</span>` : "";
+    return `<div class="tajuk">${atas}<h1>${nod.ikon ? nod.ikon + " " : ""}${esc(khas || nod.nama)}</h1>${sub ? `<p>${sub}</p>` : ""}</div>`;
   }
 
   function keterangan(nod) {
@@ -126,10 +131,14 @@
     const isi = nod.produk.length
       ? `<div class="produk-senarai">${nod.produk.map(kadProduk).join("")}</div>`
       : `<div class="kosong-kotak"><div aria-hidden="true">🛍️</div><p>Akan dikemas kini</p><small>Produk untuk kategori ini sedang dipilih.</small></div>`;
+    const k = nod.info.kriteria;
+    const kriteria = k && k.length
+      ? `<div class="kriteria"><h2>Kriteria pilihan saya</h2><ul>${k.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>`
+      : "";
     const kunci = UJIAN ? `<div class="kunci">Kunci untuk produk.js: <code>"${esc(nod.kunci)}"</code></div>` : "";
     return {
-      tajuk: `${rantai(nod).map((n) => n.nama).join(" › ")} — ${NAMA_LAMAN}`,
-      html: `${nav(nod)}${tajuk(nod, nod.produk.length ? `${nod.produk.length} pilihan saya` : "")}${isi}${kunci}`,
+      tajuk: `${nod.info.tajuk || rantai(nod).map((n) => n.nama).join(" › ")} — ${NAMA_LAMAN}`,
+      html: `${nav(nod)}${tajuk(nod, nod.info.subtajuk ? esc(nod.info.subtajuk) : nod.produk.length ? `${nod.produk.length} pilihan saya` : "")}${kriteria}${isi}${kunci}`,
     };
   }
 

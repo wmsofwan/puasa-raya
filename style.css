@@ -157,6 +157,13 @@ img { display: block; max-width: 100%; }
 .amaran { margin: 0 0 18px; color: #8a4b00; background: #fff7e8; border-color: #f1c27d; }
 .kunci code, .amaran code { color: var(--hitam); font-size: .8rem; }
 
+/* Kotak kriteria */
+.kriteria { margin: -4px 0 20px; padding: 16px 18px; background: var(--hijau-lembut); border-radius: var(--bucu); }
+.kriteria h2 { font-size: .8rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--hijau-gelap); margin-bottom: 8px; }
+.kriteria ul { list-style: none; display: grid; gap: 6px; }
+.kriteria li { position: relative; padding-left: 26px; font-size: .9rem; line-height: 1.45; }
+.kriteria li::before { content: "✓"; position: absolute; left: 0; top: 1px; width: 18px; height: 18px; border-radius: 50%; background: var(--hijau); color: var(--hitam); font-size: .7rem; font-weight: 700; display: grid; place-items: center; }
+
 /* ---------- Footer ---------- */
 .footer {
   text-align: center; color: var(--kelabu);
