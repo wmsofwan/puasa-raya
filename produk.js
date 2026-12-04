@@ -176,6 +176,47 @@ const PRODUK = {
     ],
   },
 
+  "santapan-rohani/al-quran/al-quran-terjemahan": {
+    tajuk: "5 Pilihan Terbaik Al-Quran Terjemahan Yang Wanita Akan Jatuh Cinta",
+    kriteria: [
+      "Tajwid berwarna",
+      "Lulus KDN",
+      "Rating produk 5.0 ⭐",
+    ],
+    produk: [
+      {
+        nama: "Al-Quran Humaira Wanita Terjemahan & Bertajwid A5",
+        gambar: "gambar/produk/quran-terjemahan-1.jpg",
+        ulasan: "Eksklusif untuk wanita - ada cermin di dalam",
+        link: "https://s.shopee.com.my/7Kz44BFaPk",
+      },
+      {
+        nama: "Al-Quran Mu'jam Organizer Bercorak A5 Karya Bestari",
+        gambar: "gambar/produk/quran-terjemahan-2.jpg",
+        ulasan: "Corak bunga yang cantik-cantik",
+        link: "https://s.shopee.com.my/9zzpFEwvVn",
+      },
+      {
+        nama: "Al-Quran Humaira Edisi Raudhah",
+        gambar: "gambar/produk/quran-terjemahan-3.jpg",
+        ulasan: "Edisi Raudah cantik sangat!",
+        link: "https://s.shopee.com.my/7fbuT4cBC0",
+      },
+      {
+        nama: "Al-Quran Humaira Mini Zip A6 (Tajwid & Terjemahan)",
+        gambar: "gambar/produk/quran-terjemahan-4.jpg",
+        ulasan: "Design yang menawan hati",
+        link: "https://s.shopee.com.my/2VtoJfBI3c",
+      },
+      {
+        nama: "Al-Quran Humaira Edisi Batik",
+        gambar: "gambar/produk/quran-terjemahan-5.jpg",
+        ulasan: "Edisi batik",
+        link: "https://s.shopee.com.my/7VIUGv42rv",
+      },
+    ],
+  },
+
   // Bentuk ringkas: senarai produk sahaja
   "pakaian/lelaki/baju-melayu/moden-slim-fit": [
     {

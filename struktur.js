@@ -12,9 +12,8 @@ const STRUKTUR = [
   { nama: "Santapan Rohani", ikon: "📖", anak: [
     { nama: "Al-Quran", anak: [
       { nama: "Mushaf", anak: ["Saiz Kecil", "Saiz Sederhana", "Saiz Besar"] },
-      { nama: "Quran Terjemahan", anak: ["Rumi", "Jawi"] },
-      { nama: "Quran Tajwid", anak: ["Tajwid Warna", "Quran Hafazan"] },
-      "Rehal & Beg Quran",
+      "Al-Quran Terjemahan",
+      "Rehal",
     ]},
     { nama: "Buku", anak: [
       { nama: "Agama", anak: ["Fiqh", "Akidah", "Hadis", "Sirah"] },
