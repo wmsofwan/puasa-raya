@@ -13,7 +13,7 @@
   <link rel="apple-touch-icon" href="gambar/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -22,6 +22,9 @@
       <img src="gambar/logo.png" alt="Puasa & Raya — Menyambut dengan erti" width="400" height="272">
     </a>
   </header>
+  <div class="bar-atas" id="bar" aria-hidden="true">
+    <a href="#/" tabindex="-1"><img src="gambar/logo.png" alt="" width="400" height="272"></a>
+  </div>
 
   <main id="app" class="app" tabindex="-1"></main>
 

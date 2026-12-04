@@ -32,7 +32,7 @@ img { display: block; max-width: 100%; }
 /* ---------- Header ---------- */
 /* Banner hitam + doodle hijau */
 .header {
-  position: sticky; top: 0; z-index: 10;
+  position: relative; z-index: 1;
   display: flex; justify-content: center; align-items: center;
   padding: 18px 16px;
   padding-top: max(18px, env(safe-area-inset-top));
@@ -42,15 +42,27 @@ img { display: block; max-width: 100%; }
     #0a0a0a;
   border-radius: 0 0 26px 26px;
   box-shadow: 0 6px 24px rgba(0,0,0,.12);
-  transition: padding var(--laju), border-radius var(--laju);
 }
-.header .logo { display: block; border-radius: 50%; }
-.header .logo img { height: 96px; width: auto; transition: height var(--laju); filter: drop-shadow(0 0 18px rgba(110,224,90,.18)); }
+.header .logo { display: block; }
+.header .logo img { height: 96px; width: auto; filter: drop-shadow(0 0 18px rgba(110,224,90,.18)); }
 .header.utama { padding-top: max(34px, env(safe-area-inset-top)); padding-bottom: 34px; }
 .header.utama .logo img { height: 150px; }
 @media (min-width: 640px) { .header.utama .logo img { height: 170px; } }
-.header.kecil { padding-top: max(8px, env(safe-area-inset-top)); padding-bottom: 8px; border-radius: 0 0 18px 18px; }
-.header.kecil .logo img { height: 46px; }
+
+/* Bar kecil bila scroll: hanya transform (ringan, tiada kira semula susun atur) */
+.bar-atas {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 20;
+  display: flex; justify-content: center; align-items: center;
+  padding: 8px 16px; padding-top: max(8px, env(safe-area-inset-top));
+  background: radial-gradient(ellipse 130px 50px at 50% 55%, #0a0a0a 45%, rgba(10,10,10,0) 100%), url("gambar/doodle-banner.svg") center / 260px repeat, #0a0a0a;
+  border-radius: 0 0 18px 18px;
+  box-shadow: 0 4px 16px rgba(0,0,0,.14);
+  transform: translateY(-115%);
+  transition: transform 220ms cubic-bezier(.2,.7,.2,1);
+  will-change: transform;
+}
+.bar-atas.nampak { transform: none; }
+.bar-atas img { height: 44px; width: auto; }
 
 /* ---------- Kandungan ---------- */
 .app {
@@ -178,7 +190,7 @@ img { display: block; max-width: 100%; }
 .seksyen-senarai { display: grid; gap: 12px; }
 .seksyen {
   background: var(--putih); border-radius: var(--bucu); box-shadow: var(--bayang);
-  scroll-margin-top: 80px; overflow: hidden;
+  scroll-margin-top: 76px; overflow: hidden;
 }
 .seksyen-kepala {
   width: 100%; min-height: 76px; display: flex; align-items: center; gap: 14px;

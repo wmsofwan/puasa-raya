@@ -210,6 +210,7 @@
     app.classList.add("masuk");
     hashSemasa = location.hash;
     window.scrollTo(0, kedudukanScroll[hashSemasa] || 0);
+    semakBar();
   }
 
   // Buka / tutup dropdown senarai
@@ -221,7 +222,6 @@
     b.parentElement.classList.toggle("buka", buka);
     if (buka) {
       // Bila dibuka, bawa tajuk senarai ke atas skrin (bawah header)
-      header.classList.add("kecil");
       setTimeout(() => {
         const atas = b.getBoundingClientRect().top;
         if (atas < 70 || atas > window.innerHeight * 0.35) b.parentElement.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -235,17 +235,14 @@
     papar();
   });
 
-  // Header mengecil bila scroll
+  // Bar kecil muncul bila banner sudah lepas skrin (hanya tukar kelas, animasi transform)
+  const bar = document.getElementById("bar");
   let menunggu = false;
+  const semakBar = () => bar.classList.toggle("nampak", window.scrollY > header.offsetHeight - 20);
   window.addEventListener("scroll", () => {
     if (menunggu) return;
     menunggu = true;
-    requestAnimationFrame(() => {
-      const y = window.scrollY;
-      if (y > 60) header.classList.add("kecil");
-      else if (y < 10) header.classList.remove("kecil");
-      menunggu = false;
-    });
+    requestAnimationFrame(() => { semakBar(); menunggu = false; });
   }, { passive: true });
 
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
