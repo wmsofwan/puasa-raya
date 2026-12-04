@@ -199,7 +199,7 @@ const PRODUK = {
       {
         nama: "Al-Quran Humaira Edisi Raudhah",
         gambar: "gambar/produk/quran-terjemahan-3.jpg",
-        ulasan: "Edisi Raudah cantik sangat!",
+        ulasan: "Edisi Raudhah cantik sangat!",
         link: "https://s.shopee.com.my/7fbuT4cBC0",
       },
       {
