@@ -37,13 +37,13 @@ const PRODUK = {
   },
 ```
 
-**Beberapa senarai dalam satu kategori** (contohnya A7 dan A6 dalam "Saiz Kecil"). Butang lompat untuk setiap senarai akan muncul di atas halaman:
+**Beberapa senarai dalam satu kategori** (contohnya A6 dan A7 dalam "Saiz Kecil"). Setiap senarai dipaparkan sebagai **dropdown**: pelawat nampak tajuk senarai dulu, dan tekan untuk lihat kriteria dan produk. Susunan dalam fail ini sama dengan susunan di halaman. `label` hanya nama dalaman dan tidak dipaparkan.
 
 ```js
   "santapan-rohani/al-quran/mushaf/saiz-kecil": {
     seksyen: [
-      { label: "Saiz A7", tajuk: "...", subtajuk: "...", kriteria: [...], produk: [...] },
       { label: "Saiz A6", tajuk: "...", subtajuk: "...", kriteria: [...], produk: [...] },
+      { label: "Saiz A7", tajuk: "...", subtajuk: "...", kriteria: [...], produk: [...] },
     ],
   },
 ```

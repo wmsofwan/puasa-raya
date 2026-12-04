@@ -23,6 +23,35 @@ const PRODUK = {
   "santapan-rohani/al-quran/mushaf/saiz-kecil": {
     seksyen: [
       {
+        label: "Saiz A6",
+        tajuk: "3 Pilihan Al-Quran Saiz A6 Bawah RM30",
+        subtajuk: "Besar tapak tangan",
+        kriteria: [
+          "Seller penjual Al-Quran dan buku-buku agama",
+          "Rating produk 4.9 ⭐ dan ke atas (berkualiti)",
+        ],
+        produk: [
+          {
+            nama: "Al-Quran Mushaf At-Tajwid A6 Ummul Qura (Berzip)",
+            gambar: "gambar/produk/quran-a6-1.jpg",
+            ulasan: "Nota tajwid dalam tulisan rumi (sesuai untuk yang masih dalam pembelajaran ilmu tajwid)",
+            link: "https://s.shopee.com.my/2LaNyMqTEl",
+          },
+          {
+            nama: "Al-Quran Al-Huffaz Saiz A6",
+            gambar: "gambar/produk/quran-a6-2.jpg",
+            ulasan: "5 blok warna (untuk memudahkan hafalan)",
+            link: "https://s.shopee.com.my/50b99IIgfy",
+          },
+          {
+            nama: "Al-Quran Hilmi A6 Tanpa Terjemahan",
+            gambar: "gambar/produk/quran-a6-3.jpg",
+            ulasan: "Soft cover ada, hard cover ada",
+            link: "https://s.shopee.com.my/AUw5hQtR3I",
+          },
+        ],
+      },
+      {
         label: "Saiz A7",
         tajuk: "4 Pilihan Al-Quran Saiz A7 Bawah RM30",
         subtajuk: "Muat masuk poket Baju Melayu",
@@ -55,35 +84,6 @@ const PRODUK = {
             gambar: "gambar/produk/quran-a7-4.jpg",
             ulasan: "Al-Quran 5 blok warna (untuk memudahkan hafalan)",
             link: "https://s.shopee.com.my/40ibtomgUM",
-          },
-        ],
-      },
-      {
-        label: "Saiz A6",
-        tajuk: "3 Pilihan Al-Quran Saiz A6 Bawah RM30",
-        subtajuk: "Besar tapak tangan",
-        kriteria: [
-          "Seller penjual Al-Quran dan buku-buku agama",
-          "Rating produk 4.9 ⭐ dan ke atas (berkualiti)",
-        ],
-        produk: [
-          {
-            nama: "Al-Quran Mushaf At-Tajwid A6 Ummul Qura (Berzip)",
-            gambar: "gambar/produk/quran-a6-1.jpg",
-            ulasan: "Nota tajwid dalam tulisan rumi (sesuai untuk yang masih dalam pembelajaran ilmu tajwid)",
-            link: "https://s.shopee.com.my/2LaNyMqTEl",
-          },
-          {
-            nama: "Al-Quran Al-Huffaz Saiz A6",
-            gambar: "gambar/produk/quran-a6-2.jpg",
-            ulasan: "5 blok warna (untuk memudahkan hafalan)",
-            link: "https://s.shopee.com.my/50b99IIgfy",
-          },
-          {
-            nama: "Al-Quran Hilmi A6 Tanpa Terjemahan",
-            gambar: "gambar/produk/quran-a6-3.jpg",
-            ulasan: "Soft cover ada, hard cover ada",
-            link: "https://s.shopee.com.my/AUw5hQtR3I",
           },
         ],
       },

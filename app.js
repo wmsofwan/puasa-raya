@@ -140,19 +140,24 @@
   function halamanHujung(nod) {
     const kunci = UJIAN ? `<div class="kunci">Kunci untuk produk.js: <code>"${esc(nod.kunci)}"</code></div>` : "";
     if (nod.seksyen.length > 1) {
-      // Beberapa senarai dalam satu kategori: butang lompat + satu bahagian setiap senarai
-      const lompat = `<div class="lompat">${nod.seksyen.map((x, i) =>
-        `<button type="button" data-ke="s-${i}">${esc(x.label || x.tajuk || `Senarai ${i + 1}`)}</button>`).join("")}</div>`;
-      const bahagian = nod.seksyen.map((x, i) => `
-        <section class="seksyen" id="s-${i}">
-          ${x.tajuk ? `<h2>${esc(x.tajuk)}</h2>` : ""}
-          ${x.subtajuk ? `<p class="sub">${esc(x.subtajuk)}</p>` : ""}
-          ${kotakKriteria(x.kriteria)}
-          ${senaraiProduk(x.produk)}
-        </section>`).join("");
+      // Beberapa senarai dalam satu kategori: setiap satu jadi dropdown (tertutup asalnya)
+      const bahagian = nod.seksyen.map((x, i) => {
+        const ket = [x.subtajuk, `${x.produk.length} produk`].filter(Boolean).map(esc).join(" · ");
+        return `
+        <section class="seksyen">
+          <button type="button" class="seksyen-kepala" aria-expanded="false" aria-controls="s-${i}">
+            <span class="teks"><h2>${esc(x.tajuk || x.label || `Senarai ${i + 1}`)}</h2><small>${ket}</small></span>
+            <span class="panah" aria-hidden="true"></span>
+          </button>
+          <div class="seksyen-isi" id="s-${i}"><div class="dalam">
+            ${kotakKriteria(x.kriteria)}
+            ${senaraiProduk(x.produk)}
+          </div></div>
+        </section>`;
+      }).join("");
       return {
         tajuk: `${rantai(nod).slice(-2).map((n) => n.nama).join(" › ")} — ${NAMA_LAMAN}`,
-        html: `${nav(nod)}${tajuk(nod, `${nod.produk.length} pilihan saya dalam ${nod.seksyen.length} senarai`)}${lompat}${bahagian}${kunci}`,
+        html: `${nav(nod)}${tajuk(nod, "Tekan senarai untuk lihat pilihan")}<div class="seksyen-senarai">${bahagian}</div>${kunci}`,
       };
     }
     const isi = senaraiProduk(nod.produk);
@@ -195,16 +200,21 @@
     window.scrollTo(0, kedudukanScroll[hashSemasa] || 0);
   }
 
-  // Butang lompat ke seksyen (tidak menukar link halaman)
+  // Buka / tutup dropdown senarai
   app.addEventListener("click", (e) => {
-    const b = e.target.closest("[data-ke]");
+    const b = e.target.closest(".seksyen-kepala");
     if (!b) return;
-    const sasaran = document.getElementById(b.dataset.ke);
-    if (!sasaran) return;
-    // Kecilkan header dulu (animasi ~200ms) supaya kedudukan seksyen tidak teranjak
-    const sudahKecil = header.classList.contains("kecil");
-    header.classList.add("kecil");
-    setTimeout(() => sasaran.scrollIntoView({ behavior: "smooth", block: "start" }), sudahKecil ? 0 : 230);
+    const buka = b.getAttribute("aria-expanded") !== "true";
+    b.setAttribute("aria-expanded", String(buka));
+    b.parentElement.classList.toggle("buka", buka);
+    if (buka) {
+      // Bila dibuka, bawa tajuk senarai ke atas skrin (bawah header)
+      header.classList.add("kecil");
+      setTimeout(() => {
+        const atas = b.getBoundingClientRect().top;
+        if (atas < 70 || atas > window.innerHeight * 0.35) b.parentElement.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 260);
+    }
   });
 
   window.addEventListener("hashchange", () => {
