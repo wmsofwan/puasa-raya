@@ -91,26 +91,57 @@ const PRODUK = {
   },
 
   "santapan-rohani/al-quran/mushaf/saiz-sederhana": {
-    tajuk: "2 Pilihan Al-Quran Saiz A4 Bawah RM50",
-    kriteria: [
-      "Al-Quran Waqaf dan Ibtida'",
-      "Dah terjual lebih 2,000 naskhah",
-      "Lulus KDN",
-      "Lebih 1,000 ulasan",
-      "Rating produk 5.0 ⭐",
-    ],
-    produk: [
+    seksyen: [
       {
-        nama: "Al-Quran Mushaf Karya Bestari (Tajwid Berwarna, Waqaf Ibtida')",
-        gambar: "gambar/produk/quran-a4-1.jpg",
-        ulasan: "Dah terjual lebih 9,000 naskhah",
-        link: "https://s.shopee.com.my/gSA29vmTr",
+        label: "Saiz A4",
+        tajuk: "2 Pilihan Al-Quran Saiz A4 Bawah RM50",
+        kriteria: [
+          "Al-Quran Waqaf dan Ibtida'",
+          "Dah terjual lebih 2,000 naskhah",
+          "Lulus KDN",
+          "Lebih 1,000 ulasan",
+          "Rating produk 5.0 ⭐",
+        ],
+        produk: [
+          {
+            nama: "Al-Quran Mushaf Karya Bestari (Tajwid Berwarna, Waqaf Ibtida')",
+            gambar: "gambar/produk/quran-a4-1.jpg",
+            ulasan: "Dah terjual lebih 9,000 naskhah",
+            link: "https://s.shopee.com.my/gSA29vmTr",
+          },
+          {
+            nama: "Al-Quran Al-Karim Mushaf Resam Uthmani (Tajwid Berwarna, Waqaf & Ibtida')",
+            gambar: "gambar/produk/quran-a4-2.jpg",
+            ulasan: "Cover design nampak aestetik",
+            link: "https://s.shopee.com.my/50b9CD7NJx",
+          },
+        ],
       },
       {
-        nama: "Al-Quran Al-Karim Mushaf Resam Uthmani (Tajwid Berwarna, Waqaf & Ibtida')",
-        gambar: "gambar/produk/quran-a4-2.jpg",
-        ulasan: "Cover design nampak aestetik",
-        link: "https://s.shopee.com.my/50b9CD7NJx",
+        label: "Saiz A5",
+        tajuk: "2 Pilihan Al-Quran Saiz A5 Bawah RM40",
+        subtajuk: "Saiz paling ideal untuk baca sambil dipegang",
+        kriteria: [
+          "Al-Quran Waqaf dan Ibtida'",
+          "Dah terjual lebih 2,000 naskhah",
+          "Lulus KDN",
+          "Lebih 1,000 ulasan",
+          "Rating produk 5.0 ⭐",
+        ],
+        produk: [
+          {
+            nama: "Al-Quran Mushaf Karya Bestari (Tajwid Berwarna, Waqaf Ibtida')",
+            gambar: "gambar/produk/quran-a5-1.jpg",
+            ulasan: "Dah terjual lebih 9,000 naskhah",
+            link: "https://s.shopee.com.my/gSA29vmTr",
+          },
+          {
+            nama: "Al-Quran Al-Karim Mushaf Resam Uthmani (Tajwid Berwarna, Waqaf & Ibtida')",
+            gambar: "gambar/produk/quran-a5-2.jpg",
+            ulasan: "Cover design nampak aestetik",
+            link: "https://s.shopee.com.my/50b9CD7NJx",
+          },
+        ],
       },
     ],
   },
