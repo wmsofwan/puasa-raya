@@ -144,11 +144,20 @@
     if (nod.seksyen.length > 1) {
       // Beberapa senarai dalam satu kategori: setiap satu jadi dropdown (tertutup asalnya)
       const bahagian = nod.seksyen.map((x, i) => {
-        const ket = [x.subtajuk, `${x.produk.length} produk`].filter(Boolean).map(esc).join(" · ");
+        // Lencana di kiri: "lencana" jika ada, jika tidak perkataan akhir label (cth. "Saiz A4" → "A4")
+        const lencana = x.lencana || (x.label ? String(x.label).trim().split(/\s+/).pop() : String(i + 1));
+        // Intai: gambar kecil produk bertindih + bilangan produk
+        const tumb = x.produk.filter((p) => p.gambar).slice(0, 4)
+          .map((p) => `<img src="${esc(p.gambar)}" alt="" loading="lazy">`).join("");
         return `
         <section class="seksyen">
           <button type="button" class="seksyen-kepala" aria-expanded="false" aria-controls="s-${i}">
-            <span class="teks"><h2>${escTajuk(x.tajuk || x.label || `Senarai ${i + 1}`)}</h2><small>${ket}</small></span>
+            <span class="lencana" aria-hidden="true">${esc(lencana)}</span>
+            <span class="teks">
+              <h2>${escTajuk(x.tajuk || x.label || `Senarai ${i + 1}`)}</h2>
+              ${x.subtajuk ? `<small>${esc(x.subtajuk)}</small>` : ""}
+              <span class="intai">${tumb ? `<span class="tumb">${tumb}</span>` : ""}<span class="bil">${x.produk.length} produk</span></span>
+            </span>
             <span class="panah" aria-hidden="true"></span>
           </button>
           <div class="seksyen-isi" id="s-${i}"><div class="dalam">

@@ -1,41 +1,40 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="360" height="360" viewBox="0 0 360 360"><g fill="none" stroke="#0a0a0a" stroke-opacity=".045" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-  <!-- bulan sabit -->
-  <path d="M66 34a26 26 0 1 0 24 38a20 20 0 1 1-24-38z"/>
-  <!-- kilauan -->
-  <path d="M158 26q3 10 12 13q-9 3-12 13q-3-10-12-13q9-3 12-13z"/>
-  <path d="M118 96q2 6 7 8q-5 2-7 8q-2-6-7-8q5-2 7-8z"/>
-  <path d="M330 168q2 6 7 8q-5 2-7 8q-2-6-7-8q5-2 7-8z"/>
-  <!-- ketupat -->
-  <path d="M262 44l30 30l-30 30l-30-30z"/>
-  <path d="M247 59l30 30M277 59l-30 30M254 52l30 30M270 52l-30 30"/>
-  <path d="M262 104q-5 13-14 19M262 104q5 13 14 19"/>
-  <!-- pelita -->
-  <path d="M46 212h64q-8 22-32 22q-24 0-32-22z"/>
-  <path d="M110 212q10-2 14-10"/>
-  <path d="M78 234v12M62 248h32"/>
-  <path d="M78 206q-9-10 0-24q9 14 0 24z"/>
-  <!-- tanglung -->
-  <path d="M190 136v10"/>
-  <path d="M178 154h24l-5-8h-14z"/>
-  <path d="M176 154h28l5 36l-19 22l-19-22z"/>
-  <path d="M190 154v58M173 176h34"/>
-  <path d="M186 212h8l-4 10z"/>
-  <!-- masjid -->
-  <path d="M262 290q0-34 30-44q30 10 30 44z"/>
-  <path d="M292 246v-12"/>
-  <path d="M296 226a6 6 0 1 1-6-8a5 5 0 1 0 6 8z"/>
-  <path d="M254 290h76v22h-76z"/>
-  <path d="M284 312v-10q8-10 16 0v10"/>
-  <path d="M340 312v-50l-5-8h10l-5 8"/>
-  <!-- ketupat kecil -->
-  <path d="M120 290l18 18l-18 18l-18-18z"/>
-  <path d="M111 299l18 18M129 299l-18 18"/>
-  <!-- bulan sabit kecil -->
-  <path d="M206 300a14 14 0 1 0 13 20a11 11 0 1 1-13-20z"/>
-  <!-- titik -->
-  <g stroke="none" fill="#0a0a0a" fill-opacity=".045">
-    <circle cx="30" cy="140" r="2.6"/><circle cx="150" cy="160" r="2.2"/><circle cx="230" cy="140" r="2.6"/>
-    <circle cx="40" cy="320" r="2.2"/><circle cx="330" cy="30" r="2.6"/><circle cx="250" cy="200" r="2.2"/>
-    <circle cx="160" cy="250" r="2.6"/><circle cx="20" cy="250" r="2"/>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400"><g fill="none" stroke="#0a0a0a" stroke-opacity=".05" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<!-- Rub el Hizb (bintang 8 bucu) -->
+<g transform="translate(62 62)"><rect x="-20" y="-20" width="40" height="40"/><rect x="-20" y="-20" width="40" height="40" transform="rotate(45)"/><circle r="7.6"/></g>
+<!-- bulan sabit + bintang -->
+<path d="M196 28a26 26 0 1 0 24 38a20 20 0 1 1-24-38z"/>
+<polygon points="222.0,31.0 224.2,36.9 230.6,37.2 225.6,41.2 227.3,47.3 222.0,43.8 216.7,47.3 218.4,41.2 213.4,37.2 219.8,36.9"/>
+<!-- masjid dengan 2 menara -->
+<g transform="translate(330 100)">
+  <path d="M-26 20q0-30 26-40q26 10 26 40z"/><path d="M0 -20v-12"/><path d="M4 -38a5 5 0 1 1-5-7a4 4 0 1 0 5 7z"/>
+  <path d="M-34 20h68v24h-68z"/><path d="M-8 44v-12q8-10 16 0v12"/>
+  <path d="M-48 44v-54l-5-8h10l-5 8M-53 -2h10"/><path d="M48 44v-54l-5-8h10l-5 8M43 -2h10"/>
+</g>
+<!-- Al-Quran terbuka atas rehal -->
+<g transform="translate(88 210)">
+  <path d="M0 -4q-16-10-34-4v-20q18-6 34 4z"/><path d="M0 -4q16-10 34-4v-20q-18-6-34 4z"/><path d="M0 -24v20"/>
+  <path d="M-30 30l52-34M30 30l-52-34"/>
+</g>
+<!-- tanglung (fanous) -->
+<g transform="translate(222 200)">
+  <path d="M0 -46v10"/><path d="M-12 -28h24l-5-8h-14z"/><path d="M-14 -28h28l5 36l-19 22l-19-22z"/>
+  <path d="M0 -28v58M-17 -6h34"/><path d="M-4 30h8l-4 10z"/>
+</g>
+<!-- tasbih -->
+<g stroke="none" fill="#0a0a0a" fill-opacity=".05"><circle cx="360.0" cy="232.0" r="3.2"/><circle cx="357.8" cy="241.5" r="3.2"/><circle cx="351.7" cy="249.2" r="3.2"/><circle cx="342.9" cy="253.4" r="3.2"/><circle cx="333.1" cy="253.4" r="3.2"/><circle cx="324.3" cy="249.2" r="3.2"/><circle cx="318.2" cy="241.5" r="3.2"/><circle cx="316.0" cy="232.0" r="3.2"/><circle cx="318.2" cy="222.5" r="3.2"/><circle cx="324.3" cy="214.8" r="3.2"/><circle cx="333.1" cy="210.6" r="3.2"/><circle cx="342.9" cy="210.6" r="3.2"/><circle cx="351.7" cy="214.8" r="3.2"/><circle cx="357.8" cy="222.5" r="3.2"/></g>
+<path d="M338 254v14M332 276l6-8l6 8"/>
+<!-- gerbang / mihrab -->
+<g transform="translate(62 338)">
+  <path d="M-20 34v-36q0-22 20-34q20 12 20 34v36z"/><path d="M-11 34v-30q0-12 11-20q11 8 11 20v30"/>
+</g>
+<!-- ketupat -->
+<g transform="translate(196 330)">
+  <path d="M0 -22l22 22l-22 22l-22-22z"/><path d="M-11 -11l22 22M11 -11l-22 22"/><path d="M0 22q-4 10-10 14M0 22q4 10 10 14"/>
+</g>
+<!-- bintang 8 kecil -->
+<g transform="translate(320 345)"><rect x="-9" y="-9" width="18" height="18"/><rect x="-9" y="-9" width="18" height="18" transform="rotate(45)"/></g>
+<g transform="translate(140 120)"><rect x="-7" y="-7" width="14" height="14"/><rect x="-7" y="-7" width="14" height="14" transform="rotate(45)"/></g>
+<path d="M276 300q2 6 7 8q-5 2-7 8q-2-6-7-8q5-2 7-8z"/>
+<path d="M140 288q2 6 7 8q-5 2-7 8q-2-6-7-8q5-2 7-8z"/>
+<g stroke="none" fill="#0a0a0a" fill-opacity=".05"><circle cx="30" cy="150" r="2.6"/><circle cx="160" cy="170" r="2.2"/><circle cx="270" cy="150" r="2.6"/><circle cx="380" cy="300" r="2.2"/><circle cx="380" cy="20" r="2.6"/><circle cx="120" cy="380" r="2.2"/><circle cx="260" cy="385" r="2.6"/></g>
 </g></svg>
