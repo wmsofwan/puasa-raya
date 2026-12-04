@@ -37,6 +37,17 @@ const PRODUK = {
   },
 ```
 
+**Beberapa senarai dalam satu kategori** (contohnya A7 dan A6 dalam "Saiz Kecil"). Butang lompat untuk setiap senarai akan muncul di atas halaman:
+
+```js
+  "santapan-rohani/al-quran/mushaf/saiz-kecil": {
+    seksyen: [
+      { label: "Saiz A7", tajuk: "...", subtajuk: "...", kriteria: [...], produk: [...] },
+      { label: "Saiz A6", tajuk: "...", subtajuk: "...", kriteria: [...], produk: [...] },
+    ],
+  },
+```
+
 - Bilangan produk setiap kategori tiada had.
 - Produk yang tiada `nama` atau `link` tidak dipaparkan.
 - Perhatikan tanda koma (`,`) dan tanda petik (`"`). Kalau satu tertinggal, website akan kosong.

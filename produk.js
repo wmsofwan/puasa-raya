@@ -19,39 +19,73 @@
 const TUNJUK_KATEGORI_KOSONG = true;
 
 const PRODUK = {
-  // Bentuk lengkap: tajuk, subtajuk dan kriteria sendiri untuk halaman kategori
+  // Beberapa senarai dalam satu kategori (setiap satu ada tajuk, kriteria & produk sendiri)
   "santapan-rohani/al-quran/mushaf/saiz-kecil": {
-    tajuk: "4 Pilihan Al-Quran Saiz A7 Bawah RM30",
-    subtajuk: "Muat masuk poket Baju Melayu",
-    kriteria: [
-      "Al-Quran berzip (elak daripada mudah basah)",
-      "Dah terjual sekurang-kurangnya 250 naskhah (dipercayai)",
-      "Rating produk 4.9 ⭐ dan ke atas (berkualiti)",
-    ],
-    produk: [
+    seksyen: [
       {
-        nama: "Al-Quran Suhuf Tajwid Plus Hafalan A7",
-        gambar: "gambar/produk/quran-a7-1.jpg",
-        ulasan: "Tajwid warna",
-        link: "https://s.shopee.com.my/7pvKSkrcl4",
+        label: "Saiz A7",
+        tajuk: "4 Pilihan Al-Quran Saiz A7 Bawah RM30",
+        subtajuk: "Muat masuk poket Baju Melayu",
+        kriteria: [
+          "Al-Quran berzip (elak daripada mudah basah)",
+          "Dah terjual sekurang-kurangnya 250 naskhah (dipercayai)",
+          "Rating produk 4.9 ⭐ dan ke atas (berkualiti)",
+        ],
+        produk: [
+          {
+            nama: "Al-Quran Suhuf Tajwid Plus Hafalan A7",
+            gambar: "gambar/produk/quran-a7-1.jpg",
+            ulasan: "Tajwid warna",
+            link: "https://s.shopee.com.my/7pvKSkrcl4",
+          },
+          {
+            nama: "Al-Quran Al-Karim Mini Saiz Poket Berzip",
+            gambar: "gambar/produk/quran-a7-2.jpg",
+            ulasan: "Lulus KDN",
+            link: "https://s.shopee.com.my/LpJX0gOie",
+          },
+          {
+            nama: "Al-Quran Al-Mitsaq A7 Tilawah Tajwid Warna",
+            gambar: "gambar/produk/quran-a7-3.jpg",
+            ulasan: "Cover design lawa",
+            link: "https://s.shopee.com.my/3LSv6YgCQr",
+          },
+          {
+            nama: "Al-Quran Hufaz Saku A7 Cordoba",
+            gambar: "gambar/produk/quran-a7-4.jpg",
+            ulasan: "Al-Quran 5 blok warna (untuk memudahkan hafalan)",
+            link: "https://s.shopee.com.my/40ibtomgUM",
+          },
+        ],
       },
       {
-        nama: "Al-Quran Al-Karim Mini Saiz Poket Berzip",
-        gambar: "gambar/produk/quran-a7-2.jpg",
-        ulasan: "Lulus KDN",
-        link: "https://s.shopee.com.my/LpJX0gOie",
-      },
-      {
-        nama: "Al-Quran Al-Mitsaq A7 Tilawah Tajwid Warna",
-        gambar: "gambar/produk/quran-a7-3.jpg",
-        ulasan: "Cover design lawa",
-        link: "https://s.shopee.com.my/3LSv6YgCQr",
-      },
-      {
-        nama: "Al-Quran Hufaz Saku A7 Cordoba",
-        gambar: "gambar/produk/quran-a7-4.jpg",
-        ulasan: "Al-Quran 5 blok warna (untuk memudahkan hafalan)",
-        link: "https://s.shopee.com.my/40ibtomgUM",
+        label: "Saiz A6",
+        tajuk: "3 Pilihan Al-Quran Saiz A6 Bawah RM30",
+        subtajuk: "Besar tapak tangan",
+        kriteria: [
+          "Seller penjual Al-Quran dan buku-buku agama",
+          "Rating produk 4.9 ⭐ dan ke atas (berkualiti)",
+        ],
+        produk: [
+          {
+            nama: "Al-Quran Mushaf At-Tajwid A6 Ummul Qura (Berzip)",
+            gambar: "gambar/produk/quran-a6-1.jpg",
+            ulasan: "Nota tajwid dalam tulisan rumi (sesuai untuk yang masih dalam pembelajaran ilmu tajwid)",
+            link: "https://s.shopee.com.my/2LaNyMqTEl",
+          },
+          {
+            nama: "Al-Quran Al-Huffaz Saiz A6",
+            gambar: "gambar/produk/quran-a6-2.jpg",
+            ulasan: "5 blok warna (untuk memudahkan hafalan)",
+            link: "https://s.shopee.com.my/50b99IIgfy",
+          },
+          {
+            nama: "Al-Quran Hilmi A6 Tanpa Terjemahan",
+            gambar: "gambar/produk/quran-a6-3.jpg",
+            ulasan: "Soft cover ada, hard cover ada",
+            link: "https://s.shopee.com.my/AUw5hQtR3I",
+          },
+        ],
       },
     ],
   },

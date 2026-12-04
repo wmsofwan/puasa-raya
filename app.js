@@ -28,10 +28,13 @@
         nod.bilProduk = nod.anak.reduce((a, n) => a + n.bilProduk, 0);
       } else {
         kunciDipakai.add(nod.kunci);
-        // Entri boleh jadi senarai produk, atau objek { tajuk, subtajuk, kriteria, produk }
+        // Entri boleh jadi: senarai produk, { tajuk, subtajuk, kriteria, produk },
+        // atau { seksyen: [ { label, tajuk, subtajuk, kriteria, produk }, ... ] }
         const entri = PRODUK[nod.kunci];
-        nod.info = entri && !Array.isArray(entri) ? entri : {};
-        nod.produk = (Array.isArray(entri) ? entri : nod.info.produk || []).filter(adaIsi);
+        const sek = !entri ? [] : Array.isArray(entri) ? [{ produk: entri }] : entri.seksyen || [entri];
+        nod.seksyen = sek.map((x) => ({ ...x, produk: (x.produk || []).filter(adaIsi) }));
+        nod.info = nod.seksyen.length === 1 ? nod.seksyen[0] : {};
+        nod.produk = nod.seksyen.flatMap((x) => x.produk);
         nod.bilProduk = nod.produk.length;
       }
       return nod;
@@ -127,15 +130,33 @@
     };
   }
 
+  const kotakKriteria = (k) => k && k.length
+    ? `<div class="kriteria"><h2>Kriteria pilihan saya</h2><ul>${k.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>`
+    : "";
+  const senaraiProduk = (p) => p.length
+    ? `<div class="produk-senarai">${p.map(kadProduk).join("")}</div>`
+    : `<div class="kosong-kotak"><div aria-hidden="true">🛍️</div><p>Akan dikemas kini</p><small>Produk untuk kategori ini sedang dipilih.</small></div>`;
+
   function halamanHujung(nod) {
-    const isi = nod.produk.length
-      ? `<div class="produk-senarai">${nod.produk.map(kadProduk).join("")}</div>`
-      : `<div class="kosong-kotak"><div aria-hidden="true">🛍️</div><p>Akan dikemas kini</p><small>Produk untuk kategori ini sedang dipilih.</small></div>`;
-    const k = nod.info.kriteria;
-    const kriteria = k && k.length
-      ? `<div class="kriteria"><h2>Kriteria pilihan saya</h2><ul>${k.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>`
-      : "";
     const kunci = UJIAN ? `<div class="kunci">Kunci untuk produk.js: <code>"${esc(nod.kunci)}"</code></div>` : "";
+    if (nod.seksyen.length > 1) {
+      // Beberapa senarai dalam satu kategori: butang lompat + satu bahagian setiap senarai
+      const lompat = `<div class="lompat">${nod.seksyen.map((x, i) =>
+        `<button type="button" data-ke="s-${i}">${esc(x.label || x.tajuk || `Senarai ${i + 1}`)}</button>`).join("")}</div>`;
+      const bahagian = nod.seksyen.map((x, i) => `
+        <section class="seksyen" id="s-${i}">
+          ${x.tajuk ? `<h2>${esc(x.tajuk)}</h2>` : ""}
+          ${x.subtajuk ? `<p class="sub">${esc(x.subtajuk)}</p>` : ""}
+          ${kotakKriteria(x.kriteria)}
+          ${senaraiProduk(x.produk)}
+        </section>`).join("");
+      return {
+        tajuk: `${rantai(nod).slice(-2).map((n) => n.nama).join(" › ")} — ${NAMA_LAMAN}`,
+        html: `${nav(nod)}${tajuk(nod, `${nod.produk.length} pilihan saya dalam ${nod.seksyen.length} senarai`)}${lompat}${bahagian}${kunci}`,
+      };
+    }
+    const isi = senaraiProduk(nod.produk);
+    const kriteria = kotakKriteria(nod.info.kriteria);
     return {
       tajuk: `${nod.info.tajuk || rantai(nod).map((n) => n.nama).join(" › ")} — ${NAMA_LAMAN}`,
       html: `${nav(nod)}${tajuk(nod, nod.info.subtajuk ? esc(nod.info.subtajuk) : nod.produk.length ? `${nod.produk.length} pilihan saya` : "")}${kriteria}${isi}${kunci}`,
@@ -173,6 +194,18 @@
     hashSemasa = location.hash;
     window.scrollTo(0, kedudukanScroll[hashSemasa] || 0);
   }
+
+  // Butang lompat ke seksyen (tidak menukar link halaman)
+  app.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-ke]");
+    if (!b) return;
+    const sasaran = document.getElementById(b.dataset.ke);
+    if (!sasaran) return;
+    // Kecilkan header dulu (animasi ~200ms) supaya kedudukan seksyen tidak teranjak
+    const sudahKecil = header.classList.contains("kecil");
+    header.classList.add("kecil");
+    setTimeout(() => sasaran.scrollIntoView({ behavior: "smooth", block: "start" }), sudahKecil ? 0 : 230);
+  });
 
   window.addEventListener("hashchange", () => {
     kedudukanScroll[hashSemasa] = window.scrollY;

@@ -164,6 +164,22 @@ img { display: block; max-width: 100%; }
 .kriteria li { position: relative; padding-left: 26px; font-size: .9rem; line-height: 1.45; }
 .kriteria li::before { content: "✓"; position: absolute; left: 0; top: 1px; width: 18px; height: 18px; border-radius: 50%; background: var(--hijau); color: var(--hitam); font-size: .7rem; font-weight: 700; display: grid; place-items: center; }
 
+/* Beberapa senarai dalam satu kategori */
+.lompat { display: flex; gap: 8px; flex-wrap: wrap; margin: -6px 0 8px; }
+.lompat button {
+  font: inherit; font-size: .88rem; font-weight: 600; color: var(--hitam);
+  min-height: 44px; padding: 0 20px; border: 0; border-radius: 999px; cursor: pointer;
+  background: var(--putih); box-shadow: var(--bayang);
+  transition: transform var(--laju), background var(--laju);
+}
+.lompat button:active { transform: scale(.95); background: var(--hijau); }
+@media (hover: hover) { .lompat button:hover { background: var(--hijau-lembut); } }
+.seksyen { padding-top: 26px; scroll-margin-top: 76px; }
+.seksyen + .seksyen { margin-top: 30px; border-top: 1px solid var(--garis); }
+.seksyen > h2 { font-size: 1.3rem; font-weight: 700; letter-spacing: -.015em; line-height: 1.3; }
+.seksyen .sub { color: var(--kelabu); font-size: .9rem; margin: 4px 0 16px; }
+.seksyen > h2 + .kriteria, .seksyen > h2 + .produk-senarai { margin-top: 14px; }
+
 /* ---------- Footer ---------- */
 .footer {
   text-align: center; color: var(--kelabu);
