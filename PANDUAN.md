@@ -3,33 +3,46 @@
 ## Struktur fail
 | Fail | Fungsi | Perlu edit? |
 |---|---|---|
-| `data.js` | Semua kumpulan, kategori dan produk | **Ya — hanya fail ini** |
+| `struktur.js` | Susunan kategori (sehingga 4 tingkat) | Bila nak tambah, buang atau tukar nama kategori |
+| `produk.js` | Semua produk, dan suis mod ujian | **Ya, untuk tambah produk** |
 | `gambar/produk/` | Letak gambar produk di sini | Ya (tambah gambar) |
 | `index.html`, `style.css`, `app.js` | Rupa dan fungsi website | Tidak |
 
 ## Cara tambah produk
-1. Simpan gambar produk dalam `gambar/produk/`. Guna nama ringkas tanpa jarak, contohnya `baju-melayu-1.jpg`. Gambar segi empat sama (contohnya 800×800) paling cantik.
-2. Buka `data.js` dan cari kategori, contohnya `Baju Melayu Bawah RM100`.
-3. Tukar `produk: kosong()` kepada:
+1. Buka kategori itu di website. Di bahagian bawah halaman ada kotak **"Kunci untuk produk.js"**, contohnya `"pakaian/lelaki/kurta/kurta-labuh"`.
+2. Simpan gambar produk dalam `gambar/produk/`. Guna nama ringkas tanpa jarak, contohnya `kurta-labuh-1.jpg`. Gambar segi empat sama (contohnya 800×800) paling cantik.
+3. Dalam `produk.js`, tambah kunci itu bersama senarai produknya:
 
 ```js
-produk: [
-  { nama: "Nama produk 1", gambar: "gambar/produk/baju-melayu-1.jpg", ulasan: "Kenapa saya pilih.", link: "https://link-affiliate-anda" },
-  { nama: "Nama produk 2", gambar: "gambar/produk/baju-melayu-2.jpg", ulasan: "...", link: "https://..." },
-  { nama: "Nama produk 3", gambar: "gambar/produk/baju-melayu-3.jpg", ulasan: "...", link: "https://..." },
-  { nama: "Nama produk 4", gambar: "gambar/produk/baju-melayu-4.jpg", ulasan: "...", link: "https://..." },
-  { nama: "Nama produk 5", gambar: "gambar/produk/baju-melayu-5.jpg", ulasan: "...", link: "https://..." },
-]
+const PRODUK = {
+  "pakaian/lelaki/baju-melayu/moden-slim-fit": [ ... ],   // yang sedia ada
+
+  "pakaian/lelaki/kurta/kurta-labuh": [
+    { nama: "Nama produk", gambar: "gambar/produk/kurta-labuh-1.jpg", ulasan: "Kenapa saya pilih.", link: "https://link-affiliate-anda" },
+    { nama: "Produk kedua", gambar: "gambar/produk/kurta-labuh-2.jpg", ulasan: "...", link: "https://..." },
+  ],
+};
 ```
 
-Produk yang tiada `nama` atau `link` akan dipaparkan sebagai "Akan dikemas kini".
-Perhatikan tanda koma (`,`) dan tanda petik (`"`). Kalau satu tertinggal, website akan kosong.
+- Bilangan produk setiap kategori tiada had.
+- Produk yang tiada `nama` atau `link` tidak dipaparkan.
+- Perhatikan tanda koma (`,`) dan tanda petik (`"`). Kalau satu tertinggal, website akan kosong.
+- Kalau kunci salah taip, halaman utama akan tunjuk kotak amaran kuning (hanya semasa mod ujian).
+
+## Mod ujian dan mod lancar
+Di atas `produk.js`:
+- `const TUNJUK_KATEGORI_KOSONG = true;` = **mod ujian**: semua kategori dipaparkan; yang kosong tertulis "Akan dikemas kini", dan kunci produk ditunjukkan.
+- `const TUNJUK_KATEGORI_KOSONG = false;` = **mod lancar**: kategori yang belum ada produk disembunyikan, dan kunci tidak ditunjukkan.
+
+## Cara ubah kategori (`struktur.js`)
+- Teks biasa `"Kad Raya"` = kategori hujung (tempat produk).
+- `{ nama: "Kurta", anak: ["Kurta Pendek", "Kurta Labuh"] }` = kategori yang ada sub-kategori.
+- **Menukar nama kategori juga menukar link dan kuncinya.** Kalau kategori itu dah ada produk, kemas kini kunci dalam `produk.js` sekali.
 
 ## Link untuk dikongsi
-Setiap kategori ada link sendiri yang boleh diletak di bio atau video. Contohnya:
-- Halaman utama: `https://nama-anda.pages.dev/`
-- Kumpulan: `https://nama-anda.pages.dev/#/lelaki`
-- Kategori: `https://nama-anda.pages.dev/#/lelaki/baju-melayu-bawah-rm100`
+Setiap kategori ada link sendiri, contohnya:
+- Halaman utama: `https://puasa-raya.pages.dev/`
+- Kategori: `https://puasa-raya.pages.dev/#/pakaian/lelaki/baju-melayu/moden-slim-fit`
 
 ## Hosting percuma: GitHub + Cloudflare Pages
 1. Daftar akaun di github.com, kemudian buat repo baharu (contohnya `puasa-raya`). Upload semua fail dalam folder ini (atau saya boleh push untuk anda).

@@ -111,12 +111,6 @@ img { display: block; max-width: 100%; }
 }
 .baris:active { transform: scale(.98); }
 @media (hover: hover) { .baris:hover { transform: translateY(-1px); box-shadow: 0 2px 4px rgba(0,0,0,.04), 0 8px 22px rgba(0,0,0,.07); } }
-.baris .nombor {
-  flex: none; width: 38px; height: 38px; border-radius: 12px;
-  display: grid; place-items: center;
-  background: var(--hitam); color: var(--hijau);
-  font-weight: 700; font-size: .95rem;
-}
 .baris .teks { flex: 1; min-width: 0; }
 .baris h2 { font-size: .95rem; font-weight: 600; line-height: 1.3; }
 .baris small { color: var(--kelabu); font-size: .76rem; }
@@ -134,14 +128,6 @@ img { display: block; max-width: 100%; }
 .produk .gambar { aspect-ratio: 1 / 1; background: #f1f1ef; }
 .produk .gambar img { width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 300ms ease; }
 .produk .gambar img.siap { opacity: 1; }
-.produk .kedudukan {
-  position: absolute; top: 12px; left: 12px;
-  width: 36px; height: 36px; border-radius: 50%;
-  display: grid; place-items: center;
-  background: var(--hitam); color: var(--hijau);
-  font-weight: 700; font-size: .95rem;
-  box-shadow: 0 2px 8px rgba(0,0,0,.15);
-}
 .produk .isi { padding: 16px 16px 18px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
 .produk h3 { font-size: 1rem; font-weight: 600; line-height: 1.35; }
 .produk p { color: #444; font-size: .9rem; flex: 1; }
@@ -156,11 +142,20 @@ img { display: block; max-width: 100%; }
 .butang:active { transform: scale(.97); filter: brightness(.95); }
 @media (hover: hover) { .butang:hover { filter: brightness(.96); } }
 
-.produk.kosong .gambar { display: grid; place-items: center; color: #c4c4c4; font-size: 2.4rem; }
-.produk.kosong h3 { color: #a9a9a9; font-weight: 500; }
 
 .tiada { text-align: center; padding: 60px 10px; color: var(--kelabu); }
 .tiada a { display: inline-block; margin-top: 14px; padding: 12px 22px; border-radius: 14px; background: var(--hijau); color: var(--hitam); font-weight: 600; }
+
+.tajuk .label-induk { display: block; font-size: .72rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--hijau-gelap); margin-bottom: 2px; }
+
+.kosong-kotak { text-align: center; padding: 48px 20px; background: var(--putih); border-radius: var(--bucu); box-shadow: var(--bayang); color: var(--kelabu); }
+.kosong-kotak div { font-size: 2.4rem; margin-bottom: 8px; opacity: .6; }
+.kosong-kotak p { color: var(--hitam); font-weight: 600; }
+.kosong-kotak small { font-size: .82rem; }
+
+.kunci, .amaran { margin-top: 24px; padding: 12px 14px; border-radius: 12px; font-size: .76rem; color: var(--kelabu); border: 1px dashed #d6d6d6; word-break: break-all; }
+.amaran { margin: 0 0 18px; color: #8a4b00; background: #fff7e8; border-color: #f1c27d; }
+.kunci code, .amaran code { color: var(--hitam); font-size: .8rem; }
 
 /* ---------- Footer ---------- */
 .footer {
