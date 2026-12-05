@@ -217,6 +217,48 @@ const PRODUK = {
     ],
   },
 
+  "santapan-rohani/kelengkapan-ibadah/sejadah/biasa": {
+    tajuk: "5 Pilihan Terbaik Sejadah Yang Sangat Selesa",
+    subtajuk: "Yang ada sakit lutut boleh tengok sini",
+    kriteria: [
+      "Dah terjual sekurang-kurangnya 200 unit",
+      "Sesuai untuk dijadikan hadiah",
+      "Rating produk 4.9 ⭐ ke atas",
+    ],
+    produk: [
+      {
+        nama: "Sejadah Nawaitu Square Alila (Memory Foam, Dengan Kotak)",
+        gambar: "gambar/produk/sejadah-1.jpg",
+        ulasan: "Tengok dengan mata pun terasa selesanya",
+        link: "https://s.shopee.com.my/5AuaFRJWPx",
+      },
+      {
+        nama: "Sejadah Dunlopillo Tebal (Hamper Dengan Kotak)",
+        gambar: "gambar/produk/sejadah-2.jpg",
+        ulasan: "Syarikat buat tilam keluarkan sejadah, bayangkan..",
+        link: "https://s.shopee.com.my/3VmMGVRn6n",
+      },
+      {
+        nama: "Mikael Sujud Sejadah Raudhah 22mm (Special Edition)",
+        gambar: "gambar/produk/sejadah-3.jpg",
+        ulasan: "Raudhah-inspired",
+        link: "https://s.shopee.com.my/1151I7aSNm",
+      },
+      {
+        nama: "Nusuki Sejadah Memory Foam 25mm (Buatan Madinah)",
+        gambar: "gambar/produk/sejadah-4.jpg",
+        ulasan: "Siapa pernah pakai akan tahu tahap selesa sejadah ini",
+        link: "https://s.shopee.com.my/7AfedYZa3E",
+      },
+      {
+        nama: "Naelofar Sakina Sejadah",
+        gambar: "gambar/produk/sejadah-5.jpg",
+        ulasan: "Material sejadah ini memang selesa",
+        link: "https://s.shopee.com.my/40icrtwAdS",
+      },
+    ],
+  },
+
   // Bentuk ringkas: senarai produk sahaja
   "pakaian/lelaki/baju-melayu/moden-slim-fit": [
     {
