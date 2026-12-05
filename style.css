@@ -16,7 +16,7 @@
 html { -webkit-text-size-adjust: 100%; }
 body {
   font-family: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
-  background: var(--latar) url("gambar/doodle-latar.svg") 0 0 / 400px repeat;
+  background: var(--latar) url("gambar/doodle-latar.svg") 0 0 / 420px repeat;
   color: var(--hitam);
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
@@ -38,7 +38,7 @@ img { display: block; max-width: 100%; }
   padding-top: max(18px, env(safe-area-inset-top));
   background:
     radial-gradient(ellipse 260px 120px at 50% 50%, #0a0a0a 35%, rgba(10,10,10,0) 100%),
-    url("gambar/doodle-banner.svg") center / 320px repeat,
+    url("gambar/doodle-banner.svg") center / 340px repeat,
     #0a0a0a;
   border-radius: 0 0 26px 26px;
   box-shadow: 0 6px 24px rgba(0,0,0,.12);

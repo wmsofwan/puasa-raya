@@ -24,7 +24,6 @@ const STRUKTUR = [
       "Sejadah",
       "Telekung",
       "Tasbih",
-      "Beg Masjid",
     ]},
   ]},
 
