@@ -22,7 +22,7 @@ const STRUKTUR = [
     ]},
     { nama: "Kelengkapan Ibadah", anak: [
       "Sejadah",
-      { nama: "Telekung", anak: ["Dewasa", "Kanak-kanak", "Travel"] },
+      "Telekung",
       { nama: "Tasbih", anak: ["Biasa", "Digital"] },
       "Beg Masjid",
     ]},
