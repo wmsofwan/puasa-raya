@@ -327,6 +327,42 @@ const PRODUK = {
     ],
   },
 
+  "santapan-rohani/kelengkapan-ibadah/tasbih": {
+    tajuk: "4 Pilihan Terbaik Tasbih Digital Paling Canggih",
+    subtajuk: "Smart Ring",
+    kriteria: [
+      "Waterproof",
+      "Product rating 4.9 ⭐ dan ke atas",
+      "Bateri tahan sekurang-kurangnya 3 hari",
+    ],
+    produk: [
+      {
+        nama: "Weslamic NAWA Tasbih Digital Smart Ring",
+        gambar: "gambar/produk/tasbih-1.jpg",
+        ulasan: "Ada solat reminder",
+        link: "https://s.shopee.com.my/4LLTjmhVHA",
+      },
+      {
+        nama: "iQibla Zikr Ring Lite S",
+        gambar: "gambar/produk/tasbih-2.jpg",
+        ulasan: "1 year warranty",
+        link: "https://s.shopee.com.my/4qHkKsAl2x",
+      },
+      {
+        nama: "Carabat AI Smart Ring (With Screen)",
+        gambar: "gambar/produk/tasbih-3.jpg",
+        ulasan: "Ada heart rate monitor",
+        link: "https://s.shopee.com.my/7pvLuWmtzd",
+      },
+      {
+        nama: "FJINP Zikir Ring",
+        gambar: "gambar/produk/tasbih-4.jpg",
+        ulasan: "Ada screen scrolling",
+        link: "https://s.shopee.com.my/AKcgtFXXco",
+      },
+    ],
+  },
+
   // Bentuk ringkas: senarai produk sahaja
   "pakaian/lelaki/baju-melayu/moden-slim-fit": [
     {
