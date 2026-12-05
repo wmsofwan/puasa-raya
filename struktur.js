@@ -21,7 +21,7 @@ const STRUKTUR = [
       "Iqra' & Muqaddam",
     ]},
     { nama: "Kelengkapan Ibadah", anak: [
-      { nama: "Sejadah", anak: ["Biasa", "Travel", "Kanak-kanak"] },
+      "Sejadah",
       { nama: "Telekung", anak: ["Dewasa", "Kanak-kanak", "Travel"] },
       { nama: "Tasbih", anak: ["Biasa", "Digital"] },
       "Beg Masjid",

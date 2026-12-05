@@ -217,7 +217,7 @@ const PRODUK = {
     ],
   },
 
-  "santapan-rohani/kelengkapan-ibadah/sejadah/biasa": {
+  "santapan-rohani/kelengkapan-ibadah/sejadah": {
     tajuk: "5 Pilihan Terbaik Sejadah Yang Sangat Selesa",
     subtajuk: "Yang ada sakit lutut boleh tengok sini",
     kriteria: [
