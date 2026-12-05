@@ -152,7 +152,7 @@
         return `
         <section class="seksyen">
           <button type="button" class="seksyen-kepala" aria-expanded="false" aria-controls="s-${i}">
-            <span class="lencana" aria-hidden="true">${esc(lencana)}</span>
+            <span class="lencana${lencana.length > 3 ? " panjang" : ""}" aria-hidden="true">${esc(lencana)}</span>
             <span class="teks">
               <h2>${escTajuk(x.tajuk || x.label || `Senarai ${i + 1}`)}</h2>
               ${x.subtajuk ? `<small>${esc(x.subtajuk)}</small>` : ""}
