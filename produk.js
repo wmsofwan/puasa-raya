@@ -259,6 +259,38 @@ const PRODUK = {
     ],
   },
 
+  "santapan-rohani/kelengkapan-ibadah/telekung": {
+    tajuk: "3 Pilihan Terbaik Telekung Nak Berqiamullail Harga RM70 - RM100",
+    subtajuk: "Moga memudahkan untuk mendapat khusyuk",
+    kriteria: [
+      "Dah terjual sekurang-kurangnya 5,000 unit",
+      "Sesuai untuk dijadikan hadiah",
+      "Sekurang-kurangnya 1,500 ulasan",
+      "Rating produk 4.9 ⭐ ke atas",
+      "Disertakan beg telekung (mudah nak ke sana ke sini)",
+    ],
+    produk: [
+      {
+        nama: "Telekung Nuha TravelEasy by Hiqmah (Cotton Micro Premium)",
+        gambar: "gambar/produk/telekung-1.jpg",
+        ulasan: "Banyak warna pastel",
+        link: "https://s.shopee.com.my/70METYzdHl",
+      },
+      {
+        nama: "Telekung Ameena Pleated Premium (Ironless)",
+        gambar: "gambar/produk/telekung-2.jpg",
+        ulasan: "Ironless dan stretchable",
+        link: "https://s.shopee.com.my/2qWfW3LcZm",
+      },
+      {
+        nama: "Telekung Camellita-X by Zara Awliya (Free Beg & Kotak)",
+        gambar: "gambar/produk/telekung-3.jpg",
+        ulasan: "Dah terjual 30,000 unit",
+        link: "https://s.shopee.com.my/6An7UJ59M7",
+      },
+    ],
+  },
+
   // Bentuk ringkas: senarai produk sahaja
   "pakaian/lelaki/baju-melayu/moden-slim-fit": [
     {
