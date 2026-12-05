@@ -15,10 +15,10 @@ const STRUKTUR = [
       "Al-Quran Terjemahan",
     ]},
     { nama: "Buku", anak: [
-      { nama: "Agama", anak: ["Fiqh", "Akidah", "Hadis", "Sirah"] },
-      "Motivasi & Pembangunan Diri",
-      { nama: "Kanak-kanak Islamik", anak: ["Kisah Nabi", "Buku Doa", "Buku Aktiviti"] },
-      "Iqra' & Muqaddam",
+      "Tadabbur Al-Quran",
+      "Sirah Nabi",
+      "Ramadhan",
+      "Aidilfitri",
     ]},
     { nama: "Kelengkapan Ibadah", anak: [
       "Sejadah",
