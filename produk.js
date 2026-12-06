@@ -364,30 +364,87 @@ const PRODUK = {
   },
 
   "santapan-rohani/buku/tadabbur-al-quran": {
-    tajuk: "3 Pilihan Terbaik Buku Sinopsis 30 Juzu' Al-Quran",
-    subtajuk: "Sesuai untuk kita membiasakan diri kita dengan kisah dan apa yang dibawa dalam Al-Quran",
-    kriteria: [
-      "Product rating 5.0 ⭐",
-      "Sekurang-kurangnya 1.3k ulasan",
-    ],
-    produk: [
+    seksyen: [
       {
-        nama: "Tadabbur 30 (Sinopsis Tadabbur 30 Juz + 114 Surah)",
-        gambar: "gambar/produk/tadabbur-1.jpg",
-        ulasan: "Ada tadabbur 4 musim emosi",
-        link: "https://s.shopee.com.my/70MGB3cH9c",
+        lencana: "30 Juz",
+        tajuk: "3 Pilihan Terbaik Buku Sinopsis 30 Juzu' Al-Quran",
+        subtajuk: "Sesuai untuk kita membiasakan diri kita dengan kisah dan apa yang dibawa dalam Al-Quran",
+        kriteria: [
+          "Product rating 5.0 ⭐",
+          "Sekurang-kurangnya 1.3k ulasan",
+        ],
+        produk: [
+          {
+            nama: "Tadabbur 30 (Sinopsis Tadabbur 30 Juz + 114 Surah)",
+            gambar: "gambar/produk/tadabbur-1.jpg",
+            ulasan: "Ada tadabbur 4 musim emosi",
+            link: "https://s.shopee.com.my/70MGB3cH9c",
+          },
+          {
+            nama: "Sinopsis 30 Juzuk (Tadabbur Centre)",
+            gambar: "gambar/produk/tadabbur-2.jpg",
+            ulasan: "Ada QR untuk video kuliah",
+            link: "https://s.shopee.com.my/2qWhDUlWKa",
+          },
+          {
+            nama: "Surat Cinta Dari Tuhan (Sinopsis Tadabbur 30 Juz Al-Quran)",
+            gambar: "gambar/produk/tadabbur-3.jpg",
+            ulasan: "Tadabbur 5 ayat pilihan untuk setiap juzu'",
+            link: "https://s.shopee.com.my/60TizPkEzG",
+          },
+        ],
       },
       {
-        nama: "Sinopsis 30 Juzuk (Tadabbur Centre)",
-        gambar: "gambar/produk/tadabbur-2.jpg",
-        ulasan: "Ada QR untuk video kuliah",
-        link: "https://s.shopee.com.my/2qWhDUlWKa",
-      },
-      {
-        nama: "Surat Cinta Dari Tuhan (Sinopsis Tadabbur 30 Juz Al-Quran)",
-        gambar: "gambar/produk/tadabbur-3.jpg",
-        ulasan: "Tadabbur 5 ayat pilihan untuk setiap juzu'",
-        link: "https://s.shopee.com.my/60TizPkEzG",
+        lencana: "Surah",
+        tajuk: "7 Pilihan Terbaik Tadabbur Surah Pilihan",
+        subtajuk: "Apa yang Tuhanku nak sampaikan padaku?",
+        kriteria: [
+          "Product rating 4.9 ⭐ dan ke atas",
+        ],
+        produk: [
+          {
+            nama: "Kompas Surah Al-Fatihah: Tafsir Mendalam 7 Ayat Menuju Khusyuk Solat",
+            gambar: "gambar/produk/tadabbur-4.jpg",
+            ulasan: "Surah Al-Fatihah",
+            link: "https://s.shopee.com.my/5qAIoN61hN",
+          },
+          {
+            nama: "Tadabbur Juz Amma: Bila Surah-surah Pendek Berbicara",
+            gambar: "gambar/produk/tadabbur-5.jpg",
+            ulasan: "Surah dalam Juz Amma",
+            link: "https://s.shopee.com.my/9fN1NUlDhY",
+          },
+          {
+            nama: "Tadabbur & Aplikasi Surah Yusuf (Fazrul Ismail)",
+            gambar: "gambar/produk/tadabbur-6.jpg",
+            ulasan: "Surah Yusuf",
+            link: "https://s.shopee.com.my/4fyLQMFtkQ",
+          },
+          {
+            nama: "Tadabbur Surah Yasin: Tentang Makna Kehidupan dan Kematian",
+            gambar: "gambar/produk/tadabbur-7.jpg",
+            ulasan: "Surah Yasin",
+            link: "https://s.shopee.com.my/4VevE6XGPL",
+          },
+          {
+            nama: "Tadabbur Surah Al-Mulk (Edisi Kemas Kini)",
+            gambar: "gambar/produk/tadabbur-8.jpg",
+            ulasan: "Surah Al-Mulk",
+            link: "https://s.shopee.com.my/3g5oEczceC",
+          },
+          {
+            nama: "Tadabbur Surah Al-Ma'aarij",
+            gambar: "gambar/produk/tadabbur-9.jpg",
+            ulasan: "Surah Al-Maarij",
+            link: "https://s.shopee.com.my/5VXSQ20dR1",
+          },
+          {
+            nama: "Tadabbur Ad-Dhuha Hingga An-Nas",
+            gambar: "gambar/produk/tadabbur-10.jpg",
+            ulasan: "Surah Ad-Dhuha hingga An-Nas",
+            link: "https://s.shopee.com.my/1BOTG81QG1",
+          },
+        ],
       },
     ],
   },
