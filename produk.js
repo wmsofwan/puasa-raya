@@ -449,6 +449,40 @@ const PRODUK = {
     ],
   },
 
+  "santapan-rohani/buku/sirah-nabi": {
+    tajuk: "4 Pilihan Terbaik Buku Sirah Nabi Muhammad",
+    subtajuk: "Menelusuri kehidupan nabi kita",
+    kriteria: [
+      "Product rating 5.0 ⭐",
+    ],
+    produk: [
+      {
+        nama: "Surat Cinta dari Nabi (Adnin Roslan)",
+        gambar: "gambar/produk/sirah-1.jpg",
+        ulasan: "Sirah untuk pemula",
+        link: "https://s.shopee.com.my/907Kbn2JBm",
+      },
+      {
+        nama: "Ensiklopedia Sirah Kekasihku Muhammad",
+        gambar: "gambar/produk/sirah-2.jpg",
+        ulasan: "Dalam ada banyak gambar",
+        link: "https://s.shopee.com.my/30q7SqnWqV",
+      },
+      {
+        nama: "Ar-Rahiq Al-Makhtum: Sirah Nabawiyyah",
+        gambar: "gambar/produk/sirah-3.jpg",
+        ulasan: "Johan pertandingan antarabangsa menulis sirah 1978",
+        link: "https://s.shopee.com.my/3LSxrW6QZw",
+      },
+      {
+        nama: "Muhammad SAW: Hikmah dan Rahsia di Sebalik Peristiwa dalam Sirah Baginda",
+        gambar: "gambar/produk/sirah-4.jpg",
+        ulasan: "Di sebalik peristiwa sirah",
+        link: "https://s.shopee.com.my/qlct258uw",
+      },
+    ],
+  },
+
   // Bentuk ringkas: senarai produk sahaja
   "pakaian/lelaki/baju-melayu/moden-slim-fit": [
     {
