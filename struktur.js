@@ -17,8 +17,6 @@ const STRUKTUR = [
     { nama: "Buku", anak: [
       "Tadabbur Al-Quran",
       "Sirah Nabi",
-      "Ramadhan",
-      "Aidilfitri",
     ]},
     { nama: "Kelengkapan Ibadah", anak: [
       "Sejadah",
