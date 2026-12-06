@@ -363,6 +363,35 @@ const PRODUK = {
     ],
   },
 
+  "santapan-rohani/buku/tadabbur-al-quran": {
+    tajuk: "3 Pilihan Terbaik Buku Sinopsis 30 Juzu' Al-Quran",
+    subtajuk: "Sesuai untuk kita membiasakan diri kita dengan kisah dan apa yang dibawa dalam Al-Quran",
+    kriteria: [
+      "Product rating 5.0 ⭐",
+      "Sekurang-kurangnya 1.3k ulasan",
+    ],
+    produk: [
+      {
+        nama: "Tadabbur 30 (Sinopsis Tadabbur 30 Juz + 114 Surah)",
+        gambar: "gambar/produk/tadabbur-1.jpg",
+        ulasan: "Ada tadabbur 4 musim emosi",
+        link: "https://s.shopee.com.my/70MGB3cH9c",
+      },
+      {
+        nama: "Sinopsis 30 Juzuk (Tadabbur Centre)",
+        gambar: "gambar/produk/tadabbur-2.jpg",
+        ulasan: "Ada QR untuk video kuliah",
+        link: "https://s.shopee.com.my/2qWhDUlWKa",
+      },
+      {
+        nama: "Surat Cinta Dari Tuhan (Sinopsis Tadabbur 30 Juz Al-Quran)",
+        gambar: "gambar/produk/tadabbur-3.jpg",
+        ulasan: "Tadabbur 5 ayat pilihan untuk setiap juzu'",
+        link: "https://s.shopee.com.my/60TizPkEzG",
+      },
+    ],
+  },
+
   // Bentuk ringkas: senarai produk sahaja
   "pakaian/lelaki/baju-melayu/moden-slim-fit": [
     {
