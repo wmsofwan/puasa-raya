@@ -484,7 +484,7 @@ const PRODUK = {
   },
 
   // Bentuk ringkas: senarai produk sahaja
-  "pakaian/lelaki/baju-melayu/moden-slim-fit": [
+  "pakaian/lelaki/baju-melayu": [
     {
       nama: "Baju Melayu Slim Fit Kain Pearl Skin",
       gambar: "gambar/produk/baju-melayu-1.jpg",

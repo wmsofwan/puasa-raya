@@ -27,7 +27,7 @@ const STRUKTUR = [
 
   { nama: "Pakaian", ikon: "👔", anak: [
     { nama: "Lelaki", anak: [
-      { nama: "Baju Melayu", anak: ["Teluk Belanga", "Cekak Musang", "Moden/Slim Fit", "Johor"] },
+      "Baju Melayu",
       { nama: "Samping", anak: ["Songket", "Tenun", "Siap Pakai"] },
       { nama: "Kurta", anak: ["Kurta Pendek", "Kurta Labuh"] },
       { nama: "Jubah", anak: ["Jubah Arab", "Jubah Moden"] },
