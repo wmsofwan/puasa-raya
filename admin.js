@@ -83,21 +83,26 @@
           ${d.halaman.length ? `<ol class="stat-senarai">${d.halaman.map((x) => `<li><span>${esc(NAMA_HALAMAN(x.kunci))}</span><b>${x.n}</b></li>`).join("")}</ol>` : `<p class="adm-kosong">Belum ada data.</p>`}</div>
         <div class="stat-blok"><h2>Produk paling banyak diklik (sepanjang masa)</h2>
           ${d.produk.length ? `<ol class="stat-senarai">${d.produk.map((x) => `<li><span>${esc(x.nama)}<small>${esc(NAMA_HALAMAN(x.kunci))}</small></span><b>${x.bilangan}</b></li>`).join("")}</ol>` : `<p class="adm-kosong">Belum ada klik.</p>`}</div>
+        <div class="stat-blok"><h2>Apa yang orang cari (30 hari)</h2>
+          ${d.carian && d.carian.length ? `<ol class="stat-senarai">${d.carian.map((x) => `<li><span>${esc(x.q)}${x.hasil ? "" : `<small>tiada hasil</small>`}</span><b>${x.n}</b></li>`).join("")}</ol>` : `<p class="adm-kosong">Belum ada carian.</p>`}</div>
+        <div class="stat-blok"><h2>Dicari tapi tiada hasil (30 hari)</h2>
+          ${d.carianTiada && d.carianTiada.length ? `<ol class="stat-senarai">${d.carianTiada.map((x) => `<li><span>${esc(x.q)}</span><b>${x.n}</b></li>`).join("")}</ol><p class="stat-nota">Idea produk seterusnya: barang yang orang cari tetapi belum ada di laman.</p>` : `<p class="adm-kosong">Tiada.</p>`}</div>
         <p class="stat-nota">Statistik dikira sendiri oleh laman ini tanpa sebarang data peribadi. Satu lawatan = satu kali halaman dibuka.</p>`;
     } catch (e) { el.innerHTML = `<p class="ralat">${esc(e.message)}</p>`; }
   }
   $("tab").addEventListener("click", (e) => {
     const b = e.target.closest("button"); if (!b) return;
     $("tab").querySelectorAll("button").forEach((x) => x.classList.toggle("aktif", x === b));
-    $("panel").hidden = b.dataset.tab !== "panel"; $("stat").hidden = b.dataset.tab !== "stat";
+    for (const t of ["panel", "stat", "produk"]) $(t).hidden = b.dataset.tab !== t;
     if (b.dataset.tab === "stat") muatStat();
+    if (b.dataset.tab === "produk") window.AdminProduk.buka();
   });
 
-  function masuk() { $("masuk").hidden = true; $("tab").hidden = false; $("panel").hidden = false; $("stat").hidden = true; $("keluar").hidden = false;
+  function masuk() { $("masuk").hidden = true; $("tab").hidden = false; $("panel").hidden = false; $("stat").hidden = true; $("produk").hidden = true; $("keluar").hidden = false;
     $("tab").querySelectorAll("button").forEach((x, i) => x.classList.toggle("aktif", i === 0)); muat(); }
   function keluar() {
     kunci = ""; sessionStorage.removeItem("adminKunci");
-    $("masuk").hidden = false; $("panel").hidden = true; $("tab").hidden = true; $("stat").hidden = true; $("keluar").hidden = true; $("ringkas").textContent = "Admin";
+    $("masuk").hidden = false; $("panel").hidden = true; $("tab").hidden = true; $("stat").hidden = true; $("produk").hidden = true; $("keluar").hidden = true; $("ringkas").textContent = "Admin";
   }
 
   $("masuk").addEventListener("submit", async (e) => {

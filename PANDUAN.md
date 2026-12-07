@@ -93,3 +93,34 @@ Buka terminal dalam folder ini, jalankan `python3 -m http.server`, kemudian buka
   - 1 hingga 3 Syawal: hujan ketupat (sekali sehari bagi setiap pelawat).
 - Pratonton bila-bila masa: `puasaraya.pages.dev/?musim=ramadhan` atau `/?musim=raya`.
 - Laman boleh dipasang di skrin utama telefon (butang "Pasang" di footer). Ikon aplikasi ada dalam `gambar/ikon/`.
+
+## Tambah produk melalui halaman admin
+- Buka `puasaraya.pages.dev/admin.html`, masuk, kemudian pilih tab **Produk**.
+- Langkah:
+  1. Pilih kategori.
+  2. Tekan **+ Senarai baru** dan isi tajuk, subtajuk dan kriteria.
+  3. Tekan **+ Tambah produk** dan isi gambar, nama, sorotan dan link.
+- Gambar disimpan sebagai 800×800 berlatar putih. Seret gambar untuk mengalihnya, dan besarkan untuk membuang harga atau tulisan di tepi.
+- Senarai baru hanya dipaparkan di laman selepas ada sekurang-kurangnya satu produk.
+- Gambar pratonton untuk pautan kongsi dijana secara automatik.
+- Senarai yang sedia ada dalam `produk.js` masih diurus melalui kod.
+
+## Gambar pratonton pautan kongsi (senarai dalam produk.js)
+- Butang kongsi menggunakan pautan `/s/<kategori>`, jadi WhatsApp dan Facebook memaparkan gambar senarai itu.
+- Selepas mengubah `produk.js`, jana semula gambar dengan:
+  ```
+  python3 -m http.server 8765
+  node alat/jana-og.js
+  ```
+  Hasilnya disimpan dalam `gambar/og/`.
+
+## Ciri pelawat
+- **Carian:** di `#/cari`.
+  - Ikon carian ada di header dan kotak carian ada di halaman utama.
+  - Apa yang dicari, termasuk carian tanpa hasil, dipaparkan dalam admin › Statistik.
+- **Senarai Puasa dan Raya Saya:** tekan ikon hati pada produk.
+  - Senarai disimpan dalam telefon pelawat dan dibuka di `#/senarai-saya`.
+- **Kad ucapan:** di `#/kad-ucapan`, dengan tiga jenis kad: Menjelang Ramadhan, Ramadhan dan Aidilfitri.
+- **Waktu imsak & berbuka:**
+  - Dipaparkan dalam kotak kira detik, ikut zon JAKIM.
+  - Data diambil sekali sebulan bagi setiap zon dan disimpan dalam pangkalan data.

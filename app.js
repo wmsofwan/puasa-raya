@@ -34,7 +34,9 @@
         // atau { seksyen: [ { label, tajuk, subtajuk, kriteria, produk }, ... ] }
         const entri = PRODUK[nod.kunci];
         const sek = !entri ? [] : Array.isArray(entri) ? [{ produk: entri }] : entri.seksyen || [entri];
-        nod.seksyen = sek.map((x) => ({ ...x, produk: (x.produk || []).filter(adaIsi) }));
+        // Senarai tambahan dari halaman admin (disimpan dalam pangkalan data) disambung di belakang
+        const tambah = TAMBAHAN[nod.kunci] || [];
+        nod.seksyen = [...sek, ...tambah].map((x) => ({ ...x, produk: (x.produk || []).filter(adaIsi) }));
         nod.info = nod.seksyen.length === 1 ? nod.seksyen[0] : {};
         nod.produk = nod.seksyen.flatMap((x) => x.produk);
         nod.bilProduk = nod.produk.length;
@@ -42,13 +44,24 @@
       return nod;
     });
   }
-  const POKOK = bina(STRUKTUR, null);
+  // Produk tambahan dari admin: guna salinan terakhir dalam telefon dulu, kemudian kemas kini dari pelayan
+  const SIMPAN_KATALOG = "katalog-v1";
+  let TAMBAHAN = {};
+  try { TAMBAHAN = JSON.parse(localStorage.getItem(SIMPAN_KATALOG)) || {}; } catch (e) {}
+  let POKOK = [], kunciSesat = [], indeksLink = new Map(), indeksCari = null;
+  function binaPokok() {
+    kunciDipakai.clear();
+    POKOK = bina(STRUKTUR, null);
+    // Kunci dalam produk.js yang tidak sepadan dengan mana-mana kategori (salah taip)
+    kunciSesat = Object.keys(PRODUK).filter((k) => !kunciDipakai.has(k));
+    indeksLink = new Map();
+    (function jalan(l) { for (const n of l) { if (n.anak) jalan(n.anak); else n.seksyen.forEach((x, i) => x.produk.forEach((p) => indeksLink.has(p.link) || indeksLink.set(p.link, { p, n, i }))); } })(POKOK);
+    indeksCari = null;
+  }
+  binaPokok();
+  if (kunciSesat.length) console.warn("Kunci produk.js tidak sepadan dengan kategori:", kunciSesat);
   const nampak = (nod) => UJIAN || nod.bilProduk > 0;
   const href = (nod) => `#/${nod.kunci}`;
-
-  // Kunci dalam produk.js yang tidak sepadan dengan mana-mana kategori (salah taip)
-  const kunciSesat = Object.keys(PRODUK).filter((k) => !kunciDipakai.has(k));
-  if (kunciSesat.length) console.warn("Kunci produk.js tidak sepadan dengan kategori:", kunciSesat);
 
   function rantai(nod) {
     const r = [];
@@ -112,13 +125,15 @@
     return g.length ? `<div class="kolaj" aria-hidden="true">${g.map((src) => `<span class="kilau"><img src="${esc(src)}" alt="" loading="lazy" decoding="async" onload="this.classList.add('siap')" onerror="this.remove()"></span>`).join("")}</div>` : "";
   };
 
-  function kadProduk(p) {
+  function kadProduk(p, opt = {}) {
     const gambar = p.gambar
       ? `<img src="${esc(p.gambar)}" alt="${esc(p.nama)}" loading="lazy" decoding="async" onload="this.classList.add('siap')" onerror="this.remove()">`
       : "";
     return `<article class="produk">
       <div class="gambar kilau">${gambar}</div>
+      ${butangSimpan(p)}
       <div class="isi">
+        ${opt.label ? `<a class="produk-label" href="#/${esc(opt.kunci)}">${esc(opt.label)}</a>` : ""}
         <h3>${esc(p.nama)}</h3>
         ${p.ulasan ? `<p>${esc(p.ulasan)}</p>` : ""}
         <a class="butang" href="${esc(linkSelamat(p.link))}" target="_blank" rel="sponsored nofollow noopener">Lihat produk ↗</a>
@@ -154,6 +169,7 @@
       return `<div class="detik" data-sasaran="${sasaran}">
         <div class="detik-atas"><b>${tajuk}</b><small>${kecil}</small></div>
         <div class="detik-jam">${sel("hari", b.hari, "Hari")}${sel("jam", dua(b.jam), "Jam")}${sel("minit", dua(b.minit), "Minit")}${sel("saat", dua(b.saat), "Saat")}</div>
+        <div class="waktu" data-waktu></div>
         ${kongsi(kongsiTeks)}
       </div>`;
     };
@@ -214,10 +230,10 @@
         data-kongsi-teks="${esc(teks)}" data-kongsi-url="${esc(url)}">
       ${IKON_WA}<span><b>${label}</b>${sub ? `<small>${sub}</small>` : ""}</span></a>`;
   }
-  function butangKongsi(tajukSenarai, nod) {
+  function butangKongsi(tajukSenarai, nod, bahagian) {
     return pautanKongsi({
       teks: `${tajukSenarai}\n\nPilihan terbaik untuk Ramadhan & Syawal 👇`,
-      url: `${location.origin}/#/${nod.kunci}`,
+      url: `${location.origin}/s/${nod.kunci}${bahagian ? `?b=${bahagian}` : ""}`,
       label: "Kongsi senarai ini di WhatsApp", sub: "untuk keluarga dan kawan-kawan", kelas: "kongsi",
     });
   }
@@ -232,10 +248,9 @@
   // ---------- Pilihan Minggu Ini (carousel) ----------
   function pilihanMingguIni() {
     const senarai = typeof PILIHAN_MINGGU_INI !== "undefined" ? PILIHAN_MINGGU_INI : [];
-    const indeks = new Map();
-    (function jalan(l) { for (const n of l) { if (n.anak) jalan(n.anak); else n.produk.forEach((p) => indeks.has(p.link) || indeks.set(p.link, { p, n })); } })(POKOK);
-    const kad = senarai.map((l) => indeks.get(l)).filter(Boolean).map(({ p, n }, i) => `
+    const kad = senarai.map((l) => indeksLink.get(l)).filter(Boolean).map(({ p, n }, i) => `
       <article class="pilihan-kad produk" style="--i:${i}">
+        ${butangSimpan(p)}
         <a class="pilihan-gambar kilau" href="${href(n)}" aria-label="${esc(n.nama)}: ${esc(p.nama)}">
           ${p.gambar ? `<img src="${esc(p.gambar)}" alt="" loading="lazy" decoding="async" onload="this.classList.add('siap')" onerror="this.remove()">` : ""}
           <span class="pilihan-label">${esc(n.nama)}</span>
@@ -264,12 +279,15 @@
       ? `<div class="amaran"><b>Mod ujian:</b> kunci dalam produk.js ini tidak sepadan dengan mana-mana kategori:<br><code>${kunciSesat.map(esc).join("</code><br><code>")}</code></div>`
       : "";
     return {
+      lepas: isiWaktu,
       tajuk: `${NAMA_LAMAN} — Menyambut dengan erti`,
       html: `${amaran}<section class="intro">
           <h1>Pilihan Terbaik untuk <span class="sorot">Ramadhan dan Syawal</span></h1>
           <p>Semua pilihan dalam satu tempat, disusun ikut kategori.</p>
+          ${kotakCari("", false)}
         </section>
         ${kiraDetik()}
+        ${kadAjakanUcapan()}
         ${pilihanMingguIni()}
         <div class="grid">${kad || `<p class="tiada">Akan dikemas kini.</p>`}</div>`,
     };
@@ -292,7 +310,8 @@
     <label class="pilihan"><input type="radio" name="${nama}" value="${nilai}" required>
       <span><b>${teks}</b>${sub ? `<small>${sub}</small>` : ""}</span></label>`;
 
-  function halamanRequest() {
+  function halamanRequest(q) {
+    const barang = (q && q.get("barang")) || "";
     return {
       tajuk: `Permintaan Carian Barang — ${NAMA_LAMAN}`,
       html: `<div class="nav"><a class="kembali" href="#/" aria-label="Kembali">←</a>
@@ -303,7 +322,7 @@
         <form class="borang" id="borang-request" novalidate>
           <div class="medan">
             <label for="r-produk">Barang apa yang anda nak saya carikan?</label>
-            <input id="r-produk" name="produk" maxlength="200" placeholder="cth. capal raya bawah RM50" autocomplete="off" required>
+            <input id="r-produk" name="produk" maxlength="200" placeholder="cth. capal raya bawah RM50" autocomplete="off" value="${esc(barang)}" required>
           </div>
           <fieldset class="medan">
             <legend>Nak terima hasil carian macam mana?</legend>
@@ -422,13 +441,22 @@
           <div class="seksyen-isi" id="s-${i}"><div class="dalam">
             ${kotakKriteria(x.kriteria)}
             ${senaraiProduk(x.produk)}
-            ${x.produk.length ? butangKongsi(x.tajuk || x.label || nod.nama, nod) : ""}
+            ${x.produk.length ? butangKongsi(x.tajuk || x.label || nod.nama, nod, i + 1) : ""}
           </div></div>
         </section>`;
       }).join("");
       return {
         tajuk: `${rantai(nod).slice(-2).map((n) => n.nama).join(" › ")} — ${NAMA_LAMAN}`,
         html: `${nav(nod)}${tajuk(nod, "Tekan senarai untuk lihat pilihan")}<div class="seksyen-senarai">${bahagian}</div>`,
+        lepas: () => {
+          // Pautan kongsi terus ke satu senarai: buka & bawa ke senarai itu
+          const b = +bahagianHash().q.get("buka");
+          const sek = b && app.querySelectorAll(".seksyen")[b - 1];
+          if (!sek) return;
+          const k = sek.querySelector(".seksyen-kepala");
+          k.setAttribute("aria-expanded", "true"); sek.classList.add("buka");
+          setTimeout(() => sek.scrollIntoView({ block: "start" }), 60);
+        },
       };
     }
     const isi = senaraiProduk(nod.produk);
@@ -446,10 +474,21 @@
     };
   }
 
+  // "#/cari?q=telekung" → { jalan: "cari", q: URLSearchParams }
+  function bahagianHash() {
+    const h = location.hash.replace(/^#\/?/, ""), i = h.indexOf("?");
+    return { jalan: (i < 0 ? h : h.slice(0, i)).replace(/\/+$/, ""), q: new URLSearchParams(i < 0 ? "" : h.slice(i + 1)) };
+  }
   function laluan() {
-    const ids = location.hash.replace(/^#\/?/, "").split("/").filter(Boolean);
+    const { jalan, q } = bahagianHash();
+    const ids = jalan.split("/").filter(Boolean);
     if (!ids.length) return halamanUtama();
-    if (ids.length === 1 && ids[0] === "request") return halamanRequest();
+    if (ids.length === 1) {
+      if (ids[0] === "request") return halamanRequest(q);
+      if (ids[0] === "cari") return halamanCari(q.get("q") || "");
+      if (ids[0] === "senarai-saya") return halamanSenaraiSaya();
+      if (ids[0] === "kad-ucapan") return halamanKad(q.get("jenis"));
+    }
     let senarai = POKOK, nod = null;
     for (const id of ids) {
       nod = (senarai || []).find((n) => n.id === id && nampak(n));
@@ -459,21 +498,539 @@
     return nod.anak ? halamanCabang(nod) : halamanHujung(nod);
   }
 
+  // ---------- Notis kecil (toast) ----------
+  const toastEl = document.createElement("div");
+  toastEl.className = "toast"; toastEl.setAttribute("role", "status"); toastEl.setAttribute("aria-live", "polite");
+  document.body.appendChild(toastEl);
+  let toastMasa;
+  function toast(html, aksi = "") {
+    toastEl.innerHTML = `<span>${html}</span>${aksi}`;
+    toastEl.classList.add("nampak");
+    clearTimeout(toastMasa);
+    toastMasa = setTimeout(() => toastEl.classList.remove("nampak"), 3000);
+  }
+
+  // ---------- Senarai Puasa dan Raya Saya (disimpan dalam telefon pelawat) ----------
+  const SIMPAN_SENARAI = "senarai-saya-v1";
+  const NAMA_SENARAI = "Senarai Puasa dan Raya Saya";
+  let senaraiSaya = [];
+  try { senaraiSaya = JSON.parse(localStorage.getItem(SIMPAN_SENARAI)) || []; } catch (e) {}
+  const disimpan = (link) => senaraiSaya.some((x) => x.link === link);
+  const IKON_HATI = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.3s-7.6-4.6-9.2-9.4C1.7 7.6 3.9 4.4 7.2 4.4c2 0 3.6 1.1 4.8 2.8 1.2-1.7 2.8-2.8 4.8-2.8 3.3 0 5.5 3.2 4.4 6.5-1.6 4.8-9.2 9.4-9.2 9.4Z"/></svg>`;
+  function butangSimpan(p) {
+    const ada = disimpan(p.link);
+    return `<button type="button" class="simpan${ada ? " aktif" : ""}" data-simpan="${esc(p.link)}" aria-pressed="${ada}" aria-label="Simpan dalam ${NAMA_SENARAI}">${IKON_HATI}</button>`;
+  }
+  function kemasBilSenarai() {
+    document.querySelectorAll("[data-bil-senarai]").forEach((el) => { el.textContent = senaraiSaya.length; el.hidden = !senaraiSaya.length; });
+  }
+  function togolSimpan(link) {
+    const ada = disimpan(link);
+    if (ada) senaraiSaya = senaraiSaya.filter((x) => x.link !== link);
+    else {
+      const r = indeksLink.get(link);
+      if (!r) return;
+      const { p, n } = r;
+      senaraiSaya.unshift({ link, nama: p.nama, gambar: p.gambar || "", ulasan: p.ulasan || "", kunci: n.kunci, kategori: n.nama });
+    }
+    try { localStorage.setItem(SIMPAN_SENARAI, JSON.stringify(senaraiSaya)); } catch (e) {}
+    document.querySelectorAll("[data-simpan]").forEach((b) => {
+      if (b.dataset.simpan !== link) return;
+      b.classList.toggle("aktif", !ada); b.setAttribute("aria-pressed", String(!ada));
+      b.classList.remove("denyut"); void b.offsetWidth; if (!ada) b.classList.add("denyut");
+    });
+    kemasBilSenarai();
+    document.querySelectorAll(".alat-hati").forEach((a) => { a.classList.remove("denyut"); void a.offsetWidth; if (!ada) a.classList.add("denyut"); });
+    if (bahagianHash().jalan === "senarai-saya") papar({ senyap: true });
+    if (ada) toast("Dibuang dari senarai anda");
+    else toast(`Disimpan dalam <b>${NAMA_SENARAI}</b>`, `<a href="#/senarai-saya">Lihat</a>`);
+  }
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-simpan]");
+    if (b) { e.preventDefault(); togolSimpan(b.dataset.simpan); return; }
+    if (e.target.closest("[data-kosongkan]")) {
+      if (!confirm("Kosongkan semua barang dalam senarai anda?")) return;
+      senaraiSaya = [];
+      try { localStorage.setItem(SIMPAN_SENARAI, "[]"); } catch (er) {}
+      kemasBilSenarai(); papar({ senyap: true });
+    }
+  });
+
+  function halamanSenaraiSaya() {
+    const n = senaraiSaya.length;
+    const teks = `${NAMA_SENARAI} 🌙\n\n${senaraiSaya.slice(0, 25).map((x, i) => `${i + 1}. ${x.nama}\n${x.link}`).join("\n\n")}\n\nBuat senarai anda sendiri di Puasa & Raya 👇`;
+    const isi = n
+      ? `<div class="produk-senarai">${senaraiSaya.map((x) => kadProduk(x, { label: x.kategori, kunci: x.kunci })).join("")}</div>
+         ${pautanKongsi({ teks, url: `${location.origin}/`, label: "Kongsi senarai ini di WhatsApp", sub: "untuk keluarga, pasangan atau kawan-kawan", kelas: "kongsi" })}
+         <button type="button" class="kosongkan" data-kosongkan>Kosongkan senarai</button>`
+      : `<div class="kosong-kotak senarai-kosong"><div aria-hidden="true">${IKON_HATI}</div>
+           <p>Senarai anda masih kosong</p>
+           <small>Tekan ikon hati pada mana-mana produk untuk simpan di sini. Senarai ini disimpan dalam telefon anda.</small>
+           <a class="butang" href="#/">Lihat pilihan</a></div>`;
+    return {
+      tajuk: `${NAMA_SENARAI} — ${NAMA_LAMAN}`,
+      html: `<div class="nav"><a class="kembali" href="#/" aria-label="Kembali">←</a>
+          <div class="breadcrumb"><a href="#/">Utama</a><span>›</span><b>Senarai Saya</b></div></div>
+        <div class="tajuk"><span class="label-induk">Disimpan dalam telefon ini</span>
+          <h1><span class="ikon-tajuk hati">${IKON_HATI}</span>${NAMA_SENARAI}</h1>
+          ${n ? `<p>${n} barang</p>` : ""}</div>
+        ${isi}`,
+    };
+  }
+
+  // ---------- Carian ----------
+  const norm = (s) => String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "")
+    .replace(/&/g, " dan ").replace(/['’`]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+  const HENTI = new Set("untuk utk yang yg dan di ke dari nak mahu cari carikan saya aku dengan dgn atau the for of and a an ada tak boleh mana apa ni tu je lah pun sikit".split(" "));
+  const token = (s) => norm(s).split(" ").filter((t) => t && !HENTI.has(t));
+  // Tambah gabungan dua perkataan supaya "alquran" sepadan "al-quran", "bajumelayu" sepadan "baju melayu"
+  const tokenDok = (s) => { const t = norm(s).split(" ").filter(Boolean); const g = []; for (let i = 0; i < t.length - 1; i++) g.push(t[i] + t[i + 1]); return [...t, ...g]; };
+
+  // Kata berkaitan → kategori (untuk "Mungkin berkaitan" bila carian tiada padanan tepat)
+  const R = "santapan-rohani", PL = "pakaian/lelaki", PW = "pakaian/wanita", HR = "hiasan-rumah", PR = "persiapan-puasa-dan-raya", DP = "dapur-dan-masakan", MM = "makanan-dan-minuman";
+  const KONSEP = [
+    ["quran alquran mushaf ngaji mengaji tilawah tajwid hafazan hafal iqra muqaddam yasin surah ayat tafsir terjemahan kalam", [`${R}/al-quran`, `${R}/buku/tadabbur-al-quran`]],
+    ["buku bacaan kitab novel sirah nabi rasul rasulullah sahabat tadabbur tazkirah ilmu agama islamik", [`${R}/buku`, `${R}/al-quran/al-quran-terjemahan`]],
+    ["solat sembahyang ibadah ibadat surau masjid terawih tarawih tahajud qiam zikir doa wirid iktikaf umrah haji", [`${R}/kelengkapan-ibadah`, `${PL}/songkok-dan-kopiah`, `${PL}/jubah`, `${R}/al-quran`]],
+    ["hadiah gift present cenderahati souvenir hamper kenangan buahtangan", [`${R}/al-quran/mushaf`, `${R}/kelengkapan-ibadah/telekung`, `${R}/kelengkapan-ibadah/sejadah`, `${R}/kelengkapan-ibadah/tasbih`, `${PR}/puasa/kurma`, `${MM}/kuih-raya-siap`]],
+    ["lelaki suami ayah abah bapa papa abang pakcik atuk datuk men pria", [PL, `${R}/kelengkapan-ibadah/tasbih`]],
+    ["wanita perempuan isteri ibu mak emak mama ummi kakak makcik nenek muslimah ladies women", [PW, `${R}/kelengkapan-ibadah/telekung`]],
+    ["anak kanak budak kids bayi baby toddler cucu", ["pakaian/kanak-kanak", `${PR}/sampul-raya`]],
+    ["kasut capal selipar sandal sepatu heels", ["pakaian/kasut-dan-capal"]],
+    ["baju pakaian outfit fesyen fashion sedondon family keluarga", [`${PL}/baju-melayu`, `${PW}/baju-kurung`, "pakaian/kanak-kanak", `${PL}/samping`]],
+    ["melayu cekak musang teluk belanga johor slimfit", [`${PL}/baju-melayu`, `${PL}/samping`, `${PL}/songkok-dan-kopiah`]],
+    ["kurung kebaya pahang riau kedah moden kain", [`${PW}/baju-kurung`]],
+    ["jubah abaya kaftan dress gaun menyusu nursing", [`${PW}/jubah-dan-abaya`, `${PL}/jubah`]],
+    ["tudung hijab shawl selendang bawal instant sarung inner awning", [`${PW}/tudung`]],
+    ["songkok kopiah ketayap serban kupiah", [`${PL}/songkok-dan-kopiah`]],
+    ["samping sampin songket tenun", [`${PL}/samping`]],
+    ["kurta kemeja shirt", [`${PL}/kurta`, `${PL}/kemeja`]],
+    ["hiasan deco dekorasi decoration rumah ruang tamu makeover", [HR]],
+    ["lampu pelita lighting light led liplap fairy tanglung", [`${HR}/lampu`]],
+    ["langsir curtain tirai", [`${HR}/tekstil/langsir`]],
+    ["karpet permaidani rug tikar", [`${HR}/tekstil/karpet`]],
+    ["kusyen cushion bantal sofa", [`${HR}/tekstil/sarung-kusyen`]],
+    ["alas tablecloth taplak", [`${HR}/tekstil/alas-meja`]],
+    ["perabot furniture rak almari meja kabinet simpanan storage", [`${HR}/perabot-kecil`]],
+    ["bunga pasu flower vase artificial tumbuhan pokok", [`${HR}/bunga-dan-pasu`]],
+    ["duit angpau angpow sampul envelope", [`${PR}/sampul-raya`]],
+    ["kuih biskut cookies kek cake tart nastar semperit dahlia almond london makmur bahulu", [`${MM}/kuih-raya-siap/biskut-raya`, `${PR}/balang-dan-bekas-kuih`, `${DP}/peralatan-baking/acuan-kuih`, `${DP}/peralatan-baking`]],
+    ["kerepek snek snack keropok rempeyek", [`${MM}/kuih-raya-siap/kerepek-dan-snek`]],
+    ["balang bekas container jar tupperware", [`${PR}/balang-dan-bekas-kuih`, `${PR}/puasa/set-iftar-dan-sahur/bekas-makanan`, `${HR}/perabot-kecil/rak-dan-bekas-simpanan`]],
+    ["baking bake bakar oven mixer pengadun loyang dulang acuan tepung", [`${DP}/peralatan-baking`]],
+    ["puasa berbuka iftar sahur bekal moreh imsak", [`${PR}/puasa/set-iftar-dan-sahur`, `${PR}/puasa/kurma`, `${MM}/minuman`]],
+    ["kurma tamar ajwa medjool sukari mariami dates", [`${PR}/puasa/kurma`]],
+    ["termos flask botol tumbler bottle", [`${PR}/puasa/set-iftar-dan-sahur/termos`, `${PR}/puasa/set-iftar-dan-sahur/botol-air`]],
+    ["minuman air minum kopi teh sirap cordial jus susu", [`${MM}/minuman`]],
+    ["masak memasak dapur periuk kuali rendang lemang ketupat lodeh cooker airfryer pisau", [`${DP}/peralatan-memasak`, `${DP}/pinggan-mangkuk`]],
+    ["pinggan mangkuk cawan gelas hidangan jamuan openhouse terbuka saji", [`${DP}/pinggan-mangkuk`, `${HR}/tekstil/alas-meja`, `${PR}/balang-dan-bekas-kuih`]],
+    ["ramadhan ramadan", [R, `${PR}/puasa`]],
+    ["raya aidilfitri syawal lebaran", [PR, `${PL}/baju-melayu`, `${PW}/baju-kurung`, HR, `${MM}/kuih-raya-siap`]],
+  ].map(([kata, kunci]) => ({ kata: kata.split(" "), kunci }));
+
+  function lev(a, b, maks) {
+    if (Math.abs(a.length - b.length) > maks) return maks + 1;
+    let prev = Array.from({ length: b.length + 1 }, (_, j) => j);
+    for (let i = 1; i <= a.length; i++) {
+      const cur = [i]; let min = i;
+      for (let j = 1; j <= b.length; j++) {
+        cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+        if (cur[j] < min) min = cur[j];
+      }
+      if (min > maks) return maks + 1;
+      prev = cur;
+    }
+    return prev[b.length];
+  }
+  const hadTaip = (q) => (q.length >= 7 ? 2 : q.length >= 4 ? 1 : 0);
+  // 1 = sama, 0.85 = awalan, 0.7/0.6 = sebahagian, 0.5 = salah taip
+  function padan(q, w) {
+    if (w === q) return 1;
+    if (q.length >= 2 && w.startsWith(q)) return 0.85;
+    if (w.length >= 4 && q.startsWith(w)) return 0.7;
+    if (q.length >= 4 && w.includes(q)) return 0.6;
+    const t = hadTaip(q);
+    if (t && w.length >= 3 && w[0] === q[0] && lev(q, w, t) <= t) return 0.5;
+    return 0;
+  }
+
+  function binaIndeksCari() {
+    const dok = [], kosa = new Set();
+    (function jalan(l) {
+      for (const n of l) {
+        const lnama = rantai(n).map((x) => x.nama).join(" ");
+        dok.push({ jenis: "kat", n, medan: [[tokenDok(n.nama), 3], [tokenDok(lnama), 1.2]] });
+        if (n.anak) jalan(n.anak);
+        else n.seksyen.forEach((x) => x.produk.forEach((p) => dok.push({
+          jenis: "produk", p, n,
+          medan: [[tokenDok(p.nama), 3], [tokenDok(p.ulasan), 1.5], [tokenDok([x.tajuk, x.subtajuk, x.label].join(" ")), 1], [tokenDok(lnama), 1.5]],
+        })));
+      }
+    })(POKOK);
+    dok.forEach((d) => d.medan.forEach(([t]) => t.forEach((w) => w.length > 2 && kosa.add(w))));
+    KONSEP.forEach((k) => k.kata.forEach((w) => kosa.add(w)));
+    return { dok, kosa: [...kosa] };
+  }
+
+  function cari(teks) {
+    if (!indeksCari) indeksCari = binaIndeksCari();
+    const q = [...new Set(token(teks))].slice(0, 8);
+    if (!q.length) return null;
+    const keputusan = [];
+    for (const d of indeksCari.dok) {
+      let skor = 0, kena = 0;
+      for (const t of q) {
+        let terbaik = 0;
+        for (const [kata, berat] of d.medan) for (const w of kata) { const v = padan(t, w) * berat; if (v > terbaik) terbaik = v; }
+        if (terbaik) { kena++; skor += terbaik; }
+      }
+      if (kena) keputusan.push({ ...d, kena, skor });
+    }
+    keputusan.sort((a, b) => b.kena - a.kena || b.skor - a.skor);
+    const penuh = keputusan.filter((d) => d.kena === q.length);
+    const separa = keputusan.filter((d) => d.kena < q.length && d.kena >= Math.ceil(q.length / 2));
+
+    // Cadangan ejaan: perkataan yang hanya sepadan secara "salah taip"
+    let betul = null;
+    const tepat = (t) => indeksCari.kosa.some((w) => w === t || (t.length >= 2 && w.startsWith(t)));
+    if (q.some((t) => !tepat(t))) {
+      const ganti = q.map((t) => {
+        if (tepat(t)) return t;
+        const h = hadTaip(t); if (!h) return t;
+        let pilih = t, jarak = h + 1;
+        for (const w of indeksCari.kosa) { if (w[0] !== t[0]) continue; const j = lev(t, w, h); if (j < jarak) { jarak = j; pilih = w; } }
+        return pilih;
+      });
+      if (ganti.join(" ") !== q.join(" ")) betul = ganti.join(" ");
+    }
+
+    // Kategori berkaitan dari kumpulan kata
+    const kunciBerkaitan = [];
+    for (const k of KONSEP) {
+      if (q.some((t) => k.kata.some((w) => padan(t, w) >= 0.5 && (t.length >= 3 || w === t))))
+        k.kunci.forEach((x) => kunciBerkaitan.includes(x) || kunciBerkaitan.push(x));
+    }
+    return { q, penuh, separa, betul, kunciBerkaitan };
+  }
+
+  const cariNod = (kunci) => {
+    let senarai = POKOK, nod = null;
+    for (const id of kunci.split("/")) { nod = (senarai || []).find((n) => n.id === id); if (!nod) return null; senarai = nod.anak; }
+    return nod;
+  };
+  const barisKategori = (n) => `
+      <a class="baris" href="${href(n)}">
+        <div class="teks">${n.induk ? `<span class="baris-induk">${esc(rantai(n.induk).map((x) => x.nama).join(" › "))}</span>` : ""}<h2>${esc(n.nama)}</h2><small>${keterangan(n)}</small></div>
+        ${kolaj(n, 3)}
+        <div class="anak" aria-hidden="true">›</div>
+      </a>`;
+  const CADANGAN_CARI = ["Telekung", "Baju Melayu", "Sejadah", "Al-Quran", "Kuih raya", "Duit raya", "Hadiah", "Tasbih", "Tudung", "Kurma"];
+  const chipCari = (t) => `<a class="chip" href="#/cari?q=${encodeURIComponent(t)}">${esc(t)}</a>`;
+
+  function hasilCari(teks) {
+    const r = cari(teks);
+    if (!r) return `<div class="cari-blok"><h2>Cuba cari</h2><div class="chip-baris">${CADANGAN_CARI.map(chipCari).join("")}</div></div>`;
+    const unik = (senarai) => { const lihat = new Set(); return senarai.filter((d) => { const k = d.jenis === "kat" ? "k:" + d.n.kunci : "p:" + d.p.link; if (lihat.has(k)) return false; lihat.add(k); return true; }); };
+    const utama = unik(r.penuh);
+    const kat = utama.filter((d) => d.jenis === "kat" && nampak(d.n)).slice(0, 8);
+    const prod = utama.filter((d) => d.jenis === "produk").slice(0, 40);
+    const dahAda = new Set([...kat.map((d) => "k:" + d.n.kunci), ...prod.map((d) => "p:" + d.p.link)]);
+
+    // Mungkin berkaitan: padanan separa + kategori dari kumpulan kata
+    const bKat = [], bProd = [];
+    for (const d of unik(r.separa)) {
+      const k = d.jenis === "kat" ? "k:" + d.n.kunci : "p:" + d.p.link;
+      if (dahAda.has(k)) continue;
+      if (d.jenis === "kat" && nampak(d.n) && bKat.length < 6) bKat.push(d.n);
+      if (d.jenis === "produk" && bProd.length < 8) bProd.push(d);
+      dahAda.add(k);
+    }
+    for (const kunci of r.kunciBerkaitan) {
+      const n = cariNod(kunci);
+      if (!n || !nampak(n) || dahAda.has("k:" + n.kunci) || bKat.some((x) => x === n)) continue;
+      bKat.push(n); dahAda.add("k:" + n.kunci);
+      (function ambil(x) {
+        if (x.anak) x.anak.forEach(ambil);
+        else x.produk.forEach((p) => { if (bProd.length < 8 && !dahAda.has("p:" + p.link)) { bProd.push({ p, n: x }); dahAda.add("p:" + p.link); } });
+      })(n);
+    }
+    // Tiada langsung: tunjuk kategori yang sudah ada produk
+    const tiadaLangsung = !kat.length && !prod.length && !bKat.length && !bProd.length;
+    if (tiadaLangsung) POKOK.filter((n) => n.bilProduk).forEach((n) => bKat.push(n));
+
+    const jumlah = kat.length + prod.length;
+    const kadP = (d) => kadProduk(d.p, { label: d.n.nama, kunci: d.n.kunci });
+    const asal = esc(teks.trim());
+    return `
+      ${r.betul ? `<p class="cari-betul">Adakah maksud anda <a href="#/cari?q=${encodeURIComponent(r.betul)}">${esc(r.betul)}</a>?</p>` : ""}
+      <p class="cari-ringkas">${jumlah ? `${[prod.length ? `<b>${prod.length}</b> produk` : "", kat.length ? `<b>${kat.length}</b> kategori` : ""].filter(Boolean).join(" · ")} untuk “${asal}”` : tiadaLangsung ? `Tiada hasil untuk “${asal}”.` : `Tiada padanan tepat untuk “${asal}”. Mungkin ini yang anda cari:`}</p>
+      ${kat.length ? `<section class="cari-blok"><h2>Kategori</h2><div class="senarai">${kat.map((d) => barisKategori(d.n)).join("")}</div></section>` : ""}
+      ${prod.length ? `<section class="cari-blok"><h2>Produk</h2><div class="produk-senarai">${prod.map(kadP).join("")}</div></section>` : ""}
+      ${bKat.length || bProd.length ? `<section class="cari-blok berkaitan"><h2>${jumlah ? "Mungkin berkaitan" : tiadaLangsung ? "Lihat kategori ini" : "Mungkin berkaitan"}</h2>
+        ${bKat.length ? `<div class="senarai">${bKat.slice(0, 6).map(barisKategori).join("")}</div>` : ""}
+        ${bProd.length ? `<div class="produk-senarai">${bProd.map(kadP).join("")}</div>` : ""}</section>` : ""}
+      <a class="cari-minta" href="#/request?barang=${encodeURIComponent(teks.trim())}">
+        <span><b>${jumlah ? "Bukan yang ini?" : "Masih tak jumpa?"}</b><small>Biar saya carikan “${asal}” untuk anda. Percuma.</small></span><span aria-hidden="true">→</span></a>`;
+  }
+
+  const IKON_CARI = `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>`;
+  const kotakCari = (nilai, langsung) => `
+    <form class="cari-kotak" data-cari-borang${langsung ? ` data-langsung` : ""} role="search" action="#/cari">
+      ${IKON_CARI}
+      <input type="search" name="q" value="${esc(nilai)}" placeholder="Cari barang, cth. telekung, kuih raya" enterkeyhint="search" autocomplete="off" aria-label="Cari barang">
+      <button type="submit">Cari</button>
+    </form>`;
+
+  function halamanCari(teks) {
+    return {
+      tajuk: `${teks ? `Carian: ${teks}` : "Cari"} — ${NAMA_LAMAN}`,
+      html: `<div class="nav"><a class="kembali" href="#/" aria-label="Kembali">←</a>
+          <div class="breadcrumb"><a href="#/">Utama</a><span>›</span><b>Carian</b></div></div>
+        <div class="tajuk"><h1>Cari barang</h1></div>
+        ${kotakCari(teks, true)}
+        <div id="cari-hasil" aria-live="polite">${hasilCari(teks)}</div>`,
+      lepas: () => { if (teks) catatCarian(teks, 2500); },
+    };
+  }
+  // Catat apa yang dicari (tanpa data peribadi) supaya pemilik tahu barang apa yang orang cari
+  const dahCatat = new Set();
+  let masaCatat;
+  function catatCarian(teks, tunda) {
+    clearTimeout(masaCatat);
+    masaCatat = setTimeout(() => {
+      const q = norm(teks).slice(0, 60);
+      if (q.length < 2 || dahCatat.has(q)) return;
+      dahCatat.add(q);
+      const r = cari(teks);
+      const hasil = r ? new Set(r.penuh.map((d) => d.jenis + (d.p ? d.p.link : d.n.kunci))).size : 0;
+      hantarStat("/api/cari", { q, hasil });
+    }, tunda);
+  }
+  let masaTaip;
+  app.addEventListener("input", (e) => {
+    const f = e.target.form;
+    if (!f || !f.hasAttribute("data-langsung") || e.target.name !== "q") return;
+    clearTimeout(masaTaip);
+    masaTaip = setTimeout(() => {
+      const t = e.target.value;
+      history.replaceState(null, "", t.trim() ? `#/cari?q=${encodeURIComponent(t.trim())}` : "#/cari");
+      hashSemasa = location.hash;
+      document.title = `${t.trim() ? `Carian: ${t.trim()}` : "Cari"} — ${NAMA_LAMAN}`;
+      document.getElementById("cari-hasil").innerHTML = hasilCari(t);
+      catatCarian(t, 1800);
+    }, 140);
+  });
+  app.addEventListener("submit", (e) => {
+    const f = e.target;
+    if (!f.hasAttribute("data-cari-borang")) return;
+    e.preventDefault();
+    const t = f.q.value.trim();
+    if (f.hasAttribute("data-langsung")) { f.q.blur(); catatCarian(t, 0); return; }
+    location.hash = t ? `#/cari?q=${encodeURIComponent(t)}` : "#/cari";
+  });
+
+  // ---------- Kad ucapan ----------
+  const fasaMusim = () => {
+    const t = Date.now();
+    const R = typeof TARIKH_RAMADHAN === "string" ? masaKL(TARIKH_RAMADHAN) : NaN;
+    const S = typeof TARIKH_SYAWAL === "string" ? masaKL(TARIKH_SYAWAL) : NaN;
+    return t < R ? "menjelang" : t < S ? "ramadhan" : "raya";
+  };
+  const JENIS_KAD = {
+    menjelang: { nama: "Menjelang Ramadhan", ajak: "Kad ucapan menjelang Ramadhan", sub: "Doa agar disampaikan ke bulan Ramadhan" },
+    ramadhan: { nama: "Ramadhan", ajak: "Kad ucapan Ramadhan", sub: "Salam Ramadhan buat keluarga & kawan" },
+    raya: { nama: "Aidilfitri", ajak: "Kad ucapan Hari Raya", sub: "Maaf zahir & batin dengan nama anda" },
+  };
+  function kadAjakanUcapan() {
+    const j = JENIS_KAD[fasaMusim()];
+    return `<a class="kad-ucapan-ajak" href="#/kad-ucapan">
+        <span class="sampul" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="m3.8 7 8.2 6 8.2-6"/><path d="M17.5 2.5l.5 1.3 1.3.5-1.3.5-.5 1.3-.5-1.3-1.3-.5 1.3-.5z" fill="currentColor"/></svg></span>
+        <span class="teks"><b>${j.ajak}</b><small>${j.sub}. Tulis nama, terus kongsi di WhatsApp.</small></span>
+        <span class="anak" aria-hidden="true">›</span>
+      </a>`;
+  }
+  function halamanKad(jenis) {
+    const pilih = JENIS_KAD[jenis] ? jenis : fasaMusim();
+    let nama = "";
+    try { nama = localStorage.getItem("nama-kad") || ""; } catch (e) {}
+    return {
+      tajuk: `Kad Ucapan — ${NAMA_LAMAN}`,
+      html: `<div class="nav"><a class="kembali" href="#/" aria-label="Kembali">←</a>
+          <div class="breadcrumb"><a href="#/">Utama</a><span>›</span><b>Kad Ucapan</b></div></div>
+        <div class="tajuk"><span class="label-induk">Percuma</span><h1>Kad Ucapan</h1><p>Tulis nama anda, kemudian kongsi kad di WhatsApp atau simpan dalam telefon.</p></div>
+        <form class="borang kad-borang" id="kad-borang" onsubmit="return false">
+          <fieldset class="medan"><legend>Jenis kad</legend>
+            <div class="pil-baris">${Object.entries(JENIS_KAD).map(([k, v]) => `<label class="pil"><input type="radio" name="jenis" value="${k}"${k === pilih ? " checked" : ""}><span>${v.nama}</span></label>`).join("")}</div>
+          </fieldset>
+          <fieldset class="medan"><legend>Gaya</legend>
+            <div class="pil-baris">
+              <label class="pil"><input type="radio" name="gaya" value="hitam" checked><span>Hitam &amp; Lime</span></label>
+              <label class="pil"><input type="radio" name="gaya" value="malam"><span>Langit Malam</span></label>
+              <label class="pil"><input type="radio" name="gaya" value="putih"><span>Putih</span></label>
+            </div>
+          </fieldset>
+          <div class="medan"><label for="kad-nama">Daripada</label>
+            <input id="kad-nama" name="nama" maxlength="40" value="${esc(nama)}" placeholder="cth. Aminah &amp; keluarga" autocomplete="off"></div>
+        </form>
+        <div class="kad-pratonton"><canvas id="kad-kanvas" width="1080" height="1350" role="img" aria-label="Pratonton kad ucapan"></canvas></div>
+        <div class="kad-aksi">
+          <button type="button" class="butang" id="kad-kongsi">${IKON_WA} Kongsi kad</button>
+          <button type="button" class="butang kedua" id="kad-simpan">Simpan gambar</button>
+        </div>
+        ${pautanKongsi({ teks: "Jom buat kad ucapan dengan nama sendiri, percuma 🌙", url: `${location.origin}/#/kad-ucapan`, label: "Ajak kawan buat kad sendiri", kelas: "kongsi" })}`,
+      lepas: sediaKad,
+    };
+  }
+  function muatSkrip(src) {
+    return new Promise((ok, gagal) => {
+      if (document.querySelector(`script[src="${src}"]`)) return ok();
+      const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = gagal; document.head.appendChild(s);
+    });
+  }
+  async function sediaKad() {
+    const f = document.getElementById("kad-borang"), kanvas = document.getElementById("kad-kanvas");
+    if (!f) return;
+    try { await muatSkrip("kad-ucapan.js"); } catch (e) { return; }
+    const lukis = () => window.KadUcapan.lukis(kanvas, { jenis: f.jenis.value, gaya: f.gaya.value, nama: f.nama.value.trim() });
+    await window.KadUcapan.sedia();
+    if (!document.body.contains(kanvas)) return;
+    lukis();
+    f.addEventListener("input", () => { lukis(); try { localStorage.setItem("nama-kad", f.nama.value.trim()); } catch (e) {} });
+    f.addEventListener("change", lukis);
+    const fail = () => new Promise((ok) => kanvas.toBlob((b) => ok(new File([b], `kad-ucapan-${f.jenis.value}.jpg`, { type: "image/jpeg" })), "image/jpeg", 0.92));
+    const teksKongsi = () => (f.jenis.value === "raya" ? "Selamat Hari Raya Aidilfitri, maaf zahir dan batin ✨" : f.jenis.value === "ramadhan" ? "Salam Ramadhan Al-Mubarak 🌙" : "Semoga Allah sampaikan kita ke bulan Ramadhan 🌙")
+      + `\nBuat kad anda sendiri: ${location.origin}/#/kad-ucapan`;
+    const simpan = async () => {
+      const x = await fail();
+      const a = document.createElement("a"); a.href = URL.createObjectURL(x); a.download = x.name;
+      document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+      hantarStat("/api/lawat", { kunci: "kad-ucapan/simpan" });
+    };
+    document.getElementById("kad-simpan").addEventListener("click", simpan);
+    document.getElementById("kad-kongsi").addEventListener("click", async () => {
+      const x = await fail();
+      hantarStat("/api/lawat", { kunci: "kad-ucapan/kongsi" });
+      if (navigator.canShare && navigator.canShare({ files: [x] })) {
+        try { await navigator.share({ files: [x], text: teksKongsi() }); } catch (e) {}
+        return;
+      }
+      // Komputer: simpan gambar, kemudian buka WhatsApp untuk lampirkan
+      await simpan();
+      toast("Gambar kad disimpan. Lampirkan di WhatsApp.");
+      setTimeout(() => window.open(`https://wa.me/?text=${encodeURIComponent(teksKongsi())}`, "_blank", "noopener"), 900);
+    });
+  }
+
+  let musimSemasa = () => "biasa";
+  // ---------- Waktu imsak & berbuka (zon waktu solat JAKIM) ----------
+  const ZON = [
+    ["Johor", [["JHR01", "Pulau Aur, Pulau Pemanggil"], ["JHR02", "Johor Bahru, Kota Tinggi, Mersing, Kulai"], ["JHR03", "Kluang, Pontian"], ["JHR04", "Batu Pahat, Muar, Segamat, Gemas, Tangkak"]]],
+    ["Kedah", [["KDH01", "Kota Setar, Kubang Pasu, Pokok Sena"], ["KDH02", "Kuala Muda, Yan, Pendang"], ["KDH03", "Padang Terap, Sik"], ["KDH04", "Baling"], ["KDH05", "Bandar Baharu, Kulim"], ["KDH06", "Langkawi"], ["KDH07", "Puncak Gunung Jerai"]]],
+    ["Kelantan", [["KTN01", "Kota Bharu, Bachok, Machang, Pasir Mas, Pasir Puteh, Tanah Merah, Tumpat, Kuala Krai"], ["KTN02", "Gua Musang, Jeli, Lojing"]]],
+    ["Melaka", [["MLK01", "Seluruh Melaka"]]],
+    ["Negeri Sembilan", [["NGS01", "Tampin, Jempol"], ["NGS02", "Jelebu, Kuala Pilah, Rembau"], ["NGS03", "Port Dickson, Seremban"]]],
+    ["Pahang", [["PHG01", "Pulau Tioman"], ["PHG02", "Kuantan, Pekan, Muadzam Shah"], ["PHG03", "Jerantut, Temerloh, Maran, Bera, Chenor, Jengka"], ["PHG04", "Bentong, Lipis, Raub"], ["PHG05", "Genting Sempah, Janda Baik, Bukit Tinggi"], ["PHG06", "Cameron Highlands, Genting Highlands, Bukit Fraser"], ["PHG07", "Rompin, Endau, Pontian (Pahang)"]]],
+    ["Perak", [["PRK01", "Tapah, Slim River, Tanjung Malim"], ["PRK02", "Ipoh, Kuala Kangsar, Sungai Siput, Batu Gajah, Kampar"], ["PRK03", "Lenggong, Pengkalan Hulu, Gerik"], ["PRK04", "Temengor, Belum"], ["PRK05", "Teluk Intan, Bagan Datuk, Seri Iskandar, Lumut, Sitiawan, Pangkor"], ["PRK06", "Taiping, Selama, Bagan Serai, Parit Buntar"], ["PRK07", "Bukit Larut"]]],
+    ["Perlis", [["PLS01", "Kangar, Padang Besar, Arau"]]],
+    ["Pulau Pinang", [["PNG01", "Seluruh Pulau Pinang"]]],
+    ["Sabah", [["SBH01", "Sandakan (Timur), Sukau"], ["SBH02", "Beluran, Telupid, Pinangah, Kuamut, Sandakan (Barat)"], ["SBH03", "Lahad Datu, Semporna, Kunak, Tawau (Timur)"], ["SBH04", "Tawau, Balong, Merotai, Kalabakan"], ["SBH05", "Kudat, Kota Marudu, Pitas, Pulau Banggi"], ["SBH06", "Gunung Kinabalu"], ["SBH07", "Kota Kinabalu, Ranau, Kota Belud, Tuaran, Penampang, Papar, Putatan"], ["SBH08", "Keningau, Tambunan, Nabawan, Pensiangan"], ["SBH09", "Beaufort, Kuala Penyu, Sipitang, Tenom, Membakut, Weston"]]],
+    ["Sarawak", [["SWK01", "Limbang, Lawas, Sundar, Trusan"], ["SWK02", "Miri, Niah, Bekenu, Sibuti, Marudi"], ["SWK03", "Bintulu, Belaga, Tatau, Sebauh, Pandan, Suai"], ["SWK04", "Sibu, Mukah, Dalat, Kanowit, Kapit, Song"], ["SWK05", "Sarikei, Matu, Julau, Daro, Bintangor, Belawai"], ["SWK06", "Sri Aman, Betong, Saratok, Lubok Antu, Roban"], ["SWK07", "Samarahan, Serian, Simunjan, Sebuyau"], ["SWK08", "Kuching, Bau, Lundu, Sematan"], ["SWK09", "Kampung Patarikan"]]],
+    ["Selangor", [["SGR01", "Gombak, Petaling, Sepang, Hulu Langat, Hulu Selangor, Shah Alam"], ["SGR02", "Kuala Selangor, Sabak Bernam"], ["SGR03", "Klang, Kuala Langat"]]],
+    ["Terengganu", [["TRG01", "Kuala Terengganu, Marang, Kuala Nerus"], ["TRG02", "Besut, Setiu"], ["TRG03", "Hulu Terengganu"], ["TRG04", "Dungun, Kemaman"]]],
+    ["Wilayah Persekutuan", [["WLY01", "Kuala Lumpur, Putrajaya"], ["WLY02", "Labuan"]]],
+  ];
+  let zon = "WLY01";
+  try { zon = localStorage.getItem("zon") || zon; } catch (e) {}
+  let dataWaktu = null;
+  const tarikhKL = (tambahHari = 0) => new Date(Date.now() + 8 * 3600e3 + tambahHari * 864e5).toISOString().slice(0, 10);
+  const minitKL = () => { const d = new Date(Date.now() + 8 * 3600e3); return d.getUTCHours() * 60 + d.getUTCMinutes(); };
+  const keMinit = (hhmm) => { const [h, m] = hhmm.split(":").map(Number); return h * 60 + m; };
+  function jamMelayu(hhmm) {
+    const [h, m] = hhmm.split(":").map(Number);
+    const bhg = h < 12 ? "pagi" : h < 14 ? "tengah hari" : h < 19 ? "petang" : "malam";
+    return `${((h + 11) % 12) + 1}:${dua(m)} <i>${bhg}</i>`;
+  }
+  const tempohMinit = (n) => (n >= 60 ? `${Math.floor(n / 60)} jam ${n % 60} minit` : `${n} minit`);
+  async function dapatWaktu(z) {
+    const kini = tarikhKL();
+    try {
+      const c = JSON.parse(localStorage.getItem("waktu-v1"));
+      if (c && c.zon === z && c.hari && c.hari.some((h) => h.tarikh === kini)) return c;
+    } catch (e) {}
+    const r = await fetch(`/api/waktu?zon=${z}`);
+    if (!r.ok) throw new Error("waktu");
+    const j = await r.json();
+    try { localStorage.setItem("waktu-v1", JSON.stringify(j)); } catch (e) {}
+    return j;
+  }
+  function bakiWaktu() {
+    const el = document.querySelector("[data-waktu-baki]");
+    if (!el || !dataWaktu) return;
+    const hari = dataWaktu.hari.find((h) => h.tarikh === tarikhKL());
+    const esok = dataWaktu.hari.find((h) => h.tarikh === tarikhKL(1));
+    if (!hari) { el.hidden = true; return; }
+    const m = minitKL(), imsak = keMinit(hari.imsak), maghrib = keMinit(hari.maghrib);
+    let t = "";
+    if (m < imsak) t = `Imsak dalam <b>${tempohMinit(imsak - m)}</b>`;
+    else if (m < maghrib) t = `Berbuka dalam <b>${tempohMinit(maghrib - m)}</b>`;
+    else if (m < maghrib + 45) t = "Selamat berbuka puasa 🤲";
+    else if (esok) t = `Imsak esok: <b>${jamMelayu(esok.imsak)}</b>`;
+    el.hidden = !t; el.innerHTML = t;
+  }
+  async function isiWaktu() {
+    const el = document.querySelector("[data-waktu]");
+    if (!el) return;
+    const ramadhan = musimSemasa() === "ramadhan";
+    const pilihan = ZON.map(([negeri, z]) => `<optgroup label="${esc(negeri)}">${z.map(([k, n]) => `<option value="${k}"${k === zon ? " selected" : ""}>${esc(n)}</option>`).join("")}</optgroup>`).join("");
+    const kepala = `<div class="waktu-kepala"><span>${ramadhan ? "Waktu sahur &amp; berbuka hari ini" : "Waktu imsak &amp; maghrib hari ini"}</span>
+        <label class="waktu-zon"><span class="sr">Pilih kawasan</span><select data-zon>${pilihan}</select></label></div>`;
+    el.innerHTML = `${kepala}<div class="waktu-isi"><div><small>${ramadhan ? "Imsak (akhir sahur)" : "Imsak"}</small><b class="memuat">–:–</b></div><div><small>${ramadhan ? "Berbuka (Maghrib)" : "Maghrib"}</small><b class="memuat">–:–</b></div></div>`;
+    try {
+      dataWaktu = await dapatWaktu(zon);
+      const hari = dataWaktu.hari.find((h) => h.tarikh === tarikhKL());
+      if (!hari || !document.body.contains(el)) throw new Error("tiada");
+      const b = el.querySelectorAll(".waktu-isi b");
+      b[0].innerHTML = jamMelayu(hari.imsak); b[1].innerHTML = jamMelayu(hari.maghrib);
+      b.forEach((x) => x.classList.remove("memuat"));
+      if (ramadhan) { el.insertAdjacentHTML("beforeend", `<p class="waktu-baki" data-waktu-baki hidden></p>`); bakiWaktu(); }
+      el.insertAdjacentHTML("beforeend", `<p class="waktu-sumber">Sumber: e-Solat JAKIM</p>`);
+    } catch (e) {
+      el.querySelector(".waktu-isi").outerHTML = `<p class="waktu-gagal">Waktu tidak dapat dimuatkan sekarang.</p>`;
+    }
+  }
+  app.addEventListener("change", (e) => {
+    if (!e.target.matches("[data-zon]")) return;
+    zon = e.target.value;
+    try { localStorage.setItem("zon", zon); } catch (er) {}
+    dataWaktu = null; isiWaktu();
+  });
+  setInterval(bakiWaktu, 20000);
+
   // ---------- Paparan & kelancaran ----------
   let hashSemasa = location.hash;
-  function papar() {
+  function papar(opt = {}) {
     const h = laluan();
-    header.classList.toggle("utama", !location.hash.replace(/^#\/?/, ""));
-    const diRequest = /^#\/request\/?$/.test(location.hash);
+    const { jalan } = bahagianHash();
+    header.classList.toggle("utama", !jalan);
+    const diRequest = jalan === "request";
     document.body.classList.toggle("di-request", diRequest);
+    const y = window.scrollY;
     app.innerHTML = h.html + (diRequest ? "" : KAD_REQUEST);
     document.title = h.tajuk;
+    hashSemasa = location.hash;
+    if (opt.senyap) {
+      // Kemas kini kandungan sahaja (cth. produk baru dari pelayan): kekal di kedudukan sama
+      window.scrollTo(0, y);
+      if (h.lepas) h.lepas();
+      perhatiKad();
+      return;
+    }
     app.classList.remove("masuk");
     void app.offsetWidth; // mula semula animasi
     app.classList.add("masuk");
-    hashSemasa = location.hash;
-    hantarStat("/api/lawat", { kunci: location.hash.replace(/^#\/?/, "") || "utama" });
+    hantarStat("/api/lawat", { kunci: jalan || "utama" });
     window.scrollTo(0, kedudukanScroll[hashSemasa] || 0);
+    if (h.lepas) h.lepas();
     semakBar();
     kadNampak = false; terapung.classList.remove("sorok"); yLepas = window.scrollY;
     perhatiKad();
@@ -568,6 +1125,7 @@
     return "biasa";
   })();
   document.body.classList.add(`musim-${musim}`);
+  musimSemasa = () => musim;
   if (musim === "ramadhan") {
     const langit = document.createElement("div");
     langit.className = "langit"; langit.setAttribute("aria-hidden", "true");
@@ -645,5 +1203,18 @@
 
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
   document.getElementById("tahun").textContent = new Date().getFullYear();
+  kemasBilSenarai();
   papar();
+
+  // Produk yang ditambah melalui halaman admin: kemas kini senyap bila ada perubahan
+  fetch("/api/katalog").then((r) => (r.ok ? r.json() : null)).then((j) => {
+    if (!j || !j.senarai || typeof j.senarai !== "object") return;
+    const baru = JSON.stringify(j.senarai);
+    if (baru === JSON.stringify(TAMBAHAN)) return;
+    TAMBAHAN = j.senarai;
+    try { localStorage.setItem(SIMPAN_KATALOG, baru); } catch (e) {}
+    binaPokok();
+    const a = document.activeElement;
+    if (!(a && app.contains(a) && a.matches("input, textarea, select"))) papar({ senyap: true });
+  }).catch(() => {});
 })();

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow">
-  <title>Admin Permintaan — Puasa &amp; Raya</title>
+  <title>Admin — Puasa &amp; Raya</title>
   <meta name="theme-color" content="#0a0a0a">
   <link rel="icon" href="gambar/favicon.png">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
@@ -14,7 +14,7 @@
 <body>
   <header class="adm-kepala">
     <img src="gambar/logo.png" alt="" width="400" height="272">
-    <div><b>Permintaan Carian Barang</b><small id="ringkas">Admin</small></div>
+    <div><b>Admin Puasa &amp; Raya</b><small id="ringkas">Admin</small></div>
     <button type="button" id="keluar" hidden>Keluar</button>
   </header>
   <main class="app adm">
@@ -28,9 +28,16 @@
     </form>
     <div class="adm-tab" id="tab" hidden>
       <button type="button" class="aktif" data-tab="panel">Permintaan</button>
+      <button type="button" data-tab="produk">Produk</button>
       <button type="button" data-tab="stat">Statistik</button>
     </div>
     <section id="stat" hidden></section>
+    <section id="produk" hidden>
+      <div class="borang ap-pilih">
+        <div class="medan"><label for="ap-kategori">Kategori</label><select id="ap-kategori"></select></div>
+      </div>
+      <div id="ap-isi"></div>
+    </section>
     <section id="panel" hidden>
       <div class="pil-baris" id="tapis">
         <label class="pil"><input type="radio" name="tapis" value="baru" checked><span>Baru</span></label>
@@ -41,6 +48,10 @@
       <div id="senarai" class="adm-senarai"></div>
     </section>
   </main>
+  <script src="struktur.js"></script>
+  <script src="produk.js"></script>
+  <script src="og-lukis.js"></script>
+  <script src="admin-produk.js"></script>
   <script src="admin.js"></script>
 </body>
 </html>

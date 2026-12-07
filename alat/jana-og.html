@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ms"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<title>Jana gambar pratonton</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head><body>
+<!-- Dipakai oleh alat/jana-og.js. Tidak perlu dibuka sendiri. -->
+<script src="/struktur.js"></script>
+<script src="/produk.js"></script>
+<script src="/og-lukis.js"></script>
+<script>
+  const slug = (nama) => String(nama).toLowerCase().replace(/&/g, " dan ").replace(/['’]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+  // Pulangkan semua senarai dalam produk.js: [{ kunci, i, bil, label, tajuk, sub, gambar[] }]
+  function semuaSenarai() {
+    const out = [];
+    (function jalan(senarai, induk) {
+      for (const item of senarai) {
+        const asal = typeof item === "string" ? { nama: item } : item;
+        const kunci = induk ? `${induk}/${slug(asal.nama)}` : slug(asal.nama);
+        if (asal.anak) { jalan(asal.anak, kunci); continue; }
+        const e = PRODUK[kunci];
+        if (!e) continue;
+        const sek = (Array.isArray(e) ? [{ produk: e }] : e.seksyen || [e]).map((x) => ({ ...x, produk: (x.produk || []).filter((p) => p.nama && p.link) }));
+        sek.forEach((x, i) => out.push({
+          kunci, i, bil: sek.length, label: asal.nama,
+          tajuk: x.tajuk || (sek.length > 1 ? `${asal.nama}: ${x.label || `Senarai ${i + 1}`}` : `Pilihan Terbaik ${asal.nama}`),
+          sub: x.subtajuk || "", gambar: x.produk.map((p) => p.gambar).filter(Boolean).map((g) => "/" + g),
+        }));
+      }
+    })(STRUKTUR, "");
+    return out;
+  }
+  window.jana = async () => {
+    await OgLukis.sedia();
+    const kanvas = document.createElement("canvas");
+    const hasil = [];
+    for (const s of semuaSenarai()) {
+      await OgLukis.lukis(kanvas, s);
+      hasil.push({ ...s, data: kanvas.toDataURL("image/jpeg", 0.86) });
+    }
+    return hasil;
+  };
+</script>
+</body></html>

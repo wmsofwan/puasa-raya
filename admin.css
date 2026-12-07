@@ -48,3 +48,50 @@
 .stat-senarai small { display: block; color: var(--kelabu); font-size: .74rem; }
 .stat-senarai b { font-weight: 700; }
 .stat-nota { font-size: .75rem; color: var(--kelabu); text-align: center; margin: 4px 0 20px; }
+.adm-tab { grid-template-columns: repeat(3, 1fr); }
+/* Tab produk */
+.ap-pilih { margin-bottom: 14px; }
+.ap-pilih select, .ap-borang select { width: 100%; font: inherit; font-size: 16px; padding: 12px 14px; border-radius: 12px; border: 1.5px solid var(--garis); background: var(--latar); }
+.ap-laluan { font-size: .82rem; color: var(--kelabu); margin-bottom: 10px; }
+.ap-laluan a { color: var(--hijau-gelap); text-decoration: underline; }
+.ap-nota { font-size: .82rem; color: #555; background: var(--hijau-lembut); padding: 10px 12px; border-radius: 12px; margin-bottom: 12px; }
+.ap-nota.kecil { background: none; padding: 0; margin: -6px 0 0; color: var(--kelabu); font-size: .78rem; }
+.ap-senarai { background: var(--putih); border-radius: var(--bucu); box-shadow: var(--bayang); padding: 14px; margin-bottom: 14px; display: grid; gap: 12px; border-left: 4px solid var(--hijau); }
+.ap-kepala { display: flex; gap: 10px; align-items: flex-start; flex-wrap: wrap; }
+.ap-tajuk { flex: 1 1 220px; min-width: 0; }
+.ap-tajuk h2 { font-size: 1rem; font-weight: 700; line-height: 1.35; }
+.ap-tajuk small { display: block; color: var(--kelabu); font-size: .82rem; }
+.ap-label { display: inline-block; font-size: .68rem; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--hitam); color: var(--hijau); margin-bottom: 4px; }
+.ap-draf { display: inline-block; margin-top: 6px; font-size: .72rem; font-weight: 600; color: #8a5a00; background: #fff4d6; padding: 3px 8px; border-radius: 8px; }
+.ap-butang { display: flex; gap: 4px; flex-wrap: wrap; }
+.ap-butang button { font: inherit; font-size: .78rem; font-weight: 600; padding: 7px 10px; border-radius: 10px; border: 1.5px solid var(--garis); background: var(--putih); cursor: pointer; }
+.ap-butang button:disabled { opacity: .35; cursor: default; }
+.ap-butang .padam { color: #a12020; }
+.ap-kriteria { font-size: .82rem; color: #444; padding-left: 18px; }
+.ap-produk { display: grid; gap: 8px; }
+.ap-p { display: grid; grid-template-columns: 64px 1fr; gap: 10px; padding: 10px; border-radius: 12px; background: var(--latar); align-items: start; }
+.ap-p img { width: 64px; height: 64px; border-radius: 10px; object-fit: cover; background: #fff; }
+.ap-p-teks { min-width: 0; display: grid; gap: 2px; }
+.ap-p-teks b { font-size: .88rem; line-height: 1.35; }
+.ap-p-teks small { font-size: .78rem; color: #555; }
+.ap-p-teks a { font-size: .72rem; color: var(--kelabu); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ap-p .ap-butang { grid-column: 1 / -1; }
+.ap-tambah { width: 100%; font: inherit; font-weight: 600; font-size: .92rem; padding: 14px; border-radius: 14px; border: 2px dashed #cfcfcf; background: transparent; cursor: pointer; color: var(--hitam); }
+.ap-tambah.kecil { padding: 10px; font-size: .85rem; }
+.ap-borang { border: 2px solid var(--hijau); margin-bottom: 12px; }
+.ap-borang h3 { font-size: 1rem; }
+.ap-dua { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.ap-aksi { display: flex; gap: 8px; }
+.ap-aksi .butang { flex: 1; margin: 0; }
+.batal { font: inherit; font-size: .88rem; padding: 10px 16px; border-radius: 12px; border: 1.5px solid var(--garis); background: var(--putih); cursor: pointer; }
+.ap-gambar { display: grid; grid-template-columns: minmax(0, 260px) 1fr; gap: 14px; align-items: start; }
+.ap-kanvas { width: 100%; aspect-ratio: 1 / 1; border-radius: 14px; border: 1.5px solid var(--garis); touch-action: none; cursor: grab; background: #fff; }
+.ap-gambar-kawal { display: grid; gap: 10px; }
+.ap-gambar-kawal small { color: var(--kelabu); font-size: .76rem; }
+.ap-fail { display: inline-block; text-align: center; padding: 11px 14px; border-radius: 12px; background: var(--hitam); color: var(--putih); font-weight: 600; font-size: .88rem; cursor: pointer; }
+.ap-fail input { display: none; }
+.ap-zum { display: grid; gap: 4px; font-size: .82rem; font-weight: 600; }
+.ap-zum input { width: 100%; accent-color: var(--hijau-gelap); }
+@media (max-width: 520px) { .ap-gambar { grid-template-columns: 1fr; } .ap-dua { grid-template-columns: 1fr; } }
+.ap-fail input[type=file] { display: none !important; }
+.borang .ap-zum input[type=range] { padding: 0; border: 0; background: none; min-height: 0; }
