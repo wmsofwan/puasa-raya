@@ -578,7 +578,7 @@ const PRODUK = {
         ],
       },
       {
-        lencana: "RM100",
+        lencana: "Cekak",
         tajuk: "6 Pilihan Terbaik Baju Melayu Cekak Musang Bawah RM100",
         subtajuk: "Santun. Tenang. Karisma.",
         kriteria: [
