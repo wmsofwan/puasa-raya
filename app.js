@@ -119,13 +119,13 @@
         <div class="grid">${kad || `<p class="tiada">Akan dikemas kini.</p>`}</div>
         <a class="kad-request" href="#/request">
           <span class="ikon" aria-hidden="true">🔎</span>
-          <span class="teks"><b>Tak jumpa apa yang dicari?</b><small>Saya boleh research produk Ramadhan &amp; Syawal untuk anda.</small></span>
-          <span class="butang-kecil">Hantar request</span>
+          <span class="teks"><b>Tak jumpa apa yang dicari?</b><small>Saya boleh carikan barang Ramadhan &amp; Syawal untuk anda.</small></span>
+          <span class="butang-kecil">Permintaan Carian Barang</span>
         </a>`,
     };
   }
 
-  // ---------- Request research ----------
+  // ---------- Permintaan Carian Barang ----------
   const PLATFORM = {
     instagram: { nama: "Instagram", akaun: "@puasadanraya", label: "Username Instagram anda", contoh: "cth. @namaanda" },
     threads: { nama: "Threads", akaun: "@puasadanraya", label: "Username Threads anda", contoh: "cth. @namaanda" },
@@ -137,22 +137,22 @@
 
   function halamanRequest() {
     return {
-      tajuk: `Request research — ${NAMA_LAMAN}`,
+      tajuk: `Permintaan Carian Barang — ${NAMA_LAMAN}`,
       html: `<div class="nav"><a class="kembali" href="#/" aria-label="Kembali">←</a>
-          <div class="breadcrumb"><a href="#/">Utama</a><span>›</span><b>Request</b></div></div>
-        <div class="tajuk"><span class="label-induk">Request research</span>
-          <h1>Nak saya carikan produk?</h1>
-          <p>Beritahu apa yang anda cari untuk Ramadhan &amp; Syawal. Saya akan research dan kongsi pilihan terbaik dengan anda.</p></div>
+          <div class="breadcrumb"><a href="#/">Utama</a><span>›</span><b>Permintaan Carian Barang</b></div></div>
+        <div class="tajuk"><span class="label-induk">Permintaan Carian Barang</span>
+          <h1>Nak saya carikan barang?</h1>
+          <p>Beritahu barang yang anda cari untuk Ramadhan &amp; Syawal. Saya akan senaraikan <b><span class="satu">sekurang-kurangnya</span> 3 pilihan terbaik</b> mengikut permintaan anda.</p></div>
         <form class="borang" id="borang-request" novalidate>
           <div class="medan">
-            <label for="r-produk">Produk apa yang anda nak saya research?</label>
-            <input id="r-produk" name="produk" maxlength="200" placeholder="cth. capal raya" autocomplete="off" required>
+            <label for="r-produk">Barang apa yang anda nak saya carikan?</label>
+            <input id="r-produk" name="produk" maxlength="200" placeholder="cth. capal raya bawah RM50" autocomplete="off" required>
           </div>
           <fieldset class="medan">
-            <legend>Nak terima jawapan macam mana?</legend>
+            <legend>Nak terima hasil research macam mana?</legend>
             <div class="pilihan-grid">
-              ${pil("cara", "dm", "DM saya", "Saya hantar hasil research terus ke DM anda")}
-              ${pil("cara", "tag", "Tag saya", "Saya tag username anda dalam post public Puasa &amp; Raya")}
+              ${pil("cara", "dm", "DM saya", "Saya hantar hasil carian terus ke DM anda")}
+              ${pil("cara", "tag", "Tag saya", "Saya tag username anda dalam public post Puasa &amp; Raya")}
             </div>
           </fieldset>
           <fieldset class="medan">
@@ -168,11 +168,11 @@
           <p class="nota" id="r-nota" hidden></p>
           <div class="medan">
             <label for="r-catatan">Catatan tambahan <span class="pilihan-teks">(pilihan)</span></label>
-            <textarea id="r-catatan" name="catatan" maxlength="300" rows="3" placeholder="cth. bajet bawah RM100, saiz 42, warna gelap"></textarea>
+            <textarea id="r-catatan" name="catatan" maxlength="300" rows="3" placeholder="cth. warna gelap, kulit tulen"></textarea>
           </div>
           <input class="perangkap" name="laman" tabindex="-1" autocomplete="off" aria-hidden="true">
           <p class="ralat" id="r-ralat" role="alert" hidden></p>
-          <button type="submit" class="butang" id="r-hantar">Hantar request</button>
+          <button type="submit" class="butang" id="r-hantar">Hantar permintaan</button>
         </form>`,
     };
   }
@@ -185,7 +185,7 @@
     nota.hidden = false;
     nota.innerHTML = cara === "dm"
       ? `Follow <b>${esc(pf.akaun)}</b> di ${pf.nama} supaya DM saya tak tersorok dalam folder <i>Message requests</i>.`
-      : `Saya akan tag anda dalam post public <b>${esc(pf.akaun)}</b> di ${pf.nama}. Follow supaya anda tak terlepas.`;
+      : `Saya akan tag anda dalam public post <b>${esc(pf.akaun)}</b> di ${pf.nama}. Follow supaya anda tak terlepas.`;
   }
 
   async function hantarRequest(f) {
@@ -193,8 +193,8 @@
     const salah = (m) => { ralat.textContent = m; ralat.hidden = false; };
     ralat.hidden = true;
     const d = Object.fromEntries(new FormData(f));
-    if ((d.produk || "").trim().length < 3) return salah("Tulis produk yang anda nak saya research.");
-    if (!d.cara) return salah("Pilih cara nak terima jawapan: DM atau tag.");
+    if ((d.produk || "").trim().length < 3) return salah("Tulis barang yang anda nak saya carikan.");
+    if (!d.cara) return salah("Pilih cara nak terima hasil research: DM atau tag.");
     if (!d.platform) return salah("Pilih platform: Instagram, Threads atau Facebook.");
     if ((d.username || "").replace(/^@+/, "").trim().length < 2) return salah("Tulis username atau nama profil anda.");
     btn.disabled = true; btn.textContent = "Menghantar…";
@@ -205,14 +205,14 @@
       const pf = PLATFORM[d.platform];
       f.outerHTML = `<div class="berjaya">
           <div class="tanda" aria-hidden="true">✓</div>
-          <h2>Request diterima!</h2>
-          <p>Terima kasih. Saya akan research <b>${esc(d.produk.trim())}</b> dan ${d.cara === "dm" ? "DM" : "tag"} anda di ${pf.nama}.</p>
+          <h2>Permintaan diterima!</h2>
+          <p>Terima kasih. Saya akan carikan <b>${esc(d.produk.trim())}</b> dan ${d.cara === "dm" ? "DM" : "tag"} anda di ${pf.nama}.</p>
           <a class="butang" href="#/">Kembali ke halaman utama</a>
         </div>`;
       window.scrollTo(0, 0);
     } catch (e) {
       salah(e.message === "Failed to fetch" ? "Tiada sambungan internet. Cuba lagi." : e.message);
-      btn.disabled = false; btn.textContent = "Hantar request";
+      btn.disabled = false; btn.textContent = "Hantar permintaan";
     }
   }
 
@@ -304,6 +304,7 @@
   function papar() {
     const h = laluan();
     header.classList.toggle("utama", !location.hash.replace(/^#\/?/, ""));
+    document.body.classList.toggle("di-request", /^#\/request\/?$/.test(location.hash));
     app.innerHTML = h.html;
     document.title = h.tajuk;
     app.classList.remove("masuk");

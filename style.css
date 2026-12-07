@@ -321,3 +321,19 @@ a:focus-visible { outline: 3px solid var(--hijau); outline-offset: 3px; }
 .berjaya p { color: #444; margin: 8px 0 18px; font-size: .92rem; }
 [hidden] { display: none !important; }
 .pil input[type=radio] { position: absolute; opacity: 0; pointer-events: none; }
+
+/* Butang terapung: sentiasa nampak (kecuali di halaman borang) */
+.terapung {
+  position: fixed; z-index: 40; left: 50%; bottom: max(16px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  display: flex; align-items: center; gap: 8px; white-space: nowrap;
+  padding: 14px 22px; border-radius: 999px;
+  background: var(--hijau); color: var(--hitam); font-weight: 600; font-size: .92rem;
+  box-shadow: 0 6px 20px rgba(0,0,0,.18), 0 0 0 3px rgba(10,10,10,.9);
+  transition: transform var(--laju), opacity var(--laju);
+  animation: terapung-masuk 420ms cubic-bezier(.2,.7,.2,1) 300ms both;
+}
+.terapung:active { transform: translateX(-50%) scale(.96); }
+@keyframes terapung-masuk { from { opacity: 0; transform: translate(-50%, 24px); } }
+body.di-request .terapung { opacity: 0; pointer-events: none; transform: translate(-50%, 24px); animation: none; }
+.footer { padding-bottom: calc(96px + env(safe-area-inset-bottom)) !important; }

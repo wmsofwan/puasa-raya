@@ -18,8 +18,8 @@ export async function onRequestPost({ request, env }) {
   if (t(d.laman)) return json({ ok: true });
   const produk = t(d.produk), cara = t(d.cara), platform = t(d.platform);
   const username = t(d.username).replace(/^@+/, ""), catatan = t(d.catatan);
-  if (produk.length < 3 || produk.length > 200) return json({ ralat: "Tulis produk yang anda cari (3–200 aksara)." }, 400);
-  if (!CARA.includes(cara)) return json({ ralat: "Pilih cara nak terima jawapan." }, 400);
+  if (produk.length < 3 || produk.length > 200) return json({ ralat: "Tulis barang yang anda cari (3–200 aksara)." }, 400);
+  if (!CARA.includes(cara)) return json({ ralat: "Pilih cara nak terima hasil research." }, 400);
   if (!PLATFORM.includes(platform)) return json({ ralat: "Pilih platform media sosial." }, 400);
   if (username.length < 2 || username.length > 60) return json({ ralat: "Tulis username atau nama profil anda." }, 400);
   if (catatan.length > 300) return json({ ralat: "Catatan terlalu panjang (maksimum 300 aksara)." }, 400);
@@ -28,7 +28,7 @@ export async function onRequestPost({ request, env }) {
   const ip = await hash((request.headers.get("cf-connecting-ip") || "tiada") + "|puasaraya");
   const sejamLalu = new Date(Date.now() - 3600e3).toISOString();
   const { n } = await env.DB.prepare("SELECT COUNT(*) AS n FROM permintaan WHERE ip = ? AND dibuat > ?").bind(ip, sejamLalu).first();
-  if (n >= HAD_SEJAM) return json({ ralat: "Banyak sangat request dalam masa singkat. Cuba lagi sejam lagi ya." }, 429);
+  if (n >= HAD_SEJAM) return json({ ralat: "Banyak sangat permintaan dalam masa singkat. Cuba lagi sejam lagi ya." }, 429);
 
   await env.DB.prepare("INSERT INTO permintaan (dibuat, produk, cara, platform, username, catatan, ip) VALUES (?, ?, ?, ?, ?, ?, ?)")
     .bind(new Date().toISOString(), produk, cara, platform, username, catatan || null, ip).run();

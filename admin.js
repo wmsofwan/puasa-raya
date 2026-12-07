@@ -45,7 +45,7 @@
           <button type="button" class="padam" data-padam="${x.id}">Padam</button>
         </div>
       </article>`;
-    }).join("") : `<p class="adm-kosong">${t === "baru" ? "Tiada request baru." : "Tiada request."}</p>`;
+    }).join("") : `<p class="adm-kosong">${t === "baru" ? "Tiada permintaan baru." : "Tiada permintaan."}</p>`;
   }
 
   async function muat() {
@@ -76,7 +76,7 @@
         await api("PATCH", { id: +b.dataset.id, status: b.dataset.status });
         data.find((x) => x.id === +b.dataset.id).status = b.dataset.status;
       } else if (b.dataset.padam) {
-        if (!confirm("Padam request ini?")) return;
+        if (!confirm("Padam permintaan ini?")) return;
         await api("DELETE", { id: +b.dataset.padam });
         data = data.filter((x) => x.id !== +b.dataset.padam);
       }
