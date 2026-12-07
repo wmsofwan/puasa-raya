@@ -36,28 +36,11 @@ const STRUKTUR = [
     ]},
     { nama: "Wanita", anak: [
       { nama: "Baju Kurung", anak: ["Pahang", "Riau", "Moden", "Kedah"] },
-      { nama: "Kebaya", anak: ["Nyonya", "Labuh", "Moden"] },
       { nama: "Jubah & Abaya", anak: ["Abaya Hitam", "Jubah Moden", "Jubah Menyusu"] },
-      { nama: "Blouse & Tunik", anak: ["Blouse", "Tunik Labuh"] },
-      { nama: "Dress", anak: ["Maxi Dress", "Dress Muslimah"] },
-      { nama: "Skirt & Seluar", anak: ["Skirt Labuh", "Palazzo", "Seluar Slack"] },
       { nama: "Tudung", anak: ["Bawal", "Shawl", "Sarung/Instant", "Anak Tudung"] },
     ]},
-    { nama: "Kanak-kanak", anak: [
-      { nama: "Lelaki", anak: ["Baju Melayu Budak", "Kurta Budak", "Kemeja Budak"] },
-      { nama: "Perempuan", anak: ["Kurung Budak", "Jubah Budak", "Gaun"] },
-      { nama: "Bayi", anak: ["Baju Melayu Baby", "Kurung Baby", "Romper Raya"] },
-    ]},
-    { nama: "Sedondon", anak: ["Ibu & Anak", "Ayah & Anak", "Pasangan", "Satu Keluarga"] },
-    { nama: "Kasut & Capal", anak: [
-      { nama: "Lelaki", anak: ["Capal", "Kasut Kulit", "Sandal"] },
-      { nama: "Wanita", anak: ["Wedges", "Flat", "Sandal"] },
-      "Kanak-kanak",
-    ]},
-    { nama: "Aksesori", anak: [
-      { nama: "Lelaki", anak: ["Kerongsang Samping", "Jam", "Dompet"] },
-      { nama: "Wanita", anak: ["Kerongsang & Pin Tudung", "Beg Tangan", "Jam"] },
-    ]},
+    "Kanak-kanak",
+    "Kasut & Capal",
   ]},
 
   { nama: "Hiasan Rumah", ikon: "🏡", anak: [
