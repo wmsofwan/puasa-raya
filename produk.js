@@ -623,6 +623,52 @@ const PRODUK = {
           },
         ],
       },
+      {
+        lencana: "Teluk",
+        tajuk: "6 Pilihan Terbaik Baju Melayu Teluk Belanga Bawah RM100",
+        subtajuk: "Tegap. Beradab. Berwibawa.",
+        kriteria: [
+          "Product rating 4.9 ⭐ dan ke atas",
+        ],
+        produk: [
+          {
+            nama: "RAF Noah Baju Melayu Teluk Belanga (Premium Cotton Osaka)",
+            gambar: "gambar/produk/baju-melayu-19.jpg",
+            ulasan: "Warna caramel okay kan?",
+            link: "https://s.shopee.com.my/2BH2V5YUch",
+          },
+          {
+            nama: "Hellas Exclusive Baju Melayu Slim Fit Teluk Belanga",
+            gambar: "gambar/produk/baju-melayu-20.jpg",
+            ulasan: "Memang teal blue lah jawapannya",
+            link: "https://s.shopee.com.my/7AfiSOz1l6",
+          },
+          {
+            nama: "Baju Melayu Qafee Teluk Belanga (Japanese Cotton, Tailored Fit)",
+            gambar: "gambar/produk/baju-melayu-21.jpg",
+            ulasan: "Light grey ada kaliber",
+            link: "https://s.shopee.com.my/3LSztQm1ln",
+          },
+          {
+            nama: "Baju Melayu Warisan Teluk Belanga Cotton",
+            gambar: "gambar/produk/baju-melayu-22.jpg",
+            ulasan: "Rich brown ada gaya",
+            link: "https://s.shopee.com.my/7pvPFmEe88",
+          },
+          {
+            nama: "Baju Melayu Teluk Belanga YB",
+            gambar: "gambar/produk/baju-melayu-23.jpg",
+            ulasan: "Mungkin pilih emerald green",
+            link: "https://s.shopee.com.my/2LaShykblQ",
+          },
+          {
+            nama: "Baju Melayu Teluk Belanga Pearl Skin (S-3XL)",
+            gambar: "gambar/produk/baju-melayu-24.jpg",
+            ulasan: "Navy blue tak kosong",
+            link: "https://s.shopee.com.my/3VmQ5ziR6v",
+          },
+        ],
+      },
     ],
   },
 
