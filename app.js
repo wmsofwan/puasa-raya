@@ -113,32 +113,50 @@
     const S = typeof TARIKH_SYAWAL === "string" ? TARIKH_SYAWAL : "";
     const kini = hariKL(), r = hariTarikh(R), s = hariTarikh(S);
     if (isNaN(r) || isNaN(s)) return "";
-    const kotak = (nombor, unit, teks, kecil) => `<div class="detik">
+    const kotak = (nombor, unit, teks, kecil, kongsiTeks) => `<div class="detik">
         <div class="detik-nombor"><b>${nombor}</b><span>${unit}</span></div>
         <div class="detik-teks"><b>${teks}</b><small>${kecil}</small></div>
+        ${pautanKongsi({ teks: kongsiTeks, url: `${location.origin}/`, label: "Ingatkan keluarga di WhatsApp", kelas: "detik-kongsi" })}
       </div>`;
+    const ajak = "Jom bersiap awal. Pilihan terbaik untuk Ramadhan & Syawal ada di Puasa & Raya 👇";
     if (kini < r) {
       const n = r - kini;
       return n === 1
-        ? kotak("1", "hari", "Esok mula Ramadhan!", `1 Ramadhan dijangka ${tarikhPenuh(R)}`)
-        : kotak(n, "hari", "lagi menjelang Ramadhan", `1 Ramadhan dijangka ${tarikhPenuh(R)}`);
+        ? kotak("1", "hari", "Esok mula Ramadhan!", `1 Ramadhan dijangka ${tarikhPenuh(R)}`, `Esok mula Ramadhan! 🌙\n${ajak}`)
+        : kotak(n, "hari", "menjelang Ramadhan", `1 Ramadhan dijangka ${tarikhPenuh(R)}`, `${n} hari menjelang Ramadhan 🌙\n${ajak}`);
     }
     if (kini < s) {
       const n = s - kini;
-      return kotak(kini - r + 1, "Ramadhan", `${n} hari lagi menjelang Syawal`, `Hari Raya dijangka ${tarikhPenuh(S)}`);
+      return kotak(kini - r + 1, "Ramadhan", `${n} hari menjelang Syawal`, `Hari Raya dijangka ${tarikhPenuh(S)}`, `${n} hari menjelang Syawal ✨\n${ajak}`);
     }
-    if (kini < s + 30) return kotak(kini - s + 1, "Syawal", "Selamat Hari Raya Aidilfitri", "Maaf zahir dan batin");
+    if (kini < s + 30) return kotak(kini - s + 1, "Syawal", "Selamat Hari Raya Aidilfitri", "Maaf zahir dan batin", `Selamat Hari Raya Aidilfitri, maaf zahir dan batin ✨\nPilihan terbaik untuk Syawal ada di Puasa & Raya 👇`);
     return "";
   }
 
   // ---------- Kongsi ke WhatsApp ----------
   const IKON_WA = `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2Zm5.8 14.05c-.24.68-1.42 1.3-1.95 1.34-.5.05-.97.23-3.28-.68-2.78-1.1-4.54-3.95-4.68-4.13-.13-.18-1.12-1.49-1.12-2.84 0-1.35.71-2.02.96-2.29.25-.27.55-.34.73-.34h.52c.17 0 .39-.06.61.47.24.55.79 1.9.86 2.04.07.14.11.3.02.48-.09.18-.14.3-.27.46-.14.16-.29.36-.41.48-.14.14-.28.29-.12.56.16.27.71 1.17 1.52 1.9 1.05.93 1.93 1.22 2.2 1.36.27.14.43.11.59-.07.16-.18.68-.79.86-1.06.18-.27.36-.23.61-.14.25.09 1.59.75 1.86.89.27.14.45.2.52.32.07.11.07.66-.17 1.34Z"/></svg>`;
-  function butangKongsi(tajukSenarai, nod) {
-    const url = `${location.origin}/#/${nod.kunci}`;
-    const teks = `${tajukSenarai}\n\nPilihan terbaik untuk Ramadhan & Syawal 👇\n${url}`;
-    return `<a class="kongsi" href="https://wa.me/?text=${encodeURIComponent(teks)}" target="_blank" rel="noopener">
-      ${IKON_WA}<span>Kongsi senarai ni di WhatsApp</span></a>`;
+  // Di telefon: buka menu kongsi telefon (pengguna pilih WhatsApp / WhatsApp Business / lain-lain).
+  // Di komputer: terus ke WhatsApp.
+  function pautanKongsi({ teks, url, label, sub, kelas }) {
+    const penuh = `${teks}\n${url}`;
+    return `<a class="${kelas}" href="https://wa.me/?text=${encodeURIComponent(penuh)}" target="_blank" rel="noopener"
+        data-kongsi-teks="${esc(teks)}" data-kongsi-url="${esc(url)}">
+      ${IKON_WA}<span><b>${label}</b>${sub ? `<small>${sub}</small>` : ""}</span></a>`;
   }
+  function butangKongsi(tajukSenarai, nod) {
+    return pautanKongsi({
+      teks: `${tajukSenarai}\n\nPilihan terbaik untuk Ramadhan & Syawal 👇`,
+      url: `${location.origin}/#/${nod.kunci}`,
+      label: "Kongsi senarai ini di WhatsApp", sub: "untuk keluarga dan kawan-kawan", kelas: "kongsi",
+    });
+  }
+  const telefon = () => matchMedia("(pointer: coarse)").matches;
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest("[data-kongsi-teks]");
+    if (!a || !navigator.share || !telefon()) return;
+    e.preventDefault();
+    navigator.share({ text: a.dataset.kongsiTeks, url: a.dataset.kongsiUrl }).catch(() => {});
+  });
 
   // ---------- Halaman ----------
   function halamanUtama() {
@@ -252,6 +270,7 @@
           <h2>Permintaan diterima!</h2>
           <p>Terima kasih. Saya akan carikan <b>${esc(d.produk.trim())}</b> dan ${d.cara === "dm" ? "DM" : "tag"} anda di ${pf.nama}.</p>
           <a class="butang" href="#/">Kembali ke halaman utama</a>
+          ${pautanKongsi({ teks: "Ada barang raya yang susah nak cari? Puasa & Raya boleh tolong carikan, percuma 👇", url: `${location.origin}/#/request`, label: "Ajak kawan buat permintaan juga", kelas: "kongsi" })}
         </div>`;
       window.scrollTo(0, 0);
     } catch (e) {

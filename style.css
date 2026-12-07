@@ -389,3 +389,18 @@ button, a, label { touch-action: manipulation; }
   .kad small .titik { display: none; }
   .kad small .satu { display: block; }
 }
+
+/* Butang kongsi: dua baris (tajuk + kecil) */
+.kongsi { padding: 10px 16px; text-align: left; }
+.kongsi span { display: flex; flex-direction: column; line-height: 1.3; }
+.kongsi b { font-weight: 600; }
+.kongsi small { font-size: .76rem; font-weight: 400; color: var(--kelabu); }
+.berjaya .kongsi { margin-top: 10px; }
+/* Pautan kongsi dalam kira detik */
+.detik { flex-wrap: wrap; }
+.detik-teks { flex: 1; min-width: 0; }
+.detik-kongsi { flex-basis: 100%; display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 2px; padding: 9px 12px; border-radius: 12px; background: rgba(255,255,255,.08); color: var(--putih); font-size: .82rem; transition: background var(--laju), transform var(--laju); }
+.detik-kongsi svg { width: 18px; height: 18px; color: #25d366; flex: none; }
+.detik-kongsi b { font-weight: 500; }
+.detik-kongsi:active { transform: scale(.98); background: rgba(255,255,255,.14); }
+@media (hover: hover) { .detik-kongsi:hover { background: rgba(255,255,255,.14); } }
