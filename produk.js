@@ -483,5 +483,51 @@ const PRODUK = {
     ],
   },
 
+  "pakaian/lelaki/baju-melayu": {
+    tajuk: "6 Pilihan Terbaik Baju Melayu Cekak Musang Bawah RM200",
+    subtajuk: "Kemas. Segak. Mendunia.",
+    kriteria: [
+      "Product rating 4.9 ⭐ dan ke atas",
+    ],
+    produk: [
+      {
+        nama: "Elrah Exclusive Veyron Slim Fit (Free Sampin)",
+        gambar: "gambar/produk/baju-melayu-1.jpg",
+        ulasan: "Free handkerchief siap",
+        link: "https://s.shopee.com.my/2gDIwIkuZs",
+      },
+      {
+        nama: "Baju Melayu Megat Cekak Musang (Modern Slim Fit)",
+        gambar: "gambar/produk/baju-melayu-2.jpg",
+        ulasan: "Tak mudah berkedut",
+        link: "https://s.shopee.com.my/7fbytj0qp4",
+      },
+      {
+        nama: "HAERA Khaleef Exclusive Baju Melayu",
+        gambar: "gambar/produk/baju-melayu-3.jpg",
+        ulasan: "Teal blue nampak menarik",
+        link: "https://s.shopee.com.my/9pgTTua9Uq",
+      },
+      {
+        nama: "CaryaMen Baju Melayu Yusoff",
+        gambar: "gambar/produk/baju-melayu-4.jpg",
+        ulasan: "Amacam warna pine green?",
+        link: "https://s.shopee.com.my/3g5q8pZML6",
+      },
+      {
+        nama: "Tema Biru Baju Melayu Slim Fit Bulan Bintang",
+        gambar: "gambar/produk/baju-melayu-5.jpg",
+        ulasan: "Kalau warna platinum blue okay tak?",
+        link: "https://s.shopee.com.my/907MUrDwCy",
+      },
+      {
+        nama: "Zuna Exclusive Arman Series",
+        gambar: "gambar/produk/baju-melayu-6.jpg",
+        ulasan: "Soft yellow not bad",
+        link: "https://s.shopee.com.my/30q9LySoRs",
+      },
+    ],
+  },
+
   // Bentuk ringkas: senarai produk sahaja
 };
