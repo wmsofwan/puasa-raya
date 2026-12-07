@@ -108,30 +108,56 @@
   };
   const hariTarikh = (s) => (s ? Date.parse(s + "T00:00:00Z") / 864e5 : NaN);
   const tarikhPenuh = (s) => new Date(s + "T00:00:00Z").toLocaleDateString("ms-MY", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+  // Detik sasaran: jam 12:00 tengah malam (waktu Malaysia) pada tarikh itu
+  const masaKL = (t) => Date.parse(t + "T00:00:00+08:00");
+  const dua = (n) => String(n).padStart(2, "0");
+  function pecah(ms) {
+    const j = Math.max(0, Math.floor(ms / 1000));
+    return { hari: Math.floor(j / 86400), jam: Math.floor(j / 3600) % 24, minit: Math.floor(j / 60) % 60, saat: j % 60 };
+  }
   function kiraDetik() {
     const R = typeof TARIKH_RAMADHAN === "string" ? TARIKH_RAMADHAN : "";
     const S = typeof TARIKH_SYAWAL === "string" ? TARIKH_SYAWAL : "";
     const kini = hariKL(), r = hariTarikh(R), s = hariTarikh(S);
     if (isNaN(r) || isNaN(s)) return "";
-    const kotak = (nombor, unit, teks, kecil, kongsiTeks) => `<div class="detik">
-        <div class="detik-nombor"><b>${nombor}</b><span>${unit}</span></div>
-        <div class="detik-teks"><b>${teks}</b><small>${kecil}</small></div>
-        ${pautanKongsi({ teks: kongsiTeks, url: `${location.origin}/`, label: "Ingatkan keluarga di WhatsApp", kelas: "detik-kongsi" })}
-      </div>`;
     const ajak = "Jom bersiap awal. Pilihan terbaik untuk Ramadhan & Syawal ada di Puasa & Raya 👇";
-    if (kini < r) {
+    const kongsi = (teks) => pautanKongsi({ teks, url: `${location.origin}/`, label: "Ingatkan keluarga di WhatsApp", kelas: "detik-kongsi" });
+    const jam = (sasaran, tajuk, kecil, kongsiTeks) => {
+      const b = pecah(sasaran - Date.now());
+      const sel = (k, v, label) => `<div class="detik-sel"><b data-detik="${k}">${v}</b><span>${label}</span></div>`;
+      return `<div class="detik" data-sasaran="${sasaran}">
+        <div class="detik-atas"><b>${tajuk}</b><small>${kecil}</small></div>
+        <div class="detik-jam">${sel("hari", b.hari, "Hari")}${sel("jam", dua(b.jam), "Jam")}${sel("minit", dua(b.minit), "Minit")}${sel("saat", dua(b.saat), "Saat")}</div>
+        ${kongsi(kongsiTeks)}
+      </div>`;
+    };
+    if (Date.now() < masaKL(R)) {
       const n = r - kini;
-      return n === 1
-        ? kotak("1", "hari", "Esok mula Ramadhan!", `1 Ramadhan dijangka ${tarikhPenuh(R)}`, `Esok mula Ramadhan! 🌙\n${ajak}`)
-        : kotak(n, "hari", "menjelang Ramadhan", `1 Ramadhan dijangka ${tarikhPenuh(R)}`, `${n} hari menjelang Ramadhan 🌙\n${ajak}`);
+      return jam(masaKL(R), "Menjelang Ramadhan", `1 Ramadhan 1448H dijangka ${tarikhPenuh(R)}`,
+        n <= 1 ? `Esok mula Ramadhan! 🌙\n${ajak}` : `${n} hari menjelang Ramadhan 🌙\n${ajak}`);
     }
-    if (kini < s) {
-      const n = s - kini;
-      return kotak(kini - r + 1, "Ramadhan", `${n} hari menjelang Syawal`, `Hari Raya dijangka ${tarikhPenuh(S)}`, `${n} hari menjelang Syawal ✨\n${ajak}`);
+    if (Date.now() < masaKL(S)) {
+      return jam(masaKL(S), "Menjelang Syawal", `Ramadhan hari ke-${kini - r + 1} · Hari Raya dijangka ${tarikhPenuh(S)}`,
+        `${s - kini} hari menjelang Syawal ✨\n${ajak}`);
     }
-    if (kini < s + 30) return kotak(kini - s + 1, "Syawal", "Selamat Hari Raya Aidilfitri", "Maaf zahir dan batin", `Selamat Hari Raya Aidilfitri, maaf zahir dan batin ✨\nPilihan terbaik untuk Syawal ada di Puasa & Raya 👇`);
+    if (kini < s + 30) return `<div class="detik detik-raya">
+        <div class="detik-atas"><b>Selamat Hari Raya Aidilfitri</b><small>Syawal hari ke-${kini - s + 1} · Maaf zahir dan batin</small></div>
+        ${kongsi("Selamat Hari Raya Aidilfitri, maaf zahir dan batin ✨\nPilihan terbaik untuk Syawal ada di Puasa & Raya 👇")}
+      </div>`;
     return "";
   }
+  // Kemas kini setiap saat (hanya bila kira detik ada di skrin)
+  setInterval(() => {
+    const el = document.querySelector(".detik[data-sasaran]");
+    if (!el) return;
+    const baki = +el.dataset.sasaran - Date.now();
+    if (baki <= 0) { papar(); return; }
+    const b = pecah(baki);
+    for (const k of ["hari", "jam", "minit", "saat"]) {
+      const n = el.querySelector(`[data-detik="${k}"]`), v = k === "hari" ? String(b[k]) : dua(b[k]);
+      if (n.textContent !== v) n.textContent = v;
+    }
+  }, 1000);
 
   // ---------- Kongsi ke WhatsApp ----------
   const IKON_WA = `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2Zm5.8 14.05c-.24.68-1.42 1.3-1.95 1.34-.5.05-.97.23-3.28-.68-2.78-1.1-4.54-3.95-4.68-4.13-.13-.18-1.12-1.49-1.12-2.84 0-1.35.71-2.02.96-2.29.25-.27.55-.34.73-.34h.52c.17 0 .39-.06.61.47.24.55.79 1.9.86 2.04.07.14.11.3.02.48-.09.18-.14.3-.27.46-.14.16-.29.36-.41.48-.14.14-.28.29-.12.56.16.27.71 1.17 1.52 1.9 1.05.93 1.93 1.22 2.2 1.36.27.14.43.11.59-.07.16-.18.68-.79.86-1.06.18-.27.36-.23.61-.14.25.09 1.59.75 1.86.89.27.14.45.2.52.32.07.11.07.66-.17 1.34Z"/></svg>`;

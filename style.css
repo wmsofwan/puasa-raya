@@ -341,12 +341,15 @@ body.di-request .terapung { opacity: 0; pointer-events: none; transform: transla
 .privasi { margin-top: -8px; text-align: center; color: var(--kelabu); font-size: .76rem; line-height: 1.5; }
 
 /* ---------- Kira detik ---------- */
-.detik { display: flex; align-items: center; gap: 14px; margin: -8px auto 22px; max-width: 520px; padding: 14px 16px; border-radius: var(--bucu); background: var(--hitam); color: var(--putih); box-shadow: var(--bayang); }
-.detik-nombor { flex: none; min-width: 70px; text-align: center; padding: 8px 10px; border-radius: 14px; background: var(--hijau); color: var(--hitam); line-height: 1; }
-.detik-nombor b { display: block; font-size: 1.7rem; font-weight: 700; letter-spacing: -.02em; }
-.detik-nombor span { display: block; font-size: .66rem; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; margin-top: 3px; }
-.detik-teks b { display: block; font-size: 1rem; font-weight: 600; line-height: 1.3; }
-.detik-teks small { display: block; color: #bdbdbd; font-size: .78rem; margin-top: 2px; }
+.detik { margin: -8px auto 22px; max-width: 520px; padding: 18px 16px 14px; border-radius: var(--bucu); background: var(--hitam); color: var(--putih); box-shadow: var(--bayang); text-align: center; display: grid; gap: 14px; }
+.detik-atas b { display: block; font-size: 1.02rem; font-weight: 600; line-height: 1.3; }
+.detik-atas small { display: block; color: #bdbdbd; font-size: .78rem; margin-top: 2px; }
+.detik-jam { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.detik-sel { padding: 10px 4px 8px; border-radius: 14px; background: var(--hijau); color: var(--hitam); line-height: 1; }
+.detik-sel b { display: block; font-size: 1.65rem; font-weight: 700; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.detik-sel span { display: block; font-size: .64rem; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; margin-top: 4px; }
+.detik-sel + .detik-sel { position: relative; }
+.detik-raya { padding-top: 20px; }
 
 /* ---------- Kongsi WhatsApp ---------- */
 .kongsi { margin-top: 14px; display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 50px; border-radius: 14px; border: 1.5px solid var(--hitam); background: var(--putih); color: var(--hitam); font-weight: 600; font-size: .92rem; transition: transform var(--laju), background var(--laju); }
@@ -377,11 +380,9 @@ button, a, label { touch-action: manipulation; }
   .seksyen-kepala .tumb img { width: 30px; height: 30px; }
   .kad { padding: 16px; }
   .kad h2 { font-size: .95rem; }
-  .detik { gap: 12px; padding: 12px 14px; }
-  .detik-nombor { min-width: 62px; }
-  .detik-nombor b { font-size: 1.5rem; }
-  .detik-teks b { font-size: .92rem; }
   .kad-request .butang-kecil { width: 100%; text-align: center; }
+  .detik-sel b { font-size: 1.4rem; }
+  .detik-jam { gap: 6px; }
 }
 /* Kad kategori halaman utama: kategori & produk di baris sendiri bila sempit */
 @media (max-width: 420px) {
@@ -397,9 +398,7 @@ button, a, label { touch-action: manipulation; }
 .kongsi small { font-size: .76rem; font-weight: 400; color: var(--kelabu); }
 .berjaya .kongsi { margin-top: 10px; }
 /* Pautan kongsi dalam kira detik */
-.detik { flex-wrap: wrap; }
-.detik-teks { flex: 1; min-width: 0; }
-.detik-kongsi { flex-basis: 100%; display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 2px; padding: 9px 12px; border-radius: 12px; background: rgba(255,255,255,.08); color: var(--putih); font-size: .82rem; transition: background var(--laju), transform var(--laju); }
+.detik-kongsi { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 2px; padding: 9px 12px; border-radius: 12px; background: rgba(255,255,255,.08); color: var(--putih); font-size: .82rem; transition: background var(--laju), transform var(--laju); }
 .detik-kongsi svg { width: 18px; height: 18px; color: #25d366; flex: none; }
 .detik-kongsi b { font-weight: 500; }
 .detik-kongsi:active { transform: scale(.98); background: rgba(255,255,255,.14); }
