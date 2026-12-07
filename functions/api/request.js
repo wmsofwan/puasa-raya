@@ -19,7 +19,7 @@ export async function onRequestPost({ request, env }) {
   const produk = t(d.produk), cara = t(d.cara), platform = t(d.platform);
   const username = t(d.username).replace(/^@+/, ""), catatan = t(d.catatan);
   if (produk.length < 3 || produk.length > 200) return json({ ralat: "Tulis barang yang anda cari (3–200 aksara)." }, 400);
-  if (!CARA.includes(cara)) return json({ ralat: "Pilih cara nak terima hasil research." }, 400);
+  if (!CARA.includes(cara)) return json({ ralat: "Pilih cara nak terima hasil carian." }, 400);
   if (!PLATFORM.includes(platform)) return json({ ralat: "Pilih platform media sosial." }, 400);
   if (username.length < 2 || username.length > 60) return json({ ralat: "Tulis username atau nama profil anda." }, 400);
   if (catatan.length > 300) return json({ ralat: "Catatan terlalu panjang (maksimum 300 aksara)." }, 400);

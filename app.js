@@ -149,7 +149,7 @@
             <input id="r-produk" name="produk" maxlength="200" placeholder="cth. capal raya bawah RM50" autocomplete="off" required>
           </div>
           <fieldset class="medan">
-            <legend>Nak terima hasil research macam mana?</legend>
+            <legend>Nak terima hasil carian macam mana?</legend>
             <div class="pilihan-grid">
               ${pil("cara", "dm", "DM saya", "Saya hantar hasil carian terus ke DM anda")}
               ${pil("cara", "tag", "Tag saya", "Saya tag username anda dalam public post Puasa &amp; Raya")}
@@ -194,7 +194,7 @@
     ralat.hidden = true;
     const d = Object.fromEntries(new FormData(f));
     if ((d.produk || "").trim().length < 3) return salah("Tulis barang yang anda nak saya carikan.");
-    if (!d.cara) return salah("Pilih cara nak terima hasil research: DM atau tag.");
+    if (!d.cara) return salah("Pilih cara nak terima hasil carian: DM atau tag.");
     if (!d.platform) return salah("Pilih platform: Instagram, Threads atau Facebook.");
     if ((d.username || "").replace(/^@+/, "").trim().length < 2) return salah("Tulis username atau nama profil anda.");
     btn.disabled = true; btn.textContent = "Menghantar…";
