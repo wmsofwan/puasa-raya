@@ -28,13 +28,11 @@ const STRUKTUR = [
   { nama: "Pakaian", ikon: "👔", anak: [
     { nama: "Lelaki", anak: [
       "Baju Melayu",
-      { nama: "Samping", anak: ["Songket", "Tenun", "Siap Pakai"] },
-      { nama: "Kurta", anak: ["Kurta Pendek", "Kurta Labuh"] },
-      { nama: "Jubah", anak: ["Jubah Arab", "Jubah Moden"] },
-      { nama: "Kemeja", anak: ["Lengan Panjang", "Lengan Pendek", "Batik"] },
-      { nama: "T-shirt & Polo", anak: ["T-shirt Islamik", "Polo"] },
-      { nama: "Seluar", anak: ["Slack", "Jeans", "Seluar Panjang Kasual"] },
-      { nama: "Songkok & Kopiah", anak: ["Songkok Baldu", "Kopiah Putih", "Kopiah Rajut"] },
+      "Samping",
+      "Kurta",
+      "Jubah",
+      "Kemeja",
+      "Songkok & Kopiah",
     ]},
     { nama: "Wanita", anak: [
       { nama: "Baju Kurung", anak: ["Pahang", "Riau", "Moden", "Kedah"] },

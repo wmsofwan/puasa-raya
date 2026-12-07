@@ -6,7 +6,7 @@
   kunci itu tertulis di bahagian bawah halaman kategori — salin terus ke sini.
 
   Contoh:
-    "pakaian/lelaki/kurta/kurta-labuh": [
+    "pakaian/lelaki/kurta": [
       { nama: "...", gambar: "gambar/produk/kurta-1.jpg", ulasan: "...", link: "https://..." },
       { nama: "...", gambar: "...", ulasan: "...", link: "..." },
     ],
