@@ -116,16 +116,18 @@
           <h1>Pilihan Terbaik untuk Ramadhan dan Syawal</h1>
           <p>Semua pilihan dalam satu tempat, disusun ikut kategori.</p>
         </section>
-        <div class="grid">${kad || `<p class="tiada">Akan dikemas kini.</p>`}</div>
-        <a class="kad-request" href="#/request">
-          <span class="ikon" aria-hidden="true">🔎</span>
-          <span class="teks"><b>Tak jumpa apa yang dicari?</b><small>Saya boleh carikan barang Ramadhan &amp; Syawal untuk anda.</small></span>
-          <span class="butang-kecil">Permintaan Carian Barang</span>
-        </a>`,
+        <div class="grid">${kad || `<p class="tiada">Akan dikemas kini.</p>`}</div>`,
     };
   }
 
   // ---------- Permintaan Carian Barang ----------
+  // Kad ajakan di bawah setiap halaman (kecuali halaman borang itu sendiri)
+  const KAD_REQUEST = `
+    <a class="kad-request" href="#/request">
+      <span class="ikon" aria-hidden="true">🔎</span>
+      <span class="teks"><b>Tak jumpa apa yang dicari?</b><small>Saya boleh carikan barang Ramadhan &amp; Syawal untuk anda.</small></span>
+      <span class="butang-kecil">Permintaan Carian Barang</span>
+    </a>`;
   const PLATFORM = {
     instagram: { nama: "Instagram", akaun: "@puasadanraya", label: "Username Instagram anda", contoh: "cth. @namaanda" },
     threads: { nama: "Threads", akaun: "@puasadanraya", label: "Username Threads anda", contoh: "cth. @namaanda" },
@@ -304,8 +306,9 @@
   function papar() {
     const h = laluan();
     header.classList.toggle("utama", !location.hash.replace(/^#\/?/, ""));
-    document.body.classList.toggle("di-request", /^#\/request\/?$/.test(location.hash));
-    app.innerHTML = h.html;
+    const diRequest = /^#\/request\/?$/.test(location.hash);
+    document.body.classList.toggle("di-request", diRequest);
+    app.innerHTML = h.html + (diRequest ? "" : KAD_REQUEST);
     document.title = h.tajuk;
     app.classList.remove("masuk");
     void app.offsetWidth; // mula semula animasi
