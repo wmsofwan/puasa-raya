@@ -78,3 +78,11 @@ Setiap kategori ada link sendiri, contohnya:
 
 ## Uji di komputer sendiri (pilihan)
 Buka terminal dalam folder ini, jalankan `python3 -m http.server`, kemudian buka `http://localhost:8000`.
+
+## Request research (borang visitor)
+
+- Visitor buka **Hantar request** di halaman utama (`#/request`), tulis produk yang dicari, pilih **DM** atau **Tag di post public**, pilih platform (Instagram / Threads / Facebook) dan tulis username.
+- Request disimpan dalam pangkalan data Cloudflare D1 `puasa-raya-request` (diikat sebagai `DB` dalam `wrangler.toml`).
+- Baca request di **/admin.html** (tiada pautan dari laman awam). Masuk dengan kata laluan `ADMIN_KEY`.
+  - Tetapkan `ADMIN_KEY` sekali sahaja: Cloudflare Dashboard → Workers & Pages → projek ini → Settings → Variables and Secrets → Add → jenis **Secret**, nama `ADMIN_KEY`. Kemudian deploy semula (atau push apa-apa perubahan).
+- Had spam: 5 request sejam bagi setiap visitor.

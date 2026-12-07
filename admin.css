@@ -1,0 +1,25 @@
+.adm-kepala { display: flex; align-items: center; gap: 12px; padding: max(14px, env(safe-area-inset-top)) 18px 14px; background: var(--hitam); color: var(--putih); position: sticky; top: 0; z-index: 5; }
+.adm-kepala img { height: 44px; width: auto; }
+.adm-kepala div { flex: 1; }
+.adm-kepala b { display: block; font-size: 1rem; }
+.adm-kepala small { color: #bdbdbd; font-size: .78rem; }
+.adm-kepala button { font: inherit; font-size: .82rem; color: var(--putih); background: transparent; border: 1px solid #444; border-radius: 10px; padding: 8px 12px; cursor: pointer; }
+.adm { padding-top: 18px; }
+.adm #tapis { margin-bottom: 14px; align-items: center; }
+.pil-muat { margin-left: auto; font: inherit; font-size: .85rem; background: none; border: 0; color: var(--kelabu); cursor: pointer; padding: 8px; }
+.adm-senarai { display: grid; gap: 12px; }
+.adm-kad { background: var(--putih); border-radius: var(--bucu); box-shadow: var(--bayang); padding: 16px; display: grid; gap: 10px; border-left: 4px solid var(--hijau); }
+.adm-kad.siap { border-left-color: #d6d6d6; opacity: .75; }
+.adm-kad h2 { font-size: 1.05rem; font-weight: 700; line-height: 1.35; word-break: break-word; }
+.adm-meta { display: flex; flex-wrap: wrap; gap: 6px; font-size: .78rem; }
+.adm-meta span { padding: 4px 10px; border-radius: 999px; background: var(--latar); border: 1px solid var(--garis); }
+.adm-meta .cara { background: var(--hitam); color: var(--putih); border-color: var(--hitam); }
+.adm-user { font-size: .92rem; font-weight: 600; word-break: break-all; }
+.adm-user a { color: var(--hijau-gelap); text-decoration: underline; }
+.adm-catatan { font-size: .88rem; color: #444; background: var(--latar); padding: 10px 12px; border-radius: 10px; white-space: pre-wrap; word-break: break-word; }
+.adm-masa { font-size: .75rem; color: var(--kelabu); }
+.adm-aksi { display: flex; gap: 8px; }
+.adm-aksi button { font: inherit; font-size: .85rem; font-weight: 600; padding: 10px 14px; border-radius: 12px; border: 1.5px solid var(--garis); background: var(--putih); cursor: pointer; }
+.adm-aksi .utama { background: var(--hijau); border-color: var(--hijau); flex: 1; }
+.adm-aksi .padam { color: #a12020; }
+.adm-kosong { text-align: center; color: var(--kelabu); padding: 40px 10px; }

@@ -270,3 +270,54 @@ a:focus-visible { outline: 3px solid var(--hijau); outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* ---------- Request research ---------- */
+.kad-request {
+  margin-top: 16px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+  padding: 18px; border-radius: var(--bucu); background: var(--hitam); color: var(--putih);
+  box-shadow: var(--bayang); transition: transform var(--laju);
+}
+.kad-request:active { transform: scale(.98); }
+.kad-request .ikon { width: 44px; height: 44px; border-radius: 12px; background: rgba(110,224,90,.15); display: grid; place-items: center; font-size: 1.3rem; flex: none; }
+.kad-request .teks { flex: 1; min-width: 180px; }
+.kad-request b { display: block; font-size: 1rem; font-weight: 600; }
+.kad-request small { display: block; color: #bdbdbd; font-size: .82rem; margin-top: 2px; }
+.butang-kecil { background: var(--hijau); color: var(--hitam); font-weight: 600; font-size: .85rem; padding: 10px 16px; border-radius: 12px; white-space: nowrap; }
+
+.borang { display: grid; gap: 18px; background: var(--putih); padding: 20px 18px; border-radius: var(--bucu); box-shadow: var(--bayang); }
+.medan { border: 0; display: grid; gap: 8px; min-width: 0; }
+.medan > label, .medan legend { font-weight: 600; font-size: .92rem; padding: 0; }
+.medan legend { margin-bottom: 8px; }
+.pilihan-teks { font-weight: 400; color: var(--kelabu); }
+.borang input:not([type=radio]), .borang textarea {
+  width: 100%; font: inherit; font-size: 1rem; color: var(--hitam);
+  padding: 13px 14px; border: 1.5px solid var(--garis); border-radius: 12px; background: var(--latar);
+  transition: border-color var(--laju), background var(--laju);
+}
+.borang textarea { resize: vertical; min-height: 84px; }
+.borang input:focus, .borang textarea:focus { outline: none; border-color: var(--hijau); background: var(--putih); }
+.borang input[type=radio] { position: absolute; opacity: 0; pointer-events: none; }
+.pilihan-grid { display: grid; gap: 10px; }
+.pilihan { display: block; cursor: pointer; }
+.pilihan span { display: block; padding: 14px 16px 14px 46px; border: 1.5px solid var(--garis); border-radius: 14px; position: relative; transition: border-color var(--laju), background var(--laju); }
+.pilihan span::before { content: ""; position: absolute; left: 16px; top: 16px; width: 18px; height: 18px; border-radius: 50%; border: 2px solid #cfcfcf; transition: all var(--laju); }
+.pilihan b { display: block; font-size: .95rem; font-weight: 600; }
+.pilihan small { display: block; color: var(--kelabu); font-size: .8rem; margin-top: 2px; line-height: 1.4; }
+.pilihan input:checked + span { border-color: var(--hijau); background: var(--hijau-lembut); }
+.pilihan input:checked + span::before { border-color: var(--hitam); background: var(--hitam); box-shadow: inset 0 0 0 3px var(--hijau); }
+.pil-baris { display: flex; gap: 8px; flex-wrap: wrap; }
+.pil { cursor: pointer; }
+.pil span { display: block; padding: 10px 16px; border-radius: 999px; border: 1.5px solid var(--garis); font-size: .9rem; font-weight: 500; transition: all var(--laju); }
+.pil input:checked + span { background: var(--hitam); color: var(--putih); border-color: var(--hitam); }
+.pilihan input:focus-visible + span, .pil input:focus-visible + span { outline: 2px solid var(--hijau); outline-offset: 2px; }
+.nota { margin-top: -6px; padding: 12px 14px; border-radius: 12px; background: var(--hijau-lembut); color: #2b4a27; font-size: .84rem; line-height: 1.5; }
+.ralat { padding: 12px 14px; border-radius: 12px; background: #fdecec; color: #a12020; font-size: .86rem; }
+.perangkap { position: absolute !important; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.borang .butang { border: 0; width: 100%; font: inherit; font-weight: 600; cursor: pointer; }
+.borang .butang:disabled { opacity: .6; }
+.berjaya { text-align: center; padding: 36px 20px; background: var(--putih); border-radius: var(--bucu); box-shadow: var(--bayang); }
+.berjaya .tanda { width: 60px; height: 60px; margin: 0 auto 14px; border-radius: 50%; background: var(--hijau); display: grid; place-items: center; font-size: 1.6rem; font-weight: 700; }
+.berjaya h2 { font-size: 1.2rem; font-weight: 700; }
+.berjaya p { color: #444; margin: 8px 0 18px; font-size: .92rem; }
+[hidden] { display: none !important; }
+.pil input[type=radio] { position: absolute; opacity: 0; pointer-events: none; }

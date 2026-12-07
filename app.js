@@ -116,9 +116,109 @@
           <h1>Pilihan Terbaik untuk Ramadhan dan Syawal</h1>
           <p>Semua pilihan dalam satu tempat, disusun ikut kategori.</p>
         </section>
-        <div class="grid">${kad || `<p class="tiada">Akan dikemas kini.</p>`}</div>`,
+        <div class="grid">${kad || `<p class="tiada">Akan dikemas kini.</p>`}</div>
+        <a class="kad-request" href="#/request">
+          <span class="ikon" aria-hidden="true">🔎</span>
+          <span class="teks"><b>Tak jumpa apa yang dicari?</b><small>Saya boleh research produk Ramadhan &amp; Syawal untuk anda.</small></span>
+          <span class="butang-kecil">Hantar request</span>
+        </a>`,
     };
   }
+
+  // ---------- Request research ----------
+  const PLATFORM = {
+    instagram: { nama: "Instagram", akaun: "@puasadanraya", label: "Username Instagram anda", contoh: "cth. @namaanda" },
+    threads: { nama: "Threads", akaun: "@puasadanraya", label: "Username Threads anda", contoh: "cth. @namaanda" },
+    facebook: { nama: "Facebook", akaun: "Puasa & Raya", label: "Nama profil Facebook anda", contoh: "cth. Aminah Ahmad" },
+  };
+  const pil = (nama, nilai, teks, sub) => `
+    <label class="pilihan"><input type="radio" name="${nama}" value="${nilai}" required>
+      <span><b>${teks}</b>${sub ? `<small>${sub}</small>` : ""}</span></label>`;
+
+  function halamanRequest() {
+    return {
+      tajuk: `Request research — ${NAMA_LAMAN}`,
+      html: `<div class="nav"><a class="kembali" href="#/" aria-label="Kembali">←</a>
+          <div class="breadcrumb"><a href="#/">Utama</a><span>›</span><b>Request</b></div></div>
+        <div class="tajuk"><span class="label-induk">Request research</span>
+          <h1>Nak saya carikan produk?</h1>
+          <p>Beritahu apa yang anda cari untuk Ramadhan &amp; Syawal. Saya akan research dan kongsi pilihan terbaik dengan anda.</p></div>
+        <form class="borang" id="borang-request" novalidate>
+          <div class="medan">
+            <label for="r-produk">Produk apa yang anda nak saya research?</label>
+            <input id="r-produk" name="produk" maxlength="200" placeholder="cth. capal raya" autocomplete="off" required>
+          </div>
+          <fieldset class="medan">
+            <legend>Nak terima jawapan macam mana?</legend>
+            <div class="pilihan-grid">
+              ${pil("cara", "dm", "DM saya", "Saya hantar hasil research terus ke DM anda")}
+              ${pil("cara", "tag", "Tag saya", "Saya tag username anda dalam post public Puasa &amp; Raya")}
+            </div>
+          </fieldset>
+          <fieldset class="medan">
+            <legend>Di platform mana?</legend>
+            <div class="pil-baris">
+              ${Object.entries(PLATFORM).map(([k, v]) => `<label class="pil"><input type="radio" name="platform" value="${k}" required><span>${v.nama}</span></label>`).join("")}
+            </div>
+          </fieldset>
+          <div class="medan">
+            <label for="r-username" id="r-username-label">Username anda</label>
+            <input id="r-username" name="username" maxlength="60" placeholder="cth. @namaanda" autocomplete="off" autocapitalize="off" required>
+          </div>
+          <p class="nota" id="r-nota" hidden></p>
+          <div class="medan">
+            <label for="r-catatan">Catatan tambahan <span class="pilihan-teks">(pilihan)</span></label>
+            <textarea id="r-catatan" name="catatan" maxlength="300" rows="3" placeholder="cth. bajet bawah RM100, saiz 42, warna gelap"></textarea>
+          </div>
+          <input class="perangkap" name="laman" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <p class="ralat" id="r-ralat" role="alert" hidden></p>
+          <button type="submit" class="butang" id="r-hantar">Hantar request</button>
+        </form>`,
+    };
+  }
+
+  function kemasNotaRequest(f) {
+    const cara = f.cara.value, pf = PLATFORM[f.platform.value];
+    const label = document.getElementById("r-username-label"), nota = document.getElementById("r-nota");
+    if (pf) { label.textContent = pf.label; f.username.placeholder = pf.contoh; }
+    if (!cara || !pf) { nota.hidden = true; return; }
+    nota.hidden = false;
+    nota.innerHTML = cara === "dm"
+      ? `Follow <b>${esc(pf.akaun)}</b> di ${pf.nama} supaya DM saya tak tersorok dalam folder <i>Message requests</i>.`
+      : `Saya akan tag anda dalam post public <b>${esc(pf.akaun)}</b> di ${pf.nama}. Follow supaya anda tak terlepas.`;
+  }
+
+  async function hantarRequest(f) {
+    const ralat = document.getElementById("r-ralat"), btn = document.getElementById("r-hantar");
+    const salah = (m) => { ralat.textContent = m; ralat.hidden = false; };
+    ralat.hidden = true;
+    const d = Object.fromEntries(new FormData(f));
+    if ((d.produk || "").trim().length < 3) return salah("Tulis produk yang anda nak saya research.");
+    if (!d.cara) return salah("Pilih cara nak terima jawapan: DM atau tag.");
+    if (!d.platform) return salah("Pilih platform: Instagram, Threads atau Facebook.");
+    if ((d.username || "").replace(/^@+/, "").trim().length < 2) return salah("Tulis username atau nama profil anda.");
+    btn.disabled = true; btn.textContent = "Menghantar…";
+    try {
+      const r = await fetch("/api/request", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(d) });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(j.ralat || "Tak dapat hantar sekarang. Cuba lagi sekejap lagi.");
+      const pf = PLATFORM[d.platform];
+      f.outerHTML = `<div class="berjaya">
+          <div class="tanda" aria-hidden="true">✓</div>
+          <h2>Request diterima!</h2>
+          <p>Terima kasih. Saya akan research <b>${esc(d.produk.trim())}</b> dan ${d.cara === "dm" ? "DM" : "tag"} anda di ${pf.nama}.</p>
+          <a class="butang" href="#/">Kembali ke halaman utama</a>
+        </div>`;
+      window.scrollTo(0, 0);
+    } catch (e) {
+      salah(e.message === "Failed to fetch" ? "Tiada sambungan internet. Cuba lagi." : e.message);
+      btn.disabled = false; btn.textContent = "Hantar request";
+    }
+  }
+
+  app.addEventListener("change", (e) => { const f = e.target.form; if (f && f.id === "borang-request") kemasNotaRequest(f); });
+  app.addEventListener("input", (e) => { const f = e.target.form; if (f && f.id === "borang-request") document.getElementById("r-ralat").hidden = true; });
+  app.addEventListener("submit", (e) => { if (e.target.id !== "borang-request") return; e.preventDefault(); hantarRequest(e.target); });
 
   function halamanCabang(nod) {
     const baris = nod.anak.filter(nampak).map((n) => `
@@ -189,6 +289,7 @@
   function laluan() {
     const ids = location.hash.replace(/^#\/?/, "").split("/").filter(Boolean);
     if (!ids.length) return halamanUtama();
+    if (ids.length === 1 && ids[0] === "request") return halamanRequest();
     let senarai = POKOK, nod = null;
     for (const id of ids) {
       nod = (senarai || []).find((n) => n.id === id && nampak(n));

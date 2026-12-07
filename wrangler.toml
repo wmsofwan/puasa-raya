@@ -1,0 +1,8 @@
+name = "puasaraya"
+compatibility_date = "2026-11-01"
+pages_build_output_dir = "."
+
+[[d1_databases]]
+binding = "DB"
+database_name = "puasa-raya-request"
+database_id = "82a5390f-f3d0-4bfc-a6a3-11c5a67caf36"
