@@ -98,12 +98,26 @@
     return nod.bilProduk ? `${nod.bilProduk} produk` : "Akan dikemas kini";
   }
 
+  // Kolaj gambar kecil untuk kad kategori: ambil gambar dari setiap sub-kategori secara bergilir
+  function gambarDalam(nod, max) {
+    const daun = [];
+    (function jalan(n) { if (n.anak) n.anak.forEach(jalan); else daun.push(n.produk.map((p) => p.gambar).filter(Boolean)); })(nod);
+    const out = [];
+    for (let i = 0; out.length < max && daun.some((d) => d.length > i); i++)
+      for (const d of daun) if (d[i] && !out.includes(d[i]) && out.length < max) out.push(d[i]);
+    return out;
+  }
+  const kolaj = (nod, max) => {
+    const g = gambarDalam(nod, max);
+    return g.length ? `<div class="kolaj" aria-hidden="true">${g.map((src) => `<span class="kilau"><img src="${esc(src)}" alt="" loading="lazy" decoding="async" onload="this.classList.add('siap')" onerror="this.remove()"></span>`).join("")}</div>` : "";
+  };
+
   function kadProduk(p) {
     const gambar = p.gambar
       ? `<img src="${esc(p.gambar)}" alt="${esc(p.nama)}" loading="lazy" decoding="async" onload="this.classList.add('siap')" onerror="this.remove()">`
       : "";
     return `<article class="produk">
-      <div class="gambar">${gambar}</div>
+      <div class="gambar kilau">${gambar}</div>
       <div class="isi">
         <h3>${esc(p.nama)}</h3>
         ${p.ulasan ? `<p>${esc(p.ulasan)}</p>` : ""}
@@ -222,8 +236,8 @@
     (function jalan(l) { for (const n of l) { if (n.anak) jalan(n.anak); else n.produk.forEach((p) => indeks.has(p.link) || indeks.set(p.link, { p, n })); } })(POKOK);
     const kad = senarai.map((l) => indeks.get(l)).filter(Boolean).map(({ p, n }, i) => `
       <article class="pilihan-kad produk" style="--i:${i}">
-        <a class="pilihan-gambar" href="${href(n)}" aria-label="${esc(n.nama)}: ${esc(p.nama)}">
-          ${p.gambar ? `<img src="${esc(p.gambar)}" alt="" loading="lazy" decoding="async">` : ""}
+        <a class="pilihan-gambar kilau" href="${href(n)}" aria-label="${esc(n.nama)}: ${esc(p.nama)}">
+          ${p.gambar ? `<img src="${esc(p.gambar)}" alt="" loading="lazy" decoding="async" onload="this.classList.add('siap')" onerror="this.remove()">` : ""}
           <span class="pilihan-label">${esc(n.nama)}</span>
         </a>
         <div class="pilihan-isi">
@@ -243,7 +257,7 @@
   function halamanUtama() {
     const kad = POKOK.filter(nampak).map((n) => `
       <a class="kad" href="${href(n)}">
-        <div class="ikon" aria-hidden="true">${ikonHtml(n.ikon)}</div>
+        <div class="kad-atas"><div class="ikon" aria-hidden="true">${ikonHtml(n.ikon)}</div>${kolaj(n, 3)}</div>
         <div><h2>${esc(n.nama)}</h2><small>${keterangan(n)}</small></div>
       </a>`).join("");
     const amaran = UJIAN && kunciSesat.length
@@ -369,6 +383,7 @@
     const baris = nod.anak.filter(nampak).map((n) => `
       <a class="baris" href="${href(n)}">
         <div class="teks"><h2>${esc(n.nama)}</h2><small>${keterangan(n)}</small></div>
+        ${kolaj(n, 3)}
         <div class="anak" aria-hidden="true">›</div>
       </a>`).join("");
     return {
@@ -392,7 +407,7 @@
         const lencana = x.lencana || (x.label ? String(x.label).trim().split(/\s+/).pop() : String(i + 1));
         // Intai: gambar kecil produk bertindih + bilangan produk
         const tumb = x.produk.filter((p) => p.gambar).slice(0, 4)
-          .map((p) => `<img src="${esc(p.gambar)}" alt="" loading="lazy">`).join("");
+          .map((p) => `<img class="kilau" src="${esc(p.gambar)}" alt="" loading="lazy" onload="this.classList.add('siap')">`).join("");
         return `
         <section class="seksyen">
           <button type="button" class="seksyen-kepala" aria-expanded="false" aria-controls="s-${i}">
@@ -539,6 +554,94 @@
     menunggu = true;
     requestAnimationFrame(() => { semakBar(); semakTerapung(); menunggu = false; });
   }, { passive: true });
+
+  // ---------- Mod musim (automatik ikut tarikh; pratonton: ?musim=ramadhan / ?musim=raya) ----------
+  const reduksi = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const musim = (() => {
+    const q = new URLSearchParams(location.search).get("musim");
+    if (q === "ramadhan" || q === "raya" || q === "biasa") return q;
+    const R = typeof TARIKH_RAMADHAN === "string" ? masaKL(TARIKH_RAMADHAN) : NaN;
+    const S = typeof TARIKH_SYAWAL === "string" ? masaKL(TARIKH_SYAWAL) : NaN;
+    const t = Date.now();
+    if (t >= R && t < S) return "ramadhan";
+    if (t >= S && t < S + 3 * 864e5) return "raya";
+    return "biasa";
+  })();
+  document.body.classList.add(`musim-${musim}`);
+  if (musim === "ramadhan") {
+    const langit = document.createElement("div");
+    langit.className = "langit"; langit.setAttribute("aria-hidden", "true");
+    let bintang = "";
+    for (let i = 0; i < 34; i++) {
+      const x = (i * 37.3 + (i % 5) * 11) % 100, y = (i * 53.7 + (i % 3) * 17) % 100;
+      const sz = 1 + (i % 3) * .7;
+      bintang += `<i style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%;width:${sz}px;height:${sz}px;animation-delay:${((i * .37) % 4).toFixed(2)}s;animation-duration:${(2.6 + (i % 4) * .7).toFixed(1)}s"></i>`;
+    }
+    langit.innerHTML = `${bintang}<svg class="sabit" viewBox="0 0 64 64"><path d="M40 6a26 26 0 1 0 18 44A22 22 0 1 1 40 6Z"/></svg>`;
+    header.prepend(langit);
+  }
+  if (musim === "raya" && !reduksi) {
+    const kunci = "ketupat-" + new Date().toISOString().slice(0, 10);
+    let dah = false;
+    try { dah = localStorage.getItem(kunci); localStorage.setItem(kunci, "1"); } catch (e) {}
+    if (!dah || /musim=raya/.test(location.search)) setTimeout(hujanKetupat, 600);
+  }
+  function hujanKetupat() {
+    const c = document.createElement("canvas");
+    c.className = "konfeti"; c.setAttribute("aria-hidden", "true");
+    document.body.appendChild(c);
+    const x = c.getContext("2d"), dpr = Math.min(2, window.devicePixelRatio || 1);
+    const W = innerWidth, H = innerHeight;
+    c.width = W * dpr; c.height = H * dpr; x.scale(dpr, dpr);
+    const warna = ["#6ee05a", "#3fae2f", "#e8c547", "#ffffff"];
+    const k = Array.from({ length: Math.min(46, Math.round(W / 9)) }, (_, i) => ({
+      x: Math.random() * W, y: -20 - Math.random() * H * .6, s: 10 + Math.random() * 10,
+      vy: 1.6 + Math.random() * 2.2, vx: -.6 + Math.random() * 1.2, r: Math.random() * 6, vr: -.05 + Math.random() * .1,
+      w: warna[i % warna.length], g: Math.random() * 6,
+    }));
+    const lukis = (p) => {
+      x.save(); x.translate(p.x, p.y); x.rotate(p.r);
+      const s = p.s / 2;
+      x.beginPath(); x.moveTo(0, -s); x.lineTo(s, 0); x.lineTo(0, s); x.lineTo(-s, 0); x.closePath();
+      x.fillStyle = p.w; x.fill();
+      x.strokeStyle = "rgba(10,10,10,.35)"; x.lineWidth = 1;
+      x.beginPath(); x.moveTo(-s / 2, -s / 2); x.lineTo(s / 2, s / 2); x.moveTo(s / 2, -s / 2); x.lineTo(-s / 2, s / 2); x.stroke();
+      x.strokeStyle = p.w; x.lineWidth = 1.4;
+      x.beginPath(); x.moveTo(0, -s); x.quadraticCurveTo(-s * .4, -s * 1.5, -s * .7, -s * 1.7); x.stroke();
+      x.restore();
+    };
+    const mula = performance.now();
+    (function bingkai(t) {
+      const lama = t - mula;
+      x.clearRect(0, 0, W, H);
+      c.style.opacity = lama > 4200 ? Math.max(0, 1 - (lama - 4200) / 800) : 1;
+      for (const p of k) { p.g += .04; p.x += p.vx + Math.sin(p.g) * .6; p.y += p.vy; p.r += p.vr; lukis(p); }
+      if (lama < 5000) requestAnimationFrame(bingkai); else c.remove();
+    })(mula);
+  }
+
+  // ---------- Pasang sebagai aplikasi (PWA) ----------
+  if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "127.0.0.1")) {
+    window.addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => {}));
+  }
+  const btnPasang = document.getElementById("pasang");
+  const nota = document.getElementById("pasang-nota");
+  const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  let promptPasang = null;
+  if (btnPasang && !standalone) {
+    window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); promptPasang = e; btnPasang.hidden = false; });
+    if (ios) btnPasang.hidden = false;
+    btnPasang.addEventListener("click", async () => {
+      if (promptPasang) {
+        promptPasang.prompt();
+        const r = await promptPasang.userChoice.catch(() => ({}));
+        if (r.outcome === "accepted") btnPasang.hidden = true;
+        promptPasang = null;
+      } else if (ios) nota.hidden = !nota.hidden;
+    });
+    window.addEventListener("appinstalled", () => { btnPasang.hidden = true; nota.hidden = true; });
+  }
 
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
   document.getElementById("tahun").textContent = new Date().getFullYear();

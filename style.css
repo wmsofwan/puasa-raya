@@ -482,3 +482,68 @@ button, a, label { touch-action: manipulation; }
   .kongsi { max-width: 480px; margin-left: auto; margin-right: auto; }
   .seksyen-isi .kongsi { margin-left: auto; margin-right: auto; }
 }
+
+/* ================= Kolaj gambar di kad kategori ================= */
+.kad-atas { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.kolaj { display: flex; flex: none; }
+.kolaj span {
+  width: 34px; height: 34px; border-radius: 50%; overflow: hidden; flex: none;
+  border: 2px solid var(--putih); box-shadow: 0 2px 6px rgba(0,0,0,.10);
+}
+.kolaj span + span { margin-left: -12px; }
+.kolaj span:nth-child(1) { transform: rotate(-4deg); }
+.kolaj span:nth-child(3) { transform: rotate(4deg); }
+.kolaj img { width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 300ms ease; }
+.kolaj img.siap { opacity: 1; }
+.baris .kolaj span { width: 32px; height: 32px; }
+@media (hover: hover) { .kad:hover .kolaj span + span { margin-left: -8px; } .kolaj span { transition: margin var(--laju); } }
+@media (max-width: 360px) { .kad .kolaj span { width: 28px; height: 28px; } .kad .kolaj span + span { margin-left: -11px; } }
+@media (min-width: 760px) { .kolaj span { width: 40px; height: 40px; } .baris .kolaj span { width: 36px; height: 36px; } }
+
+/* ================= Kilauan semasa gambar dimuatkan ================= */
+.kilau {
+  background-color: #efefec;
+  background-image: linear-gradient(100deg, rgba(255,255,255,0) 30%, rgba(255,255,255,.75) 50%, rgba(255,255,255,0) 70%);
+  background-size: 250% 100%; background-repeat: no-repeat;
+  animation: kilau 1.3s ease-in-out infinite;
+}
+.kilau:has(img.siap), img.kilau.siap { animation: none; background-image: none; }
+@keyframes kilau { from { background-position: 130% 0; } to { background-position: -30% 0; } }
+.pilihan-gambar img { opacity: 0; transition: opacity 300ms ease; }
+.pilihan-gambar img.siap { opacity: 1; }
+
+/* ================= Mod musim ================= */
+/* Ramadhan: langit malam berbintang + anak bulan bercahaya */
+.musim-ramadhan .header, .musim-ramadhan .bar-atas {
+  background:
+    radial-gradient(ellipse 260px 120px at 50% 50%, rgba(7,16,28,.9) 30%, rgba(7,16,28,0) 100%),
+    radial-gradient(circle at 86% 22%, rgba(110,224,90,.16), rgba(110,224,90,0) 40%),
+    linear-gradient(180deg, #050b14 0%, #0a1420 55%, #0a0a0a 100%);
+}
+.musim-ramadhan .header { overflow: hidden; }
+.langit { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
+.header .logo { position: relative; z-index: 1; }
+.langit i { position: absolute; border-radius: 50%; background: #fff; opacity: .2; animation: kelip 3s ease-in-out infinite; }
+.langit i:nth-child(4n) { background: var(--hijau); }
+@keyframes kelip { 0%, 100% { opacity: .15; transform: scale(.8); } 50% { opacity: .95; transform: scale(1.15); } }
+.sabit {
+  position: absolute; right: 7%; top: 16%; width: 46px; height: 46px; fill: #f3f9e6;
+  filter: drop-shadow(0 0 6px rgba(110,224,90,.75)) drop-shadow(0 0 22px rgba(110,224,90,.45));
+  transform: rotate(-18deg); animation: sabit 5s ease-in-out infinite;
+}
+@keyframes sabit { 0%, 100% { filter: drop-shadow(0 0 6px rgba(110,224,90,.6)) drop-shadow(0 0 18px rgba(110,224,90,.35)); } 50% { filter: drop-shadow(0 0 9px rgba(110,224,90,.95)) drop-shadow(0 0 30px rgba(110,224,90,.6)); } }
+.header:not(.utama) .sabit { width: 32px; height: 32px; top: 14%; }
+@media (min-width: 760px) { .sabit { width: 64px; height: 64px; right: 12%; } .header:not(.utama) .sabit { width: 40px; height: 40px; } }
+@media (prefers-reduced-motion: reduce) { .langit i, .sabit { animation: none; } .langit i { opacity: .6; } }
+/* Raya: hujan ketupat sekali */
+.konfeti { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 50; transition: opacity 200ms linear; }
+
+/* ================= Pasang aplikasi ================= */
+.pasang {
+  display: inline-flex; align-items: center; gap: 8px; margin: 0 auto 16px; padding: 10px 16px;
+  border: 0; border-radius: 999px; background: var(--hitam); color: var(--putih);
+  font: inherit; font-size: .82rem; font-weight: 500; cursor: pointer; transition: transform var(--laju);
+}
+.pasang svg { width: 18px; height: 18px; color: var(--hijau); }
+.pasang:active { transform: scale(.96); }
+.pasang-nota { margin: -6px auto 16px !important; padding: 10px 14px; max-width: 340px !important; border-radius: 12px; background: var(--putih); box-shadow: var(--bayang); font-size: .8rem; color: #444; }

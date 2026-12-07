@@ -86,3 +86,10 @@ Buka terminal dalam folder ini, jalankan `python3 -m http.server`, kemudian buka
 - Baca request di **/admin.html** (tiada pautan dari laman awam). Masuk dengan kata laluan `ADMIN_KEY`.
   - Tetapkan `ADMIN_KEY` sekali sahaja: Cloudflare Dashboard → Workers & Pages → projek ini → Settings → Variables and Secrets → Add → jenis **Secret**, nama `ADMIN_KEY`. Kemudian deploy semula (atau push apa-apa perubahan).
 - Had spam: 5 request sejam bagi setiap visitor.
+
+## Mod musim & aplikasi
+- Mod musim bertukar sendiri ikut `TARIKH_RAMADHAN` dan `TARIKH_SYAWAL` dalam produk.js:
+  - Sepanjang Ramadhan: banner langit malam berbintang dengan anak bulan.
+  - 1 hingga 3 Syawal: hujan ketupat (sekali sehari bagi setiap pelawat).
+- Pratonton bila-bila masa: `puasaraya.pages.dev/?musim=ramadhan` atau `/?musim=raya`.
+- Laman boleh dipasang di skrin utama telefon (butang "Pasang" di footer). Ikon aplikasi ada dalam `gambar/ikon/`.

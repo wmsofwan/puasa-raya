@@ -17,7 +17,12 @@
   <meta property="og:image:alt" content="Puasa & Raya — Menyambut dengan erti">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="gambar/favicon.png">
-  <link rel="apple-touch-icon" href="gambar/favicon.png">
+  <link rel="apple-touch-icon" href="gambar/ikon/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Puasa &amp; Raya">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
@@ -54,6 +59,11 @@
         </a>
       </div>
     </div>
+    <button type="button" class="pasang" id="pasang" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M12 7.5v7M9 11.5l3 3 3-3"/></svg>
+      Pasang Puasa &amp; Raya di skrin utama
+    </button>
+    <p class="pasang-nota" id="pasang-nota" hidden>Di Safari, tekan butang <b>Kongsi</b> <span aria-hidden="true">(kotak dengan anak panah ke atas)</span>, kemudian pilih <b>Add to Home Screen</b> / <b>Tambah ke Skrin Utama</b>.</p>
     <p>Laman ini mengandungi link affiliate. Jika anda membeli melalui link di sini, saya mungkin menerima komisen kecil tanpa sebarang kos tambahan kepada anda. Terima kasih kerana menyokong!</p>
     <p class="copy">© <span id="tahun"></span> Puasa &amp; Raya</p>
   </footer>
