@@ -22,6 +22,18 @@ const TUNJUK_KATEGORI_KOSONG = true;
 const TARIKH_RAMADHAN = "2027-02-08"; // 1 Ramadhan 1448H
 const TARIKH_SYAWAL = "2027-03-10";   // 1 Syawal 1448H (Hari Raya Aidilfitri)
 
+// "Pilihan Minggu Ini" di halaman utama: senarai link produk (mesti ada dalam PRODUK di bawah)
+const PILIHAN_MINGGU_INI = [
+  "https://s.shopee.com.my/4LLTjmhVHA", // Tasbih Weslamic NAWA
+  "https://s.shopee.com.my/7AfiSOz1l6", // Baju Melayu Hellas (teal)
+  "https://s.shopee.com.my/7AfedYZa3E", // Sejadah Nusuki
+  "https://s.shopee.com.my/70METYzdHl", // Telekung Nuha TravelEasy
+  "https://s.shopee.com.my/7fbuT4cBC0", // Al-Quran Humaira Edisi Raudhah
+  "https://s.shopee.com.my/70MGB3cH9c", // Tadabbur 30
+  "https://s.shopee.com.my/2gDIwIkuZs", // Baju Melayu Elrah Veyron
+  "https://s.shopee.com.my/907Kbn2JBm", // Surat Cinta dari Nabi
+];
+
 const PRODUK = {
   // Beberapa senarai dalam satu kategori (setiap satu ada tajuk, kriteria & produk sendiri)
   "santapan-rohani/al-quran/mushaf/saiz-kecil": {

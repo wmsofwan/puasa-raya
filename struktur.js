@@ -9,7 +9,7 @@
 */
 
 const STRUKTUR = [
-  { nama: "Santapan Rohani", ikon: "📖", anak: [
+  { nama: "Santapan Rohani", ikon: "rohani", anak: [
     { nama: "Al-Quran", anak: [
       { nama: "Mushaf", anak: ["Saiz Kecil", "Saiz Sederhana", "Saiz Besar"] },
       "Al-Quran Terjemahan",
@@ -25,7 +25,7 @@ const STRUKTUR = [
     ]},
   ]},
 
-  { nama: "Pakaian", ikon: "👔", anak: [
+  { nama: "Pakaian", ikon: "pakaian", anak: [
     { nama: "Lelaki", anak: [
       "Baju Melayu",
       "Samping",
@@ -43,7 +43,7 @@ const STRUKTUR = [
     "Kasut & Capal",
   ]},
 
-  { nama: "Hiasan Rumah", ikon: "🏡", anak: [
+  { nama: "Hiasan Rumah", ikon: "rumah", anak: [
     { nama: "Tekstil", anak: [
       "Langsir",
       "Alas Meja",
@@ -55,7 +55,7 @@ const STRUKTUR = [
     { nama: "Bunga & Pasu", anak: ["Bunga Hiasan", "Pasu"] },
   ]},
 
-  { nama: "Persiapan Puasa & Raya", ikon: "🌙", anak: [
+  { nama: "Persiapan Puasa & Raya", ikon: "persiapan", anak: [
     { nama: "Puasa", anak: [
       "Kurma",
       { nama: "Set Iftar & Sahur", anak: ["Bekas Makanan", "Termos", "Botol Air"] },
@@ -64,7 +64,7 @@ const STRUKTUR = [
     "Balang & Bekas Kuih",
   ]},
 
-  { nama: "Dapur & Masakan", ikon: "🍳", anak: [
+  { nama: "Dapur & Masakan", ikon: "dapur", anak: [
     { nama: "Peralatan Baking", anak: [
       "Acuan Kuih",
       "Oven & Mixer",
@@ -74,7 +74,7 @@ const STRUKTUR = [
     "Pinggan Mangkuk",
   ]},
 
-  { nama: "Makanan & Minuman", ikon: "🍪", anak: [
+  { nama: "Makanan & Minuman", ikon: "makanan", anak: [
     { nama: "Kuih Raya Siap", anak: ["Biskut Raya", "Kerepek & Snek"] },
     { nama: "Minuman", anak: ["Kopi & Teh", "Air Kotak & Cordial"] },
   ]},

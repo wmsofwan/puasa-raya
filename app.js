@@ -57,6 +57,18 @@
   }
 
   // ---------- Komponen ----------
+  // Ikon kategori (garisan, gaya doodle). Nilai lain di struktur.js dipapar terus (cth. emoji).
+  const IKON = {
+    rohani: `<path d="M12 7.2C10 5.6 7 5 3.5 5.4v12.2c3.5-.4 6.5.2 8.5 1.8 2-1.6 5-2.2 8.5-1.8V5.4C17 5 14 5.6 12 7.2Z"/><path d="M12 7.2v12.2"/><path d="M5 21.2 19 16.6M19 21.2 5 16.6" opacity=".55"/><path d="M16.6 8.2a1.9 1.9 0 1 0 1.2 3.1 1.6 1.6 0 1 1-1.2-3.1Z"/>`,
+    pakaian: `<path d="M9 3.5h6l5 2.6-1.8 4.2-2.2-.9V20.5H8V9.4l-2.2.9L4 6.1l5-2.6Z"/><path d="M9 3.5c0 1.3 1.3 2.2 3 2.2s3-.9 3-2.2"/><path d="M12 5.7v5.3"/><circle cx="12" cy="7.8" r=".5" fill="currentColor"/><circle cx="12" cy="9.8" r=".5" fill="currentColor"/><path d="M8 15.5h8" opacity=".55"/>`,
+    rumah: `<path d="M12 2.5v2.2"/><path d="M9.2 4.7h5.6l1.2 2.1H8l1.2-2.1Z"/><path d="M8 6.8h8l-.8 11.4H8.8L8 6.8Z"/><path d="M12 9.6c-1 1.2-1.3 2.2-1.3 3a1.3 1.3 0 0 0 2.6 0c0-.8-.3-1.8-1.3-3Z"/><path d="M8.8 18.2 7.6 21h8.8l-1.2-2.8"/>`,
+    persiapan: `<path d="M12 4.5 19.5 12 12 19.5 4.5 12 12 4.5Z"/><path d="M8.3 8.3l7.4 7.4M15.7 8.3l-7.4 7.4"/><path d="M10.1 6.4l7.5 7.5M6.4 10.1l7.5 7.5" opacity=".55"/><path d="M12 4.5c-.6-1.2-1.6-2-2.8-2.1M12 4.5c.6-1.2 1.6-2 2.8-2.1"/>`,
+    dapur: `<path d="M4 11h16"/><path d="M5 11v4.5A4.5 4.5 0 0 0 9.5 20h5a4.5 4.5 0 0 0 4.5-4.5V11"/><path d="M2 11h2M20 11h2"/><path d="M9.5 11c0-1.4 1.1-2.3 2.5-2.3s2.5.9 2.5 2.3"/><path d="M9 6c-.6-.8-.6-1.6 0-2.4M12 6c-.6-.8-.6-1.6 0-2.4M15 6c-.6-.8-.6-1.6 0-2.4" opacity=".7"/>`,
+    makanan: `<path d="M8.5 2.8h7v2.6h-7z"/><path d="M7.5 5.4h9A2.5 2.5 0 0 1 19 7.9v10.6a2.5 2.5 0 0 1-2.5 2.5h-9A2.5 2.5 0 0 1 5 18.5V7.9a2.5 2.5 0 0 1 2.5-2.5Z"/><circle cx="10" cy="12" r="2"/><circle cx="14.5" cy="16.2" r="2"/><path d="M5 9.2h14" opacity=".55"/>`,
+  };
+  const ikonHtml = (k) => IKON[k]
+    ? `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IKON[k]}</svg>`
+    : esc(k || "✨");
   function nav(nod) {
     const r = rantai(nod);
     let jejak = [{ nama: "Utama", href: "#/" }, ...r.map((n) => ({ nama: n.nama, href: href(n) }))];
@@ -75,7 +87,7 @@
     const khas = nod.info && nod.info.tajuk;
     const label = khas ? rantai(nod).slice(-2).map((n) => n.nama).join(" · ") : nod.induk && nod.induk.nama;
     const atas = label ? `<span class="label-induk">${esc(label)}</span>` : "";
-    return `<div class="tajuk">${atas}<h1>${nod.ikon ? nod.ikon + " " : ""}${escTajuk(khas || nod.nama)}</h1>${sub ? `<p>${sub}</p>` : ""}</div>`;
+    return `<div class="tajuk">${atas}<h1>${nod.ikon ? `<span class="ikon-tajuk">${ikonHtml(nod.ikon)}</span>` : ""}${escTajuk(khas || nod.nama)}</h1>${sub ? `<p>${sub}</p>` : ""}</div>`;
   }
 
   function keterangan(nod) {
@@ -146,6 +158,25 @@
       </div>`;
     return "";
   }
+  // ---------- Animasi muncul bila skrol ----------
+  const kurangGerak = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const pemerhatiMuncul = !kurangGerak && "IntersectionObserver" in window
+    ? new IntersectionObserver((en) => en.forEach((x) => {
+        if (x.isIntersecting) { x.target.classList.add("nampak"); pemerhatiMuncul.unobserve(x.target); }
+      }), { rootMargin: "0px 0px -6% 0px" })
+    : null;
+  function sediaMuncul() {
+    if (!pemerhatiMuncul) return;
+    pemerhatiMuncul.disconnect();
+    const el = app.querySelectorAll(".grid > .kad, .senarai > .baris, .produk-senarai > .produk, .seksyen-senarai > .seksyen, .detik, .pilihan-minggu, .kad-request, .kriteria, .kongsi");
+    el.forEach((e) => {
+      const adik = e.parentElement ? [...e.parentElement.children].indexOf(e) : 0;
+      e.style.setProperty("--tunda", `${Math.min(adik, 6) * 60}ms`);
+      e.classList.add("muncul");
+      pemerhatiMuncul.observe(e);
+    });
+  }
+
   // Kemas kini setiap saat (hanya bila kira detik ada di skrin)
   setInterval(() => {
     const el = document.querySelector(".detik[data-sasaran]");
@@ -155,7 +186,7 @@
     const b = pecah(baki);
     for (const k of ["hari", "jam", "minit", "saat"]) {
       const n = el.querySelector(`[data-detik="${k}"]`), v = k === "hari" ? String(b[k]) : dua(b[k]);
-      if (n.textContent !== v) n.textContent = v;
+      if (n.textContent !== v) { n.textContent = v; n.classList.remove("tukar"); void n.offsetWidth; n.classList.add("tukar"); }
     }
   }, 1000);
 
@@ -184,11 +215,35 @@
     navigator.share({ text: a.dataset.kongsiTeks, url: a.dataset.kongsiUrl }).catch(() => {});
   });
 
+  // ---------- Pilihan Minggu Ini (carousel) ----------
+  function pilihanMingguIni() {
+    const senarai = typeof PILIHAN_MINGGU_INI !== "undefined" ? PILIHAN_MINGGU_INI : [];
+    const indeks = new Map();
+    (function jalan(l) { for (const n of l) { if (n.anak) jalan(n.anak); else n.produk.forEach((p) => indeks.has(p.link) || indeks.set(p.link, { p, n })); } })(POKOK);
+    const kad = senarai.map((l) => indeks.get(l)).filter(Boolean).map(({ p, n }, i) => `
+      <article class="pilihan-kad produk" style="--i:${i}">
+        <a class="pilihan-gambar" href="${href(n)}" aria-label="${esc(n.nama)}: ${esc(p.nama)}">
+          ${p.gambar ? `<img src="${esc(p.gambar)}" alt="" loading="lazy" decoding="async">` : ""}
+          <span class="pilihan-label">${esc(n.nama)}</span>
+        </a>
+        <div class="pilihan-isi">
+          <h3>${esc(p.nama)}</h3>
+          ${p.ulasan ? `<p>${esc(p.ulasan)}</p>` : ""}
+          <a class="butang" href="${esc(linkSelamat(p.link))}" target="_blank" rel="sponsored nofollow noopener">Lihat produk ↗</a>
+        </div>
+      </article>`).join("");
+    if (!kad) return "";
+    return `<section class="pilihan-minggu">
+        <div class="pilihan-kepala"><h2>Pilihan Minggu Ini</h2><span>Leret ke tepi →</span></div>
+        <div class="pilihan-trek">${kad}</div>
+      </section>`;
+  }
+
   // ---------- Halaman ----------
   function halamanUtama() {
     const kad = POKOK.filter(nampak).map((n) => `
       <a class="kad" href="${href(n)}">
-        <div class="ikon" aria-hidden="true">${n.ikon || "✨"}</div>
+        <div class="ikon" aria-hidden="true">${ikonHtml(n.ikon)}</div>
         <div><h2>${esc(n.nama)}</h2><small>${keterangan(n)}</small></div>
       </a>`).join("");
     const amaran = UJIAN && kunciSesat.length
@@ -197,10 +252,11 @@
     return {
       tajuk: `${NAMA_LAMAN} — Menyambut dengan erti`,
       html: `${amaran}<section class="intro">
-          <h1>Pilihan Terbaik untuk Ramadhan dan Syawal</h1>
+          <h1>Pilihan Terbaik untuk <span class="sorot">Ramadhan dan Syawal</span></h1>
           <p>Semua pilihan dalam satu tempat, disusun ikut kategori.</p>
         </section>
         ${kiraDetik()}
+        ${pilihanMingguIni()}
         <div class="grid">${kad || `<p class="tiada">Akan dikemas kini.</p>`}</div>`,
     };
   }
@@ -406,6 +462,7 @@
     semakBar();
     kadNampak = false; terapung.classList.remove("sorok"); yLepas = window.scrollY;
     perhatiKad();
+    sediaMuncul();
   }
 
   // ---------- Statistik ringkas (tanpa data peribadi) ----------
