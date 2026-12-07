@@ -577,6 +577,52 @@ const PRODUK = {
           },
         ],
       },
+      {
+        lencana: "RM100",
+        tajuk: "6 Pilihan Terbaik Baju Melayu Cekak Musang Bawah RM100",
+        subtajuk: "Santun. Tenang. Karisma.",
+        kriteria: [
+          "Product rating 4.9 ⭐ dan ke atas",
+        ],
+        produk: [
+          {
+            nama: "BENTOP Baju Melayu Modern Fit Satin Matte",
+            gambar: "gambar/produk/baju-melayu-13.jpg",
+            ulasan: "Mustard gold ini ada potensi",
+            link: "https://s.shopee.com.my/5VXURsxas6",
+          },
+          {
+            nama: "Baju Melayu Daytona Catalogue Ultimate 2.0 (Slim Fit)",
+            gambar: "gambar/produk/baju-melayu-14.jpg",
+            ulasan: "Boleh cuba bright red",
+            link: "https://s.shopee.com.my/9KkD11Yfc9",
+          },
+          {
+            nama: "Nuh Baju Melayu Dewasa (Free Butang & Logo Metal)",
+            gambar: "gambar/produk/baju-melayu-15.jpg",
+            ulasan: "Beige sand ada gaya",
+            link: "https://s.shopee.com.my/8AYFd56ZJJ",
+          },
+          {
+            nama: "Pahlawanku Cekak Musang Super Fine Satin (S-7XL)",
+            gambar: "gambar/produk/baju-melayu-16.jpg",
+            ulasan: "Milo green kalau nak rare sikit",
+            link: "https://s.shopee.com.my/40igfWPZjj",
+          },
+          {
+            nama: "Croda Textile Baju Melayu Exclusive",
+            gambar: "gambar/produk/baju-melayu-17.jpg",
+            ulasan: "Brown ini ke yang kamu cari?",
+            link: "https://s.shopee.com.my/50bDrRRitA",
+          },
+          {
+            nama: "Gio Fabrics Baju Melayu Andeeka",
+            gambar: "gambar/produk/baju-melayu-18.jpg",
+            ulasan: "Black tak pernah kalah",
+            link: "https://s.shopee.com.my/gSEhYFWiI",
+          },
+        ],
+      },
     ],
   },
 
