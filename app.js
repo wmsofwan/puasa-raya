@@ -133,7 +133,7 @@
     const kini = hariKL(), r = hariTarikh(R), s = hariTarikh(S);
     if (isNaN(r) || isNaN(s)) return "";
     const ajak = "Jom bersiap awal. Pilihan terbaik untuk Ramadhan & Syawal ada di Puasa & Raya 👇";
-    const kongsi = (teks) => pautanKongsi({ teks, url: `${location.origin}/`, label: "Ingatkan keluarga di WhatsApp", kelas: "detik-kongsi" });
+    const kongsi = (teks) => pautanKongsi({ teks, url: `${location.origin}/`, label: "Ingatkan keluarga dan kawan-kawan di WhatsApp", kelas: "detik-kongsi" });
     const jam = (sasaran, tajuk, kecil, kongsiTeks) => {
       const b = pecah(sasaran - Date.now());
       const sel = (k, v, label) => `<div class="detik-sel"><b data-detik="${k}">${v}</b><span>${label}</span></div>`;
