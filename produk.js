@@ -19,6 +19,7 @@
 const TUNJUK_KATEGORI_KOSONG = true;
 
 // Kira detik di halaman utama (tarikh jangkaan; kemas kini bila diumumkan rasmi)
+const TARIKH_SYABAN = "2027-01-09";   // 1 Sya'ban 1448H (teks kad ucapan "Menjelang Ramadhan" bertukar ikut fasa)
 const TARIKH_RAMADHAN = "2027-02-08"; // 1 Ramadhan 1448H
 const TARIKH_SYAWAL = "2027-03-10";   // 1 Syawal 1448H (Hari Raya Aidilfitri)
 

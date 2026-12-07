@@ -35,9 +35,9 @@ const STRUKTUR = [
       "Songkok & Kopiah",
     ]},
     { nama: "Wanita", anak: [
-      { nama: "Baju Kurung", anak: ["Pahang", "Riau", "Moden", "Kedah"] },
-      { nama: "Jubah & Abaya", anak: ["Abaya Hitam", "Jubah Moden", "Jubah Menyusu"] },
-      { nama: "Tudung", anak: ["Bawal", "Shawl", "Sarung/Instant", "Anak Tudung"] },
+      "Baju Kurung",
+      "Jubah & Abaya",
+      "Tudung",
     ]},
     "Kanak-kanak",
     "Kasut & Capal",

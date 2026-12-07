@@ -3,11 +3,29 @@
   const W = 1080, H = 1350;
   const TAHUN = "1448H";
   const KANDUNGAN = {
-    menjelang: {
+    // Menjelang Ramadhan: teks bertukar ikut fasa (semua dari Al-Quran / hadis sahih)
+    rejab: {
       kecil: `MENJELANG RAMADHAN ${TAHUN}`,
-      arab: "اللَّهُمَّ بَارِكْ لَنَا فِي رَجَبٍ وَشَعْبَانَ وَبَلِّغْنَا رَمَضَانَ",
-      petikan: "“Ya Allah, berkatilah kami pada bulan Rejab dan Sya'ban, dan sampaikanlah kami ke bulan Ramadhan.”",
-      ucap: "Semoga kita semua dipertemukan dengan Ramadhan dalam keadaan sihat dan penuh keimanan.",
+      arab: "مِنْهَا أَرْبَعَةٌ حُرُمٌ",
+      petikan: "“Sesungguhnya bilangan bulan di sisi Allah ialah dua belas bulan… di antaranya empat bulan haram (yang dimuliakan).”",
+      sumber: "Surah At-Taubah: 36",
+      ucap: "Rejab, antara bulan yang dimuliakan Allah. Jom mula bersiap menyambut Ramadhan.",
+      hiasan: "bulan",
+    },
+    syaban: {
+      kecil: `MENJELANG RAMADHAN ${TAHUN}`,
+      arab: "مَا رَأَيْتُ رَسُولَ اللَّهِ ﷺ اسْتَكْمَلَ صِيَامَ شَهْرٍ إِلَّا رَمَضَانَ، وَمَا رَأَيْتُهُ أَكْثَرَ صِيَامًا مِنْهُ فِي شَعْبَانَ",
+      petikan: "“Aku tidak pernah melihat Rasulullah ﷺ berpuasa sebulan penuh kecuali Ramadhan, dan aku tidak melihat baginda lebih banyak berpuasa dalam sesuatu bulan berbanding Sya'ban.”",
+      sumber: "Aisyah RA · Riwayat Bukhari & Muslim",
+      ucap: "Sya'ban, bulan persediaan menuju Ramadhan.",
+      hiasan: "bulan",
+    },
+    dekat: {
+      kecil: `RAMADHAN ${TAHUN} HAMPIR TIBA`,
+      arab: "مَنْ صَامَ رَمَضَانَ إِيمَانًا وَاحْتِسَابًا غُفِرَ لَهُ مَا تَقَدَّمَ مِنْ ذَنْبِهِ",
+      petikan: "“Sesiapa yang berpuasa Ramadhan kerana iman dan mengharapkan pahala, diampunkan dosa-dosanya yang telah lalu.”",
+      sumber: "Riwayat Bukhari & Muslim",
+      ucap: "Semoga kita dipertemukan dengan Ramadhan dalam keadaan sihat dan penuh keimanan.",
       hiasan: "bulan",
     },
     ramadhan: {
@@ -101,8 +119,19 @@
     ctx.restore();
   }
 
-  function lukis(kanvas, { jenis, gaya, nama }) {
-    const k = KANDUNGAN[jenis] || KANDUNGAN.menjelang, g = GAYA[gaya] || GAYA.hitam;
+  // Rejab → Sya'ban → 15 hari terakhir sebelum Ramadhan (tarikh dari produk.js)
+  function fasaMenjelang() {
+    const kl = (t) => Date.parse(t + "T00:00:00+08:00");
+    const kini = Date.now();
+    const R = typeof TARIKH_RAMADHAN === "string" ? kl(TARIKH_RAMADHAN) : NaN;
+    const S = typeof TARIKH_SYABAN === "string" ? kl(TARIKH_SYABAN) : R - 29 * 864e5;
+    if (kini >= R - 15 * 864e5) return "dekat";
+    if (kini >= S) return "syaban";
+    return "rejab";
+  }
+
+  function lukis(kanvas, { jenis, gaya, nama, fasa }) {
+    const k = KANDUNGAN[jenis === "menjelang" || !KANDUNGAN[jenis] ? (KANDUNGAN[fasa] ? fasa : fasaMenjelang()) : jenis], g = GAYA[gaya] || GAYA.hitam;
     const ctx = kanvas.getContext("2d");
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.clearRect(0, 0, W, H);
@@ -152,29 +181,44 @@
     if (gambar.logo) { const lw = 230, lh = lw * gambar.logo.height / gambar.logo.width; ctx.drawImage(gambar.logo, (W - lw) / 2, 92, lw, lh); }
 
     // Susun kandungan tengah
-    const blok = [];
-    const maksW = 860;
-    ctx.font = '600 30px "Poppins", sans-serif';
-    blok.push({ jenis: "kecil", baris: [k.kecil], fon: '600 30px "Poppins", sans-serif', tinggi: 44, warna: g.aksen, jarak: 30 });
-    ctx.font = '700 74px "Amiri", "Geeza Pro", "Noto Naskh Arabic", serif';
-    blok.push({ jenis: "arab", baris: balut(ctx, k.arab, maksW), fon: ctx.font, tinggi: 128, warna: g.teks, jarak: 34 });
-    if (k.tajuk) {
-      ctx.font = '700 78px "Poppins", sans-serif';
-      blok.push({ baris: balut(ctx, k.tajuk, maksW), fon: ctx.font, tinggi: 90, warna: g.teks, jarak: 26 });
-    }
-    if (k.petikan) {
-      ctx.font = 'italic 500 38px "Poppins", sans-serif';
-      blok.push({ baris: balut(ctx, k.petikan, 820), fon: ctx.font, tinggi: 56, warna: g.teks, jarak: 30 });
-    }
-    if (k.rumi) {
-      ctx.font = 'italic 400 32px "Poppins", sans-serif';
-      blok.push({ baris: [k.rumi], fon: ctx.font, tinggi: 46, warna: g.lembut, jarak: 22 });
-    }
-    ctx.font = `${k.tajuk && !k.rumi ? "400 38px" : k.rumi ? "600 44px" : "400 34px"} "Poppins", sans-serif`;
-    blok.push({ baris: balut(ctx, k.ucap, 800), fon: ctx.font, tinggi: k.rumi ? 60 : 52, warna: k.rumi ? g.aksen : g.lembut, jarak: 0 });
-
-    const jumlah = blok.reduce((a, b) => a + b.baris.length * b.tinggi + b.jarak, 0);
     const atas = 330, bawah = nama ? 1080 : 1180;
+    const maksW = 860;
+    // Bina blok teks pada skala k; kecilkan sehingga muat dalam ruang
+    const bina = (k2) => {
+      const z = (n) => Math.round(n * k2);
+      const blok = [];
+      blok.push({ jenis: "kecil", baris: [k.kecil], fon: `600 ${z(30)}px "Poppins", sans-serif`, tinggi: z(44), warna: g.aksen, jarak: z(30) });
+      let saizArab = z(74);
+      do { ctx.font = `700 ${saizArab}px "Amiri", "Geeza Pro", "Noto Naskh Arabic", serif`; saizArab -= 4; }
+      while (balut(ctx, k.arab, maksW).length > 2 && saizArab > z(48));
+      const ab = balut(ctx, k.arab, maksW);
+      blok.push({ jenis: "arab", baris: ab, fon: ctx.font, tinggi: Math.round((saizArab + 4) * 1.7), warna: g.teks, jarak: z(34) });
+      if (k.tajuk) {
+        ctx.font = `700 ${z(78)}px "Poppins", sans-serif`;
+        blok.push({ baris: balut(ctx, k.tajuk, maksW), fon: ctx.font, tinggi: z(90), warna: g.teks, jarak: z(26) });
+      }
+      if (k.petikan) {
+        ctx.font = `italic 500 ${z(36)}px "Poppins", sans-serif`;
+        blok.push({ baris: balut(ctx, k.petikan, 830), fon: ctx.font, tinggi: z(52), warna: g.teks, jarak: k.sumber ? z(10) : z(30) });
+      }
+      if (k.sumber) {
+        ctx.font = `600 ${z(26)}px "Poppins", sans-serif`;
+        blok.push({ baris: [`— ${k.sumber}`], fon: ctx.font, tinggi: z(40), warna: g.aksen, jarak: z(26) });
+      }
+      if (k.rumi) {
+        ctx.font = `italic 400 ${z(32)}px "Poppins", sans-serif`;
+        blok.push({ baris: [k.rumi], fon: ctx.font, tinggi: z(46), warna: g.lembut, jarak: z(22) });
+      }
+      ctx.font = `${k.tajuk && !k.rumi ? "400 " + z(38) : k.rumi ? "600 " + z(44) : "400 " + z(32)}px "Poppins", sans-serif`;
+      blok.push({ baris: balut(ctx, k.ucap, 800), fon: ctx.font, tinggi: z(k.rumi ? 60 : 48), warna: k.rumi ? g.aksen : g.lembut, jarak: 0 });
+      return blok;
+    };
+    let skala = 1, blok, jumlah;
+    do {
+      blok = bina(skala);
+      jumlah = blok.reduce((a, b) => a + b.baris.length * b.tinggi + b.jarak, 0);
+      skala -= 0.05;
+    } while (jumlah > bawah - atas && skala > 0.6);
     let y = atas + Math.max(0, (bawah - atas - jumlah) / 2);
     ctx.textAlign = "center";
     for (const b of blok) {

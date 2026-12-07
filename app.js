@@ -837,7 +837,7 @@
     return t < R ? "menjelang" : t < S ? "ramadhan" : "raya";
   };
   const JENIS_KAD = {
-    menjelang: { nama: "Menjelang Ramadhan", ajak: "Kad ucapan menjelang Ramadhan", sub: "Doa agar disampaikan ke bulan Ramadhan" },
+    menjelang: { nama: "Menjelang Ramadhan", ajak: "Kad ucapan menjelang Ramadhan", sub: "Peringatan sempena Rejab & Sya'ban" },
     ramadhan: { nama: "Ramadhan", ajak: "Kad ucapan Ramadhan", sub: "Salam Ramadhan buat keluarga & kawan" },
     raya: { nama: "Aidilfitri", ajak: "Kad ucapan Hari Raya", sub: "Maaf zahir & batin dengan nama anda" },
   };
@@ -881,24 +881,28 @@
       lepas: sediaKad,
     };
   }
+  const skripDimuat = {};
   function muatSkrip(src) {
-    return new Promise((ok, gagal) => {
-      if (document.querySelector(`script[src="${src}"]`)) return ok();
-      const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = gagal; document.head.appendChild(s);
+    // Satu janji bagi setiap skrip: panggilan kedua menunggu skrip yang sama siap dimuat
+    return skripDimuat[src] ||= new Promise((ok, gagal) => {
+      const s = document.createElement("script"); s.src = src; s.onload = ok;
+      s.onerror = () => { delete skripDimuat[src]; s.remove(); gagal(); };
+      document.head.appendChild(s);
     });
   }
   async function sediaKad() {
     const f = document.getElementById("kad-borang"), kanvas = document.getElementById("kad-kanvas");
     if (!f) return;
     try { await muatSkrip("kad-ucapan.js"); } catch (e) { return; }
-    const lukis = () => window.KadUcapan.lukis(kanvas, { jenis: f.jenis.value, gaya: f.gaya.value, nama: f.nama.value.trim() });
+    const fasa = bahagianHash().q.get("fasa") || "";
+    const lukis = () => window.KadUcapan.lukis(kanvas, { jenis: f.jenis.value, gaya: f.gaya.value, nama: f.nama.value.trim(), fasa });
     await window.KadUcapan.sedia();
     if (!document.body.contains(kanvas)) return;
     lukis();
     f.addEventListener("input", () => { lukis(); try { localStorage.setItem("nama-kad", f.nama.value.trim()); } catch (e) {} });
     f.addEventListener("change", lukis);
     const fail = () => new Promise((ok) => kanvas.toBlob((b) => ok(new File([b], `kad-ucapan-${f.jenis.value}.jpg`, { type: "image/jpeg" })), "image/jpeg", 0.92));
-    const teksKongsi = () => (f.jenis.value === "raya" ? "Selamat Hari Raya Aidilfitri, maaf zahir dan batin ✨" : f.jenis.value === "ramadhan" ? "Salam Ramadhan Al-Mubarak 🌙" : "Semoga Allah sampaikan kita ke bulan Ramadhan 🌙")
+    const teksKongsi = () => (f.jenis.value === "raya" ? "Selamat Hari Raya Aidilfitri, maaf zahir dan batin ✨" : f.jenis.value === "ramadhan" ? "Salam Ramadhan Al-Mubarak 🌙" : "Jom bersiap menyambut Ramadhan 🌙")
       + `\nBuat kad anda sendiri: ${location.origin}/#/kad-ucapan`;
     const simpan = async () => {
       const x = await fail();
