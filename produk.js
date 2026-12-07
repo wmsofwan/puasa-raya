@@ -18,6 +18,10 @@
 // false = bila lancar: kategori tanpa produk disembunyikan
 const TUNJUK_KATEGORI_KOSONG = true;
 
+// Kira detik di halaman utama (tarikh jangkaan; kemas kini bila diumumkan rasmi)
+const TARIKH_RAMADHAN = "2027-02-08"; // 1 Ramadhan 1448H
+const TARIKH_SYAWAL = "2027-03-10";   // 1 Syawal 1448H (Hari Raya Aidilfitri)
+
 const PRODUK = {
   // Beberapa senarai dalam satu kategori (setiap satu ada tajuk, kriteria & produk sendiri)
   "santapan-rohani/al-quran/mushaf/saiz-kecil": {

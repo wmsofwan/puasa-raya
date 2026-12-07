@@ -215,6 +215,7 @@ img { display: block; max-width: 100%; }
 .seksyen-isi > .dalam { overflow: hidden; min-height: 0; }
 .seksyen-isi .kriteria { margin: 0 14px 14px; }
 .seksyen-isi .produk-senarai, .seksyen-isi .kosong-kotak { margin: 0 14px 16px; }
+.seksyen-isi .kongsi { margin: -2px 14px 16px; }
 .seksyen-isi .produk { box-shadow: none; border: 1px solid var(--garis); }
 @media (hover: hover) { .seksyen-kepala:hover .panah { background: var(--hijau); } }
 
@@ -338,3 +339,26 @@ a:focus-visible { outline: 3px solid var(--hijau); outline-offset: 3px; }
 body.di-request .terapung { opacity: 0; pointer-events: none; transform: translate(-50%, 24px); animation: none; }
 .footer { padding-bottom: calc(96px + env(safe-area-inset-bottom)) !important; }
 .privasi { margin-top: -8px; text-align: center; color: var(--kelabu); font-size: .76rem; line-height: 1.5; }
+
+/* ---------- Kira detik ---------- */
+.detik { display: flex; align-items: center; gap: 14px; margin: -8px auto 22px; max-width: 520px; padding: 14px 16px; border-radius: var(--bucu); background: var(--hitam); color: var(--putih); box-shadow: var(--bayang); }
+.detik-nombor { flex: none; min-width: 70px; text-align: center; padding: 8px 10px; border-radius: 14px; background: var(--hijau); color: var(--hitam); line-height: 1; }
+.detik-nombor b { display: block; font-size: 1.7rem; font-weight: 700; letter-spacing: -.02em; }
+.detik-nombor span { display: block; font-size: .66rem; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; margin-top: 3px; }
+.detik-teks b { display: block; font-size: 1rem; font-weight: 600; line-height: 1.3; }
+.detik-teks small { display: block; color: #bdbdbd; font-size: .78rem; margin-top: 2px; }
+
+/* ---------- Kongsi WhatsApp ---------- */
+.kongsi { margin-top: 14px; display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 50px; border-radius: 14px; border: 1.5px solid var(--hitam); background: var(--putih); color: var(--hitam); font-weight: 600; font-size: .92rem; transition: transform var(--laju), background var(--laju); }
+.kongsi svg { width: 22px; height: 22px; color: #25d366; }
+.kongsi:active { transform: scale(.97); background: var(--hijau-lembut); }
+@media (hover: hover) { .kongsi:hover { background: var(--hijau-lembut); } }
+
+/* ---------- Media sosial (footer) ---------- */
+.sosial { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-bottom: 18px; }
+.sosial > span { font-size: .8rem; font-weight: 600; color: var(--hitam); }
+.sosial-ikon { display: flex; gap: 10px; }
+.sosial-ikon a { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: var(--hitam); color: var(--putih); transition: transform var(--laju), background var(--laju), color var(--laju); }
+.sosial-ikon a:active { transform: scale(.92); }
+.sosial-ikon a:hover { background: var(--hijau); color: var(--hitam); }
+.sosial-ikon svg { width: 22px; height: 22px; }

@@ -100,6 +100,46 @@
     </article>`;
   }
 
+  // ---------- Kira detik Ramadhan / Syawal ----------
+  const hariKL = () => {
+    // Tarikh hari ini di Malaysia, sebagai bilangan hari
+    const t = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kuala_Lumpur" }).format(new Date());
+    return Date.parse(t + "T00:00:00Z") / 864e5;
+  };
+  const hariTarikh = (s) => (s ? Date.parse(s + "T00:00:00Z") / 864e5 : NaN);
+  const tarikhPenuh = (s) => new Date(s + "T00:00:00Z").toLocaleDateString("ms-MY", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+  function kiraDetik() {
+    const R = typeof TARIKH_RAMADHAN === "string" ? TARIKH_RAMADHAN : "";
+    const S = typeof TARIKH_SYAWAL === "string" ? TARIKH_SYAWAL : "";
+    const kini = hariKL(), r = hariTarikh(R), s = hariTarikh(S);
+    if (isNaN(r) || isNaN(s)) return "";
+    const kotak = (nombor, unit, teks, kecil) => `<div class="detik">
+        <div class="detik-nombor"><b>${nombor}</b><span>${unit}</span></div>
+        <div class="detik-teks"><b>${teks}</b><small>${kecil}</small></div>
+      </div>`;
+    if (kini < r) {
+      const n = r - kini;
+      return n === 1
+        ? kotak("1", "hari", "Esok mula Ramadhan!", `1 Ramadhan dijangka ${tarikhPenuh(R)}`)
+        : kotak(n, "hari", "lagi menjelang Ramadhan", `1 Ramadhan dijangka ${tarikhPenuh(R)}`);
+    }
+    if (kini < s) {
+      const n = s - kini;
+      return kotak(kini - r + 1, "Ramadhan", `${n} hari lagi menjelang Syawal`, `Hari Raya dijangka ${tarikhPenuh(S)}`);
+    }
+    if (kini < s + 30) return kotak(kini - s + 1, "Syawal", "Selamat Hari Raya Aidilfitri", "Maaf zahir dan batin");
+    return "";
+  }
+
+  // ---------- Kongsi ke WhatsApp ----------
+  const IKON_WA = `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2Zm5.8 14.05c-.24.68-1.42 1.3-1.95 1.34-.5.05-.97.23-3.28-.68-2.78-1.1-4.54-3.95-4.68-4.13-.13-.18-1.12-1.49-1.12-2.84 0-1.35.71-2.02.96-2.29.25-.27.55-.34.73-.34h.52c.17 0 .39-.06.61.47.24.55.79 1.9.86 2.04.07.14.11.3.02.48-.09.18-.14.3-.27.46-.14.16-.29.36-.41.48-.14.14-.28.29-.12.56.16.27.71 1.17 1.52 1.9 1.05.93 1.93 1.22 2.2 1.36.27.14.43.11.59-.07.16-.18.68-.79.86-1.06.18-.27.36-.23.61-.14.25.09 1.59.75 1.86.89.27.14.45.2.52.32.07.11.07.66-.17 1.34Z"/></svg>`;
+  function butangKongsi(tajukSenarai, nod) {
+    const url = `${location.origin}/#/${nod.kunci}`;
+    const teks = `${tajukSenarai}\n\nPilihan terbaik untuk Ramadhan & Syawal 👇\n${url}`;
+    return `<a class="kongsi" href="https://wa.me/?text=${encodeURIComponent(teks)}" target="_blank" rel="noopener">
+      ${IKON_WA}<span>Kongsi senarai ni di WhatsApp</span></a>`;
+  }
+
   // ---------- Halaman ----------
   function halamanUtama() {
     const kad = POKOK.filter(nampak).map((n) => `
@@ -116,6 +156,7 @@
           <h1>Pilihan Terbaik untuk Ramadhan dan Syawal</h1>
           <p>Semua pilihan dalam satu tempat, disusun ikut kategori.</p>
         </section>
+        ${kiraDetik()}
         <div class="grid">${kad || `<p class="tiada">Akan dikemas kini.</p>`}</div>`,
     };
   }
@@ -265,6 +306,7 @@
           <div class="seksyen-isi" id="s-${i}"><div class="dalam">
             ${kotakKriteria(x.kriteria)}
             ${senaraiProduk(x.produk)}
+            ${x.produk.length ? butangKongsi(x.tajuk || x.label || nod.nama, nod) : ""}
           </div></div>
         </section>`;
       }).join("");
@@ -277,7 +319,7 @@
     const kriteria = kotakKriteria(nod.info.kriteria);
     return {
       tajuk: `${nod.info.tajuk || rantai(nod).map((n) => n.nama).join(" › ")} — ${NAMA_LAMAN}`,
-      html: `${nav(nod)}${tajuk(nod, nod.info.subtajuk ? esc(nod.info.subtajuk) : nod.produk.length ? `${nod.produk.length} pilihan saya` : "")}${kriteria}${isi}`,
+      html: `${nav(nod)}${tajuk(nod, nod.info.subtajuk ? esc(nod.info.subtajuk) : nod.produk.length ? `${nod.produk.length} pilihan saya` : "")}${kriteria}${isi}${nod.produk.length ? butangKongsi(nod.info.tajuk || nod.nama, nod) : ""}`,
     };
   }
 
@@ -314,9 +356,28 @@
     void app.offsetWidth; // mula semula animasi
     app.classList.add("masuk");
     hashSemasa = location.hash;
+    hantarStat("/api/lawat", { kunci: location.hash.replace(/^#\/?/, "") || "utama" });
     window.scrollTo(0, kedudukanScroll[hashSemasa] || 0);
     semakBar();
   }
+
+  // ---------- Statistik ringkas (tanpa data peribadi) ----------
+  const hantarStat = (jalan, data) => {
+    if (location.hostname === "localhost" || location.protocol === "file:") return;
+    try {
+      const b = new Blob([JSON.stringify(data)], { type: "application/json" });
+      if (!(navigator.sendBeacon && navigator.sendBeacon(jalan, b))) fetch(jalan, { method: "POST", body: b, keepalive: true });
+    } catch (e) {}
+  };
+  app.addEventListener("click", (e) => {
+    const a = e.target.closest(".produk a.butang");
+    if (!a) return;
+    hantarStat("/api/klik", {
+      link: a.href,
+      nama: a.closest(".produk").querySelector("h3").textContent,
+      kunci: location.hash.replace(/^#\/?/, ""),
+    });
+  });
 
   // Buka / tutup dropdown senarai
   app.addEventListener("click", (e) => {
