@@ -16,7 +16,7 @@
 
 // true  = fasa test: semua kategori dipaparkan, yang kosong tertulis "Akan dikemas kini"
 // false = bila lancar: kategori tanpa produk disembunyikan
-const TUNJUK_KATEGORI_KOSONG = true;
+const TUNJUK_KATEGORI_KOSONG = false;
 
 const PRODUK = {
   // Beberapa senarai dalam satu kategori (setiap satu ada tajuk, kriteria & produk sendiri)

@@ -175,6 +175,7 @@
           <input class="perangkap" name="laman" tabindex="-1" autocomplete="off" aria-hidden="true">
           <p class="ralat" id="r-ralat" role="alert" hidden></p>
           <button type="submit" class="butang" id="r-hantar">Hantar permintaan</button>
+          <p class="privasi">Username anda hanya digunakan untuk hantar hasil carian ini dan tidak dikongsi dengan sesiapa.</p>
         </form>`,
     };
   }

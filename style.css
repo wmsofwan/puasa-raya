@@ -337,3 +337,4 @@ a:focus-visible { outline: 3px solid var(--hijau); outline-offset: 3px; }
 @keyframes terapung-masuk { from { opacity: 0; transform: translate(-50%, 24px); } }
 body.di-request .terapung { opacity: 0; pointer-events: none; transform: translate(-50%, 24px); animation: none; }
 .footer { padding-bottom: calc(96px + env(safe-area-inset-bottom)) !important; }
+.privasi { margin-top: -8px; text-align: center; color: var(--kelabu); font-size: .76rem; line-height: 1.5; }
