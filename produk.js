@@ -2,8 +2,8 @@
   =====================================================
   PRODUK — tambah produk anda di sini
   =====================================================
-  Setiap kategori hujung ada "kunci" (laluan). Semasa mod ujian hidup,
-  kunci itu tertulis di bahagian bawah halaman kategori — salin terus ke sini.
+  Setiap kategori hujung ada "kunci" (laluan) — sama dengan alamat halaman
+  selepas "#/", cth. puasaraya.pages.dev/#/pakaian/lelaki/baju-melayu.
 
   Contoh:
     "pakaian/lelaki/kurta": [

@@ -242,7 +242,6 @@
     : `<div class="kosong-kotak"><div aria-hidden="true">🛍️</div><p>Akan dikemas kini</p><small>Produk untuk kategori ini sedang dipilih.</small></div>`;
 
   function halamanHujung(nod) {
-    const kunci = UJIAN ? `<div class="kunci">Kunci untuk produk.js: <code>"${esc(nod.kunci)}"</code></div>` : "";
     if (nod.seksyen.length > 1) {
       // Beberapa senarai dalam satu kategori: setiap satu jadi dropdown (tertutup asalnya)
       const bahagian = nod.seksyen.map((x, i) => {
@@ -270,14 +269,14 @@
       }).join("");
       return {
         tajuk: `${rantai(nod).slice(-2).map((n) => n.nama).join(" › ")} — ${NAMA_LAMAN}`,
-        html: `${nav(nod)}${tajuk(nod, "Tekan senarai untuk lihat pilihan")}<div class="seksyen-senarai">${bahagian}</div>${kunci}`,
+        html: `${nav(nod)}${tajuk(nod, "Tekan senarai untuk lihat pilihan")}<div class="seksyen-senarai">${bahagian}</div>`,
       };
     }
     const isi = senaraiProduk(nod.produk);
     const kriteria = kotakKriteria(nod.info.kriteria);
     return {
       tajuk: `${nod.info.tajuk || rantai(nod).map((n) => n.nama).join(" › ")} — ${NAMA_LAMAN}`,
-      html: `${nav(nod)}${tajuk(nod, nod.info.subtajuk ? esc(nod.info.subtajuk) : nod.produk.length ? `${nod.produk.length} pilihan saya` : "")}${kriteria}${isi}${kunci}`,
+      html: `${nav(nod)}${tajuk(nod, nod.info.subtajuk ? esc(nod.info.subtajuk) : nod.produk.length ? `${nod.produk.length} pilihan saya` : "")}${kriteria}${isi}`,
     };
   }
 

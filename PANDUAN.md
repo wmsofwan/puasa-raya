@@ -9,7 +9,7 @@
 | `index.html`, `style.css`, `app.js` | Rupa dan fungsi website | Tidak |
 
 ## Cara tambah produk
-1. Buka kategori itu di website. Di bahagian bawah halaman ada kotak **"Kunci untuk produk.js"**, contohnya `"pakaian/lelaki/kurta/kurta-labuh"`.
+1. Buka kategori itu di website. Kuncinya ialah alamat halaman selepas `#/`, contohnya `puasaraya.pages.dev/#/pakaian/lelaki/kurta` → `"pakaian/lelaki/kurta"`.
 2. Simpan gambar produk dalam `gambar/produk/`. Guna nama ringkas tanpa jarak, contohnya `kurta-labuh-1.jpg`. Gambar segi empat sama (contohnya 800×800) paling cantik.
 3. Dalam `produk.js`, tambah kunci itu bersama senarai produknya:
 
@@ -55,8 +55,8 @@ const PRODUK = {
 
 ## Mod ujian dan mod lancar
 Di atas `produk.js`:
-- `const TUNJUK_KATEGORI_KOSONG = true;` = **mod ujian**: semua kategori dipaparkan; yang kosong tertulis "Akan dikemas kini", dan kunci produk ditunjukkan.
-- `const TUNJUK_KATEGORI_KOSONG = false;` = **mod lancar**: kategori yang belum ada produk disembunyikan, dan kunci tidak ditunjukkan.
+- `const TUNJUK_KATEGORI_KOSONG = true;` = **mod ujian**: semua kategori dipaparkan; yang kosong tertulis "Akan dikemas kini".
+- `const TUNJUK_KATEGORI_KOSONG = false;` = **mod lancar**: kategori yang belum ada produk disembunyikan.
 
 ## Cara ubah kategori (`struktur.js`)
 - Teks biasa `"Kad Raya"` = kategori hujung (tempat produk).
