@@ -45,50 +45,37 @@ const STRUKTUR = [
 
   { nama: "Hiasan Rumah", ikon: "🏡", anak: [
     { nama: "Tekstil", anak: [
-      { nama: "Langsir", anak: ["Eyelet", "Cangkuk", "Kanak-kanak"] },
+      "Langsir",
       "Alas Meja",
       "Sarung Kusyen",
-      { nama: "Karpet", anak: ["Ruang Tamu", "Bilik Tidur"] },
+      "Karpet",
     ]},
-    { nama: "Lampu", anak: [
-      { nama: "Lampu Hiasan", anak: ["Gantung", "Meja", "Dinding"] },
-      { nama: "Lampu LED", anak: ["Lip-lap", "Langsir", "Solar"] },
-    ]},
-    { nama: "Hiasan Dinding", anak: ["Frame Khat", "Wall Art & Sticker", "Jam Dinding"] },
+    "Lampu",
     { nama: "Perabot Kecil", anak: ["Rak & Bekas Simpanan", "Meja Kopi & Meja Sisi"] },
     { nama: "Bunga & Pasu", anak: ["Bunga Hiasan", "Pasu"] },
   ]},
 
   { nama: "Persiapan Puasa & Raya", ikon: "🌙", anak: [
     { nama: "Puasa", anak: [
-      { nama: "Kurma", anak: ["Ajwa", "Medjool", "Mariami", "Lain-lain"] },
+      "Kurma",
       { nama: "Set Iftar & Sahur", anak: ["Bekas Makanan", "Termos", "Botol Air"] },
-      { nama: "Hiasan Ramadan", anak: ["Lampu Ramadan", "Banner", "Kalendar Ramadan"] },
     ]},
-    { nama: "Sampul Raya", anak: [
-      { nama: "Biasa", anak: ["Set Pek", "Borong"] },
-      { nama: "Custom", anak: ["Nama", "Gambar"] },
-      { nama: "Tema", anak: ["Kartun", "Elegan", "Tradisional"] },
-    ]},
-    { nama: "Balang & Bekas Kuih", anak: ["Balang Kaca", "Bekas Plastik", "Set Bekas Kuih"] },
-    { nama: "Hiasan Raya", anak: ["Ketupat Hiasan", "Pelita & Lampu Raya", "Banner & Backdrop"] },
-    "Kad Raya",
+    "Sampul Raya",
+    "Balang & Bekas Kuih",
   ]},
 
   { nama: "Dapur & Masakan", ikon: "🍳", anak: [
     { nama: "Peralatan Baking", anak: [
-      { nama: "Acuan Kuih", anak: ["Kuih Raya", "Kek", "Biskut"] },
+      "Acuan Kuih",
       "Oven & Mixer",
       "Loyang & Dulang",
     ]},
-    { nama: "Peralatan Memasak", anak: ["Periuk & Kuali", "Periuk Nasi & Pressure Cooker", "Air Fryer"] },
-    { nama: "Bahan Baking", anak: ["Tepung & Gula", "Coklat & Hiasan Kek"] },
-    { nama: "Pinggan Mangkuk", anak: ["Set Pinggan", "Set Hidangan Raya"] },
+    "Peralatan Memasak",
+    "Pinggan Mangkuk",
   ]},
 
   { nama: "Makanan & Minuman", ikon: "🍪", anak: [
     { nama: "Kuih Raya Siap", anak: ["Biskut Raya", "Kerepek & Snek"] },
     { nama: "Minuman", anak: ["Kopi & Teh", "Air Kotak & Cordial"] },
-    { nama: "Makanan Segera", anak: ["Rendang & Lauk Siap", "Ketupat & Lemang Segera"] },
   ]},
 ];
