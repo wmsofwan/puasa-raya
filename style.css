@@ -332,7 +332,7 @@ a:focus-visible { outline: 3px solid var(--hijau); outline-offset: 3px; }
   background: var(--hijau); color: var(--hitam); font-weight: 600; font-size: .92rem;
   box-shadow: 0 6px 20px rgba(0,0,0,.18), 0 0 0 3px rgba(10,10,10,.9);
   transition: transform var(--laju), opacity var(--laju);
-  animation: terapung-masuk 420ms cubic-bezier(.2,.7,.2,1) 300ms both;
+  animation: terapung-masuk 420ms cubic-bezier(.2,.7,.2,1) 300ms backwards;
 }
 .terapung:active { transform: translateX(-50%) scale(.96); }
 @keyframes terapung-masuk { from { opacity: 0; transform: translate(-50%, 24px); } }
@@ -362,3 +362,30 @@ body.di-request .terapung { opacity: 0; pointer-events: none; transform: transla
 .sosial-ikon a:active { transform: scale(.92); }
 .sosial-ikon a:hover { background: var(--hijau); color: var(--hitam); }
 .sosial-ikon svg { width: 22px; height: 22px; }
+
+/* ---------- Penambahbaikan mobile ---------- */
+.terapung.sorok { opacity: 0; pointer-events: none; transform: translate(-50%, 28px); }
+.seksyen-kepala .bil { white-space: nowrap; }
+.seksyen-kepala .intai { flex-wrap: wrap; row-gap: 6px; }
+img { max-width: 100%; }
+button, a, label { touch-action: manipulation; }
+@media (max-width: 380px) {
+  .terapung { padding: 12px 18px; font-size: .86rem; }
+  .seksyen-kepala .lencana { min-width: 46px; height: 46px; border-radius: 14px; font-size: .95rem; }
+  .seksyen-kepala .lencana.panjang { font-size: .68rem; }
+  .seksyen-kepala h2 { font-size: 1rem; }
+  .seksyen-kepala .tumb img { width: 30px; height: 30px; }
+  .kad { padding: 16px; }
+  .kad h2 { font-size: .95rem; }
+  .detik { gap: 12px; padding: 12px 14px; }
+  .detik-nombor { min-width: 62px; }
+  .detik-nombor b { font-size: 1.5rem; }
+  .detik-teks b { font-size: .92rem; }
+  .kad-request .butang-kecil { width: 100%; text-align: center; }
+}
+/* Kad kategori halaman utama: kategori & produk di baris sendiri bila sempit */
+@media (max-width: 420px) {
+  .kad small { line-height: 1.45; }
+  .kad small .titik { display: none; }
+  .kad small .satu { display: block; }
+}

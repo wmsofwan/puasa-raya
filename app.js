@@ -81,7 +81,7 @@
   function keterangan(nod) {
     if (nod.anak) {
       const n = nod.anak.filter(nampak).length;
-      return `${n} kategori${nod.bilProduk ? ` · ${nod.bilProduk} produk` : ""}`;
+      return `<span class="satu">${n} kategori</span>${nod.bilProduk ? `<span class="titik"> · </span><span class="satu">${nod.bilProduk} produk</span>` : ""}`;
     }
     return nod.bilProduk ? `${nod.bilProduk} produk` : "Akan dikemas kini";
   }
@@ -359,6 +359,8 @@
     hantarStat("/api/lawat", { kunci: location.hash.replace(/^#\/?/, "") || "utama" });
     window.scrollTo(0, kedudukanScroll[hashSemasa] || 0);
     semakBar();
+    kadNampak = false; terapung.classList.remove("sorok"); yLepas = window.scrollY;
+    perhatiKad();
   }
 
   // ---------- Statistik ringkas (tanpa data peribadi) ----------
@@ -405,10 +407,35 @@
   const bar = document.getElementById("bar");
   let menunggu = false;
   const semakBar = () => bar.classList.toggle("nampak", window.scrollY > header.offsetHeight - 20);
+
+  // Butang terapung: sorok bila skrol ke bawah (supaya tak tutup kandungan),
+  // muncul semula bila skrol ke atas; sorok juga bila kad request / footer kelihatan
+  const terapung = document.getElementById("terapung");
+  let yLepas = window.scrollY, kadNampak = false;
+  const semakTerapung = () => {
+    const y = window.scrollY, beza = y - yLepas;
+    if (Math.abs(beza) > 6) {
+      terapung.classList.toggle("sorok", (beza > 0 && y > 120) || kadNampak);
+      yLepas = y;
+    }
+    if (kadNampak) terapung.classList.add("sorok");
+  };
+  const pemerhati = "IntersectionObserver" in window ? new IntersectionObserver(() => {
+    kadNampak = [...document.querySelectorAll(".kad-request, .footer")].some((el) => {
+      const b = el.getBoundingClientRect(); return b.top < window.innerHeight && b.bottom > 0;
+    });
+    terapung.classList.toggle("sorok", kadNampak);
+  }, { threshold: 0 }) : null;
+  const perhatiKad = () => {
+    if (!pemerhati) return;
+    pemerhati.disconnect();
+    document.querySelectorAll(".kad-request, .footer").forEach((el) => pemerhati.observe(el));
+  };
+
   window.addEventListener("scroll", () => {
     if (menunggu) return;
     menunggu = true;
-    requestAnimationFrame(() => { semakBar(); menunggu = false; });
+    requestAnimationFrame(() => { semakBar(); semakTerapung(); menunggu = false; });
   }, { passive: true });
 
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
