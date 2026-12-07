@@ -484,12 +484,4 @@ const PRODUK = {
   },
 
   // Bentuk ringkas: senarai produk sahaja
-  "pakaian/lelaki/baju-melayu": [
-    {
-      nama: "Baju Melayu Slim Fit Kain Pearl Skin",
-      gambar: "gambar/produk/baju-melayu-1.jpg",
-      ulasan: "Dah lebih 4,000 terjual! Harga sangat berbaloi untuk baju melayu slim fit kain premium, dan banyak pilihan warna dari S hingga 3XL.",
-      link: "https://s.shopee.com.my/W8iIYBpB2",
-    },
-  ],
 };
