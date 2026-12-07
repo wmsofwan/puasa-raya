@@ -484,47 +484,98 @@ const PRODUK = {
   },
 
   "pakaian/lelaki/baju-melayu": {
-    tajuk: "6 Pilihan Terbaik Baju Melayu Cekak Musang Bawah RM200",
-    subtajuk: "Kemas. Segak. Mendunia.",
-    kriteria: [
-      "Product rating 4.9 ⭐ dan ke atas",
-    ],
-    produk: [
+    seksyen: [
       {
-        nama: "Elrah Exclusive Veyron Slim Fit (Free Sampin)",
-        gambar: "gambar/produk/baju-melayu-1.jpg",
-        ulasan: "Free handkerchief siap",
-        link: "https://s.shopee.com.my/2gDIwIkuZs",
+        lencana: "Cekak",
+        tajuk: "6 Pilihan Terbaik Baju Melayu Cekak Musang Bawah RM200",
+        subtajuk: "Kemas. Segak. Mendunia.",
+        kriteria: [
+          "Product rating 4.9 ⭐ dan ke atas",
+        ],
+        produk: [
+          {
+            nama: "Elrah Exclusive Veyron Slim Fit (Free Sampin)",
+            gambar: "gambar/produk/baju-melayu-1.jpg",
+            ulasan: "Free handkerchief siap",
+            link: "https://s.shopee.com.my/2gDIwIkuZs",
+          },
+          {
+            nama: "Baju Melayu Megat Cekak Musang (Modern Slim Fit)",
+            gambar: "gambar/produk/baju-melayu-2.jpg",
+            ulasan: "Tak mudah berkedut",
+            link: "https://s.shopee.com.my/7fbytj0qp4",
+          },
+          {
+            nama: "HAERA Khaleef Exclusive Baju Melayu",
+            gambar: "gambar/produk/baju-melayu-3.jpg",
+            ulasan: "Teal blue nampak menarik",
+            link: "https://s.shopee.com.my/9pgTTua9Uq",
+          },
+          {
+            nama: "CaryaMen Baju Melayu Yusoff",
+            gambar: "gambar/produk/baju-melayu-4.jpg",
+            ulasan: "Amacam warna pine green?",
+            link: "https://s.shopee.com.my/3g5q8pZML6",
+          },
+          {
+            nama: "Tema Biru Baju Melayu Slim Fit Bulan Bintang",
+            gambar: "gambar/produk/baju-melayu-5.jpg",
+            ulasan: "Kalau warna platinum blue okay tak?",
+            link: "https://s.shopee.com.my/907MUrDwCy",
+          },
+          {
+            nama: "Zuna Exclusive Kingsman Series (Stretchable Fabric)",
+            gambar: "gambar/produk/baju-melayu-6.jpg?v=2",
+            ulasan: "Ash blue not bad kan",
+            link: "https://s.shopee.com.my/8AYFViPDjU",
+          },
+        ],
       },
       {
-        nama: "Baju Melayu Megat Cekak Musang (Modern Slim Fit)",
-        gambar: "gambar/produk/baju-melayu-2.jpg",
-        ulasan: "Tak mudah berkedut",
-        link: "https://s.shopee.com.my/7fbytj0qp4",
-      },
-      {
-        nama: "HAERA Khaleef Exclusive Baju Melayu",
-        gambar: "gambar/produk/baju-melayu-3.jpg",
-        ulasan: "Teal blue nampak menarik",
-        link: "https://s.shopee.com.my/9pgTTua9Uq",
-      },
-      {
-        nama: "CaryaMen Baju Melayu Yusoff",
-        gambar: "gambar/produk/baju-melayu-4.jpg",
-        ulasan: "Amacam warna pine green?",
-        link: "https://s.shopee.com.my/3g5q8pZML6",
-      },
-      {
-        nama: "Tema Biru Baju Melayu Slim Fit Bulan Bintang",
-        gambar: "gambar/produk/baju-melayu-5.jpg",
-        ulasan: "Kalau warna platinum blue okay tak?",
-        link: "https://s.shopee.com.my/907MUrDwCy",
-      },
-      {
-        nama: "Zuna Exclusive Kingsman Series (Stretchable Fabric)",
-        gambar: "gambar/produk/baju-melayu-6.jpg?v=2",
-        ulasan: "Ash blue not bad kan",
-        link: "https://s.shopee.com.my/8AYFViPDjU",
+        lencana: "Teluk",
+        tajuk: "6 Pilihan Terbaik Baju Melayu Teluk Belanga Bawah RM200",
+        subtajuk: "Menarik. Kacak. Menawan.",
+        kriteria: [
+          "Product rating 4.9 ⭐ dan ke atas",
+        ],
+        produk: [
+          {
+            nama: "Baju Melayu Putra Teluk Belanga (Modern Slim Fit)",
+            gambar: "gambar/produk/baju-melayu-7.jpg",
+            ulasan: "Boleh go dengan teal blue",
+            link: "https://s.shopee.com.my/6fjRjkfnXF",
+          },
+          {
+            nama: "Elrah Exclusive Teluk Belanga Pesak",
+            gambar: "gambar/produk/baju-melayu-8.jpg",
+            ulasan: "Hitam pun dah menyala!",
+            link: "https://s.shopee.com.my/8VB5vICujI",
+          },
+          {
+            nama: "HAERA Tuah Teluk Belanga Premium Comfy Cotton",
+            gambar: "gambar/produk/baju-melayu-9.jpg",
+            ulasan: "Beige calon pilihan hati",
+            link: "https://s.shopee.com.my/3B9ZZbXU2V",
+          },
+          {
+            nama: "Harraz Teluk Belanga Pure Black (Premium Germany Cotton)",
+            gambar: "gambar/produk/baju-melayu-10.jpg",
+            ulasan: "Pure black!",
+            link: "https://s.shopee.com.my/4B26lXaSsg",
+          },
+          {
+            nama: "Zuna Exclusive Luxman Series (Premium Japanese Cotton)",
+            gambar: "gambar/produk/baju-melayu-11.jpg",
+            ulasan: "Ke dusty purple ya?",
+            link: "https://s.shopee.com.my/1LhvOigiCx",
+          },
+          {
+            nama: "Baju Melayu Teluk Belanga Mark III",
+            gambar: "gambar/produk/baju-melayu-12.jpg",
+            ulasan: "Nak go simple, boleh pilih yellow pastel",
+            link: "https://s.shopee.com.my/1qeBzhuvfY",
+          },
+        ],
       },
     ],
   },
