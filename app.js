@@ -278,18 +278,19 @@
     const amaran = UJIAN && kunciSesat.length
       ? `<div class="amaran"><b>Mod ujian:</b> kunci dalam produk.js ini tidak sepadan dengan mana-mana kategori:<br><code>${kunciSesat.map(esc).join("</code><br><code>")}</code></div>`
       : "";
+    // Susunan ikut musim: produk dan kategori dahulu; sepanjang Ramadhan & awal Syawal,
+    // kira detik + waktu berbuka dan kad ucapan naik ke atas.
+    const produk = [pilihanMingguIni(), `<div class="grid">${kad || `<p class="tiada">Akan dikemas kini.</p>`}</div>`];
+    const musim = [kiraDetik(), kadAjakanUcapan()];
+    const blok = musimSemasa() === "biasa" ? [...produk, ...musim] : [...musim, ...produk];
     return {
       lepas: isiWaktu,
       tajuk: `${NAMA_LAMAN} — Menyambut dengan erti`,
       html: `${amaran}<section class="intro">
           <h1>Pilihan Terbaik untuk <span class="sorot">Ramadhan dan Syawal</span></h1>
-          <p>Semua pilihan dalam satu tempat, disusun ikut kategori.</p>
           ${kotakCari("", false)}
         </section>
-        ${kiraDetik()}
-        ${kadAjakanUcapan()}
-        ${pilihanMingguIni()}
-        <div class="grid">${kad || `<p class="tiada">Akan dikemas kini.</p>`}</div>`,
+        ${blok.join("")}`,
     };
   }
 

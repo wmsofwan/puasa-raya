@@ -1,5 +1,5 @@
 // Service worker ringkas: ambil dari rangkaian dulu, guna simpanan bila tiada internet.
-const SIMPAN = "puasaraya-v2";
+const SIMPAN = "puasaraya-v3";
 const ASAS = ["/", "/style.css", "/app.js", "/struktur.js", "/produk.js", "/gambar/logo.png"];
 
 self.addEventListener("install", (e) => {

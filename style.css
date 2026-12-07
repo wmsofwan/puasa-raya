@@ -46,7 +46,7 @@ img { display: block; max-width: 100%; }
 .header .logo { display: block; }
 .header .logo img { height: 96px; width: auto; filter: drop-shadow(0 0 18px rgba(110,224,90,.18)); }
 .header.utama { padding-top: max(34px, env(safe-area-inset-top)); padding-bottom: 34px; }
-.header.utama .logo img { height: 150px; }
+.header.utama .logo img { height: 120px; }
 @media (min-width: 640px) { .header.utama .logo img { height: 170px; } }
 
 /* Bar kecil bila scroll: hanya transform (ringan, tiada kira semula susun atur) */
@@ -99,7 +99,8 @@ img { display: block; max-width: 100%; }
 .tajuk p { color: var(--kelabu); font-size: .9rem; margin-top: 4px; }
 
 /* ---------- Grid kad ---------- */
-.grid { display: grid; gap: 12px; grid-template-columns: repeat(2, 1fr); }
+.grid { display: grid; gap: 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.grid > .kad { min-width: 0; }
 @media (min-width: 640px) { .grid { grid-template-columns: repeat(3, 1fr); gap: 16px; } }
 
 .kad {
@@ -342,6 +343,7 @@ body.di-request .terapung { opacity: 0; pointer-events: none; transform: transla
 
 /* ---------- Kira detik ---------- */
 .detik { margin: -8px auto 22px; max-width: 520px; padding: 18px 16px 14px; border-radius: var(--bucu); background: var(--hitam); color: var(--putih); box-shadow: var(--bayang); text-align: center; display: grid; gap: 14px; }
+.grid + .detik { margin-top: 30px; }
 .detik-atas b { display: block; font-size: 1.02rem; font-weight: 600; line-height: 1.3; }
 .detik-atas small { display: block; color: #bdbdbd; font-size: .78rem; margin-top: 2px; }
 .detik-jam { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
